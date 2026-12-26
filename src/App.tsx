@@ -21,6 +21,7 @@ import {
   MONTHS_KN,
   buildIcsCalendar,
   downloadTextFile,
+  getHolidaysForYear,
   getTodayKey,
   parseDateKey,
 } from './utils/kannada';
@@ -51,8 +52,8 @@ export function App() {
   const today = useMemo(() => new Date(), []);
   const todayKey = useMemo(() => getTodayKey(), []);
 
-  const initialYear = today.getFullYear() === 2027 ? 2027 : 2026;
-  const initialMonth = today.getFullYear() === initialYear ? today.getMonth() : 0;
+  const initialYear = today.getFullYear();
+  const initialMonth = today.getMonth();
 
   const [snapshot, setSnapshot] = useState<CalendarDatabaseSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
@@ -151,7 +152,7 @@ export function App() {
   const handlePrevMonth = () => {
     setDirection(-1);
     if (monthIndex === 0) {
-      if (year > 2026) {
+      if (year > 2020) {
         setYear(year - 1);
         setMonthIndex(11);
       }
@@ -163,7 +164,7 @@ export function App() {
   const handleNextMonth = () => {
     setDirection(1);
     if (monthIndex === 11) {
-      if (year < 2027) {
+      if (year < 2035) {
         setYear(year + 1);
         setMonthIndex(0);
       }
@@ -173,8 +174,8 @@ export function App() {
   };
 
   const handleGoToday = () => {
-    const y = today.getFullYear() === 2027 ? 2027 : 2026;
-    const m = today.getFullYear() === y ? today.getMonth() : monthIndex;
+    const y = today.getFullYear();
+    const m = today.getMonth();
     setDirection(y * 12 + m >= year * 12 + monthIndex ? 1 : -1);
     setYear(y);
     setMonthIndex(m);
@@ -246,20 +247,26 @@ export function App() {
 
   const allHolidays = snapshot?.holidays || [];
 
+  // Holidays for the active year (includes curated lunar dates + perpetual fixed holidays for 2020–2035)
+  const activeYearHolidays = useMemo(
+    () => getHolidaysForYear(allHolidays, year),
+    [allHolidays, year]
+  );
+
   // Calendar always shows ALL holidays cleanly in red
   const allHolidaysByDate = useMemo(() => {
     const map = new Map<string, HolidayRecord[]>();
-    for (const h of allHolidays) {
+    for (const h of activeYearHolidays) {
       const list = map.get(h.date) || [];
       list.push(h);
       map.set(h.date, list);
     }
     return map;
-  }, [allHolidays]);
+  }, [activeYearHolidays]);
 
   const filteredHolidays = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return allHolidays.filter((h) => {
+    return activeYearHolidays.filter((h) => {
       if (categoryFilter !== 'all' && h.category !== categoryFilter) return false;
       if (!q) return true;
       return (
@@ -268,7 +275,7 @@ export function App() {
         h.region.toLowerCase().includes(q)
       );
     });
-  }, [allHolidays, categoryFilter, searchQuery]);
+  }, [activeYearHolidays, categoryFilter, searchQuery]);
 
   const notesByDate = useMemo(() => {
     const map = new Map<string, PersonalNote[]>();
@@ -468,7 +475,7 @@ export function App() {
               </div>
               <LongWeekendsView
                 year={year}
-                holidays={allHolidays}
+                holidays={activeYearHolidays}
                 language={language}
                 onJumpToDate={handleJumpAndOpen}
               />

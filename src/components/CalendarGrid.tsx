@@ -155,21 +155,18 @@ export function CalendarGrid({
 
               {/* Compact Paper Controls */}
               <div className="flex items-center gap-1.5">
-                <div className="flex rounded-lg border border-amber-200/35 bg-[#5c1111]/60 p-0.5">
-                  {[2026, 2027].map((yr) => (
-                    <button
-                      key={yr}
-                      onClick={() => onSelectYear(yr)}
-                      className={`font-num rounded-md px-2 py-1 text-[11px] font-bold transition ${
-                        year === yr
-                          ? 'bg-[#f5c451] text-[#2a1b14]'
-                          : 'text-amber-100 hover:bg-white/10'
-                      }`}
-                    >
+                <select
+                  value={year}
+                  onChange={(e) => onSelectYear(Number(e.target.value))}
+                  aria-label="Select year"
+                  className="font-num rounded-lg border border-amber-200/50 bg-[#f5c451] px-2 py-1 text-[11px] font-extrabold text-[#2a1b14] focus:outline-none"
+                >
+                  {Array.from({ length: 16 }, (_, i) => 2020 + i).map((yr) => (
+                    <option key={yr} value={yr}>
                       {yr}
-                    </button>
+                    </option>
                   ))}
-                </div>
+                </select>
 
                 <button
                   onClick={onGoToday}
