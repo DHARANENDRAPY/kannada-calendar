@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-kannada: "Noto Sans Kannada", "Outfit", system-ui, sans-serif;
+  --font-sans: "Outfit", "Noto Sans Kannada", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans Kannada", "Outfit", system-ui, sans-serif;
+  background-color: #f4ece0;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(185, 28, 28, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 0%, rgba(217, 119, 6, 0.1), transparent 36%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 90, 50, 0.018) 0px,
+      rgba(120, 90, 50, 0.018) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  min-height: 100vh;
+}
+
+.font-num {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm paper texture for the wall calendar sheet */
+.paper-sheet {
+  background-color: #fffdf7;
+  background-image:
+    radial-gradient(rgba(160, 120, 70, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, #fffdf8 0%, #fbf5e8 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+/* Brass calendar ring binding gradient */
+.brass-ring {
+  background: linear-gradient(
+    90deg,
+    #8a5a10 0%,
+    #f5d061 28%,
+    #fff4b8 50%,
+    #c48a1e 76%,
+    #6b4208 100%
+  );
+  box-shadow:
+    0 3px 6px rgba(42, 20, 10, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+.paper-stack-shadow {
+  box-shadow:
+    0 2px 0 #ebe1ce,
+    0 5px 0 #dfd3bc,
+    0 8px 0 #d5c7ad,
+    0 18px 34px rgba(55, 30, 12, 0.18);
+}
+
+.calendar-perspective {
+  perspective: 1600px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 100, 60, 0.28);
+  border-radius: 999px;
+}

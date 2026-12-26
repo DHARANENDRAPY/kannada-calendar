@@ -1,0 +1,586 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Bell, BellOff, CalendarArrowDown, Search, Sparkles, Sun, X } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
+import { Header } from './components/Header';
+import { CalendarGrid } from './components/CalendarGrid';
+import { DayDetailsModal } from './components/DayDetailsModal';
+import { NotificationPromptModal } from './components/NotificationPromptModal';
+import { FestivalListView } from './components/FestivalListView';
+import { LongWeekendsView } from './components/LongWeekendsView';
+import type {
+  CalendarDatabaseSnapshot,
+  HolidayCategory,
+  HolidayRecord,
+  LanguageMode,
+  PersonalNote,
+} from './types';
+import {
+  CATEGORY_META,
+  MONTHS_EN,
+  MONTHS_KN,
+  buildIcsCalendar,
+  downloadTextFile,
+  getTodayKey,
+  parseDateKey,
+} from './utils/kannada';
+import { deleteNote, getAllNotes, loadCalendarSnapshot, saveNote } from './utils/db';
+import {
+  cancelPersonalReminder,
+  getDailyPanchangaEnabled,
+  getFestivalAlertsEnabled,
+  hasSeenNotificationPrompt,
+  markNotificationPromptSeen,
+  requestAndEnableAllAlerts,
+  scheduleDailyMorningPanchanga,
+  schedulePersonalReminder,
+  toggleDailyPanchangaAlerts,
+  toggleFestivalEveAlerts,
+} from './utils/notifications';
+import { initAndShowBannerAd, maybeShowInterstitial } from './utils/admob';
+
+const ALL_CATEGORIES: Array<'all' | HolidayCategory> = [
+  'all',
+  'state_govt',
+  'national',
+  'regional',
+  'restricted',
+];
+
+export function App() {
+  const today = useMemo(() => new Date(), []);
+  const todayKey = useMemo(() => getTodayKey(), []);
+
+  const initialYear = today.getFullYear() === 2027 ? 2027 : 2026;
+  const initialMonth = today.getFullYear() === initialYear ? today.getMonth() : 0;
+
+  const [snapshot, setSnapshot] = useState<CalendarDatabaseSnapshot | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const [year, setYear] = useState(initialYear);
+  const [monthIndex, setMonthIndex] = useState(initialMonth);
+  const [direction, setDirection] = useState(1);
+  const [selectedDate, setSelectedDate] = useState(todayKey);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const [language, setLanguage] = useState<LanguageMode>('both');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | HolidayCategory>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const [notes, setNotes] = useState<PersonalNote[]>([]);
+  const [eveAlerts, setEveAlerts] = useState<boolean>(() => getFestivalAlertsEnabled());
+  const [dailyAlerts, setDailyAlerts] = useState<boolean>(() => getDailyPanchangaEnabled());
+  const [notifPromptOpen, setNotifPromptOpen] = useState<boolean>(false);
+  const modalOpenRef = useRef(modalOpen);
+  modalOpenRef.current = modalOpen;
+
+  // Handle Android hardware back button: close popup first before exiting app
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let handle: { remove: () => Promise<void> } | null = null;
+    CapApp.addListener('backButton', ({ canGoBack }) => {
+      if (modalOpenRef.current) {
+        setModalOpen(false);
+      } else if (canGoBack) {
+        window.history.back();
+      } else {
+        CapApp.exitApp();
+      }
+    }).then((h) => {
+      handle = h;
+    });
+    return () => {
+      handle?.remove().catch(() => {});
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    async function init() {
+      try {
+        const [{ snapshot: snap }, storedNotes] = await Promise.all([
+          loadCalendarSnapshot(),
+          getAllNotes(),
+        ]);
+        if (!active) return;
+        setSnapshot(snap);
+        setNotes(storedNotes);
+
+        // Keep 21-day daily Panchanga notification queue topped up if enabled
+        if (getDailyPanchangaEnabled()) {
+          scheduleDailyMorningPanchanga(snap.holidays);
+        } else if (!hasSeenNotificationPrompt()) {
+          // Gentle first-open prompt asking user to allow daily Panchanga & festival alerts
+          setTimeout(() => {
+            if (active) setNotifPromptOpen(true);
+          }, 900);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    init();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Initialize Google AdMob safe bottom banner on Android
+  useEffect(() => {
+    initAndShowBannerAd();
+  }, []);
+
+  // Keyboard navigation on desktop
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (modalOpen) {
+        if (e.key === 'Escape') setModalOpen(false);
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') handlePrevMonth();
+      else if (e.key === 'ArrowRight') handleNextMonth();
+      else if (e.key.toLowerCase() === 't') handleGoToday();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
+  const handlePrevMonth = () => {
+    setDirection(-1);
+    if (monthIndex === 0) {
+      if (year > 2026) {
+        setYear(year - 1);
+        setMonthIndex(11);
+      }
+    } else {
+      setMonthIndex(monthIndex - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    setDirection(1);
+    if (monthIndex === 11) {
+      if (year < 2027) {
+        setYear(year + 1);
+        setMonthIndex(0);
+      }
+    } else {
+      setMonthIndex(monthIndex + 1);
+    }
+  };
+
+  const handleGoToday = () => {
+    const y = today.getFullYear() === 2027 ? 2027 : 2026;
+    const m = today.getFullYear() === y ? today.getMonth() : monthIndex;
+    setDirection(y * 12 + m >= year * 12 + monthIndex ? 1 : -1);
+    setYear(y);
+    setMonthIndex(m);
+    setSelectedDate(todayKey);
+  };
+
+  const handleSelectDate = (dateKey: string) => {
+    setSelectedDate(dateKey);
+    setModalOpen(true);
+  };
+
+  const handleJumpAndOpen = (dateKey: string) => {
+    const dt = parseDateKey(dateKey);
+    setDirection(dt.getFullYear() * 12 + dt.getMonth() >= year * 12 + monthIndex ? 1 : -1);
+    setYear(dt.getFullYear());
+    setMonthIndex(dt.getMonth());
+    setSelectedDate(dateKey);
+    setModalOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAddNote = async (input: Omit<PersonalNote, 'id' | 'createdAt' | 'completed'>) => {
+    const newNote: PersonalNote = {
+      ...input,
+      id: `note_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      completed: false,
+      createdAt: new Date().toISOString(),
+    };
+    await saveNote(newNote);
+    await schedulePersonalReminder(newNote);
+    setNotes((prev) => [...prev, newNote]);
+  };
+
+  const handleToggleNote = async (id: string) => {
+    const existing = notes.find((n) => n.id === id);
+    if (!existing) return;
+    const updated = { ...existing, completed: !existing.completed };
+    await saveNote(updated);
+    setNotes((prev) => prev.map((n) => (n.id === id ? updated : n)));
+  };
+
+  const handleDeleteNote = async (id: string) => {
+    await deleteNote(id);
+    await cancelPersonalReminder(id);
+    setNotes((prev) => prev.filter((n) => n.id !== id));
+  };
+
+  const handleToggleEveAlerts = async () => {
+    const next = await toggleFestivalEveAlerts(!eveAlerts, allHolidays);
+    setEveAlerts(next);
+  };
+
+  const handleToggleDailyAlerts = async () => {
+    const next = await toggleDailyPanchangaAlerts(!dailyAlerts, allHolidays);
+    setDailyAlerts(next);
+  };
+
+  const handleAllowNotificationsFromPrompt = async () => {
+    setNotifPromptOpen(false);
+    const res = await requestAndEnableAllAlerts(allHolidays);
+    setDailyAlerts(res.dailyEnabled);
+    setEveAlerts(res.eveEnabled);
+  };
+
+  const handleDismissNotificationsPrompt = () => {
+    markNotificationPromptSeen();
+    setNotifPromptOpen(false);
+  };
+
+  const allHolidays = snapshot?.holidays || [];
+
+  // Calendar always shows ALL holidays cleanly in red
+  const allHolidaysByDate = useMemo(() => {
+    const map = new Map<string, HolidayRecord[]>();
+    for (const h of allHolidays) {
+      const list = map.get(h.date) || [];
+      list.push(h);
+      map.set(h.date, list);
+    }
+    return map;
+  }, [allHolidays]);
+
+  const filteredHolidays = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allHolidays.filter((h) => {
+      if (categoryFilter !== 'all' && h.category !== categoryFilter) return false;
+      if (!q) return true;
+      return (
+        h.nameEn.toLowerCase().includes(q) ||
+        h.nameKn.toLowerCase().includes(q) ||
+        h.region.toLowerCase().includes(q)
+      );
+    });
+  }, [allHolidays, categoryFilter, searchQuery]);
+
+  const notesByDate = useMemo(() => {
+    const map = new Map<string, PersonalNote[]>();
+    for (const n of notes) {
+      const list = map.get(n.date) || [];
+      list.push(n);
+      map.set(n.date, list);
+    }
+    return map;
+  }, [notes]);
+
+  const selectedDayHolidays = useMemo(
+    () => allHolidaysByDate.get(selectedDate) || [],
+    [allHolidaysByDate, selectedDate]
+  );
+
+  const selectedDayNotes = useMemo(
+    () => notesByDate.get(selectedDate) || [],
+    [notesByDate, selectedDate]
+  );
+
+  const upcomingHolidays = useMemo(
+    () => allHolidays.filter((h) => h.date >= todayKey).slice(0, 6),
+    [allHolidays, todayKey]
+  );
+
+  const handleExportIcs = () => {
+    const ics = buildIcsCalendar(allHolidays);
+    downloadTextFile('kannada-calendar-2026-2027.ics', ics, 'text/calendar;charset=utf-8');
+    maybeShowInterstitial();
+  };
+
+  return (
+    <div className={`min-h-screen w-full overflow-x-clip ${Capacitor.isNativePlatform() ? 'pb-24' : 'pb-12'}`}>
+      <Header language={language} onLanguageChange={setLanguage} />
+
+      <main className="mx-auto w-full max-w-4xl px-2.5 pt-2.5 sm:px-5 sm:pt-5">
+        {loading ? (
+          <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-[#d9c7ab] bg-[#fffdf7] p-10 text-center shadow-sm">
+            <div className="h-9 w-9 animate-spin rounded-full border-4 border-amber-200 border-t-[#b91c1c]" />
+            <p className="mt-3 text-sm font-bold text-[#5b3d2e]">
+              {language === 'en' ? 'Loading calendar...' : 'ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯುತ್ತಿದೆ...'}
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-10">
+            {/* 1. FIRST THING USER SEES: Classic Shabdhimatt-Inspired Paper Wall Calendar */}
+            <CalendarGrid
+              year={year}
+              monthIndex={monthIndex}
+              direction={direction}
+              selectedDate={selectedDate}
+              holidaysByDate={allHolidaysByDate}
+              notesByDate={notesByDate}
+              language={language}
+              onSelectDate={handleSelectDate}
+              onPrevMonth={handlePrevMonth}
+              onNextMonth={handleNextMonth}
+              onGoToday={handleGoToday}
+              onSelectYear={(yr) => {
+                setDirection(yr >= year ? 1 : -1);
+                setYear(yr);
+              }}
+            />
+
+            {/* Daily Panchanga & Festival Eve Notification Controls */}
+            <div className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#d9c7ab] bg-[#fffdf7] px-3.5 py-3 shadow-sm">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                      dailyAlerts ? 'bg-[#b91c1c] text-white' : 'bg-[#f4ece0] text-[#7a5d4b]'
+                    }`}
+                  >
+                    <Sun className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-extrabold text-[#2a1b14]">
+                      {language === 'en' ? 'Daily Panchanga (7:30 AM)' : 'ದೈನಂದಿನ ಪಂಚಾಂಗ (7:30 AM)'}
+                    </div>
+                    <div className="text-[10px] font-medium text-[#6f5444]">
+                      {language === 'en'
+                        ? 'Morning wishes, Rahu Kala & Tithi'
+                        : 'ಶುಭೋದಯ, ರಾಹುಕಾಲ ಮತ್ತು ತಿಥಿ'}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={handleToggleDailyAlerts}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+                    dailyAlerts
+                      ? 'bg-[#b91c1c] text-white'
+                      : 'border border-[#d9c7ab] bg-[#fbf3e4] text-[#5b3d2e]'
+                  }`}
+                >
+                  {dailyAlerts
+                    ? language === 'en'
+                      ? 'ON'
+                      : 'ಆನ್'
+                    : language === 'en'
+                      ? 'OFF'
+                      : 'ಆಫ್'}
+                </button>
+              </div>
+
+              <div className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#d9c7ab] bg-[#fffdf7] px-3.5 py-3 shadow-sm">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                      eveAlerts ? 'bg-[#b91c1c] text-white' : 'bg-[#f4ece0] text-[#7a5d4b]'
+                    }`}
+                  >
+                    {eveAlerts ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-extrabold text-[#2a1b14]">
+                      {language === 'en'
+                        ? 'Festival Eve Alerts (7:00 PM)'
+                        : 'ಹಬ್ಬದ ಮುನ್ನಾದಿನ (7:00 PM)'}
+                    </div>
+                    <div className="text-[10px] font-medium text-[#6f5444]">
+                      {language === 'en'
+                        ? 'Evening reminder before holidays'
+                        : 'ಪ್ರತಿ ಹಬ್ಬದ ಮುನ್ನಾದಿನ ಸಂಜೆ ನೆನಪು'}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={handleToggleEveAlerts}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+                    eveAlerts
+                      ? 'bg-[#b91c1c] text-white'
+                      : 'border border-[#d9c7ab] bg-[#fbf3e4] text-[#5b3d2e]'
+                  }`}
+                >
+                  {eveAlerts
+                    ? language === 'en'
+                      ? 'ON'
+                      : 'ಆನ್'
+                    : language === 'en'
+                      ? 'OFF'
+                      : 'ಆಫ್'}
+                </button>
+              </div>
+            </div>
+
+            {/* 2. BELOW THE FOLD: Upcoming Festivals */}
+            <section className="space-y-3">
+              <div className="flex items-center gap-2 border-b border-[#d9c7ab] pb-2">
+                <Sparkles className="h-4 w-4 text-[#b91c1c]" />
+                <h2 className="text-base font-extrabold text-[#2a1b14]">
+                  {language === 'en' ? 'Upcoming Festivals & Holidays' : 'ಮುಂದಿನ ಹಬ್ಬಗಳು ಮತ್ತು ರಜೆಗಳು'}
+                </h2>
+              </div>
+
+              <div className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {upcomingHolidays.map((h) => {
+                  const dt = parseDateKey(h.date);
+                  return (
+                    <button
+                      key={h.id}
+                      onClick={() => handleJumpAndOpen(h.date)}
+                      className="flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-[#d9c7ab] bg-[#fffdf7] p-3 text-left shadow-sm transition hover:border-[#b91c1c]/50 hover:bg-[#fff5f5]"
+                    >
+                      <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-[#b91c1c] text-white">
+                        <span className="font-num text-lg font-extrabold leading-none">
+                          {dt.getDate()}
+                        </span>
+                        <span className="text-[9px] font-bold">
+                          {language === 'en'
+                            ? MONTHS_EN[dt.getMonth()].slice(0, 3)
+                            : MONTHS_KN[dt.getMonth()]}
+                        </span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="break-words text-sm font-extrabold leading-snug text-[#991b1b]">
+                          {language === 'en' ? h.nameEn : h.nameKn}
+                        </div>
+                        <div className="break-words text-[11px] font-medium text-[#6f5444]">
+                          {language === 'en' ? h.region : h.nameEn}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* 3. Long Weekends Planner */}
+            <section className="space-y-3">
+              <div className="border-b border-[#d9c7ab] pb-2">
+                <h2 className="text-base font-extrabold text-[#2a1b14]">
+                  {language === 'en'
+                    ? `Long Weekends (${year})`
+                    : `ದೀರ್ಘ ರಜೆಗಳು (${year})`}
+                </h2>
+              </div>
+              <LongWeekendsView
+                year={year}
+                holidays={allHolidays}
+                language={language}
+                onJumpToDate={handleJumpAndOpen}
+              />
+            </section>
+
+            {/* 4. Full Festival & Holiday Explorer */}
+            <section className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9c7ab] pb-2">
+                <h2 className="text-base font-extrabold text-[#2a1b14]">
+                  {language === 'en'
+                    ? `All Holidays & Festivals (${year})`
+                    : `${year} ರ ಎಲ್ಲಾ ಹಬ್ಬಗಳು ಮತ್ತು ರಜೆಗಳು`}
+                </h2>
+                <div className="relative w-full sm:w-64">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8c705d]" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={
+                      language === 'en'
+                        ? 'Search Ugadi, Dasara...'
+                        : 'ಹುಡುಕಿ: ಯುಗಾದಿ, ದಸರಾ...'
+                    }
+                    className="w-full rounded-xl border border-[#d9c7ab] bg-[#fffdf7] py-1.5 pl-8 pr-7 text-xs text-[#2a1b14] placeholder:text-[#9c8270] focus:border-[#b91c1c] focus:outline-none"
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#8c705d]"
+                      aria-label="Clear search"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {ALL_CATEGORIES.map((cat) => {
+                  const active = categoryFilter === cat;
+                  const label =
+                    cat === 'all'
+                      ? language === 'en'
+                        ? 'All'
+                        : 'ಎಲ್ಲಾ'
+                      : language === 'en'
+                        ? CATEGORY_META[cat].labelEn
+                        : CATEGORY_META[cat].labelKn;
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => setCategoryFilter(cat)}
+                      className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                        active
+                          ? 'bg-[#b91c1c] text-white'
+                          : 'border border-[#d9c7ab] bg-[#fffdf7] text-[#5b3d2e] hover:bg-[#fff5f5]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <FestivalListView
+                year={year}
+                holidays={filteredHolidays}
+                language={language}
+                onJumpToDate={handleJumpAndOpen}
+              />
+            </section>
+
+            {/* Clean Consumer Footer (zero database/developer jargon) */}
+            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d9c7ab] pt-5 text-xs text-[#6f5444]">
+              <span className="font-semibold">
+                © {year} ಕನ್ನಡ ಪಂಚಾಂಗ • Kannada Calendar
+              </span>
+              <button
+                onClick={handleExportIcs}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#b91c1c]/30 bg-[#fff5f5] px-3 py-1.5 text-xs font-bold text-[#991b1b] transition hover:bg-[#feecec]"
+              >
+                <CalendarArrowDown className="h-3.5 w-3.5" />
+                {language === 'en' ? 'Add to Phone Calendar (.ics)' : 'ಫೋನ್ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ (.ics)'}
+              </button>
+            </footer>
+          </div>
+        )}
+      </main>
+
+      {/* Pop-up Holiday & Date Details Modal */}
+      <DayDetailsModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        selectedDate={selectedDate}
+        holidays={selectedDayHolidays}
+        notes={selectedDayNotes}
+        language={language}
+        onAddNote={handleAddNote}
+        onToggleNote={handleToggleNote}
+        onDeleteNote={handleDeleteNote}
+      />
+
+      {/* First-open Notification Permission Prompt */}
+      <NotificationPromptModal
+        open={notifPromptOpen}
+        language={language}
+        onAllow={handleAllowNotificationsFromPrompt}
+        onLater={handleDismissNotificationsPrompt}
+      />
+    </div>
+  );
+}
+
+export default App;
