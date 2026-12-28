@@ -9,6 +9,7 @@ import {
   toDateKey,
 } from './kannada';
 import { getDailyPanchanga } from './panchanga';
+import { getOfflineRashiReading, getRashiMeta, getSavedRashi } from './rashi';
 
 const ALERTS_PREF_KEY = 'kannada_cal_eve_alerts_enabled';
 const DAILY_PREF_KEY = 'kannada_cal_daily_panchanga_enabled';
@@ -136,22 +137,32 @@ export async function scheduleDailyMorningPanchanga(holidays: HolidayRecord[]): 
         dt.getDate()
       );
 
+      const userRashi = getSavedRashi();
       let title = `ಶುಭೋದಯ • ${WEEKDAYS_FULL_KN[dt.getDay()]}`;
       let body = `${WEEKDAY_MORNING_WISHES_KN[dt.getDay()]} ರಾಹುಕಾಲ: ${panchanga.rahuKala}`;
+
+      if (userRashi) {
+        const meta = getRashiMeta(userRashi);
+        const reading = getOfflineRashiReading(userRashi, key);
+        title = `${meta.symbol} ಇಂದಿನ ${meta.nameKn} ರಾಶಿ ಭವಿಷ್ಯ`;
+        body = `${reading.messageKn} ಅದೃಷ್ಟ ಸಂಖ್ಯೆ: ${reading.luckyNumber} • ಬಣ್ಣ: ${reading.luckyColorKn}`;
+      }
 
       if (holiday) {
         title = `🎉 ಇಂದು ${holiday.nameKn}!`;
         body = `${holiday.nameEn} ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! ಶುಭಾಶಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ತೆರೆಯಿರಿ.`;
       } else if (panchanga.lunarMarker === 'hunnime') {
-        title = `○ ಇಂದು ${masa.kn} ಹುಣ್ಣಿಮೆ`;
-        body = `ಪವಿತ್ರ ಹುಣ್ಣಿಮೆಯ ಶುಭಾಶಯಗಳು! ರಾಹುಕಾಲ: ${panchanga.rahuKala} • ವಿವರ ನೋಡಿ.`;
+        title = `○ ಇಂದು ${masa.kn} ಹುಣ್ಣಿಮೆ${userRashi ? ` • ${getRashiMeta(userRashi).nameKn} ರಾಶಿ` : ''}`;
+        body = userRashi
+          ? `${getOfflineRashiReading(userRashi, key).messageKn} ರಾಹುಕಾಲ: ${panchanga.rahuKala}`
+          : `ಪವಿತ್ರ ಹುಣ್ಣಿಮೆಯ ಶುಭಾಶಯಗಳು! ರಾಹುಕಾಲ: ${panchanga.rahuKala} • ವಿವರ ನೋಡಿ.`;
       } else if (panchanga.lunarMarker === 'amavasye') {
         title = `● ಇಂದು ${masa.kn} ಅಮಾವಾಸ್ಯೆ`;
         body = `ಅಮಾವಾಸ್ಯೆ ಪೂಜೆ ಮತ್ತು ರಾಹುಕಾಲ (${panchanga.rahuKala}) ತಿಳಿಯಲು ತೆರೆಯಿರಿ.`;
       } else if (panchanga.lunarMarker === 'ekadashi') {
         title = `✦ ಇಂದು ಶುಭ ಏಕಾದಶಿ`;
         body = `ಓಂ ನಮೋ ನಾರಾಯಣಾಯ • ಇಂದಿನ ತಿಥಿ ಮತ್ತು ಮುಹೂರ್ತ ತಿಳಿಯಲು ತೆರೆಯಿರಿ.`;
-      } else if (isAltSat) {
+      } else if (isAltSat && !userRashi) {
         title = `☀️ ಇಂದು ಶನಿವಾರ ಸರ್ಕಾರಿ ರಜೆ!`;
         body = `ಇಂದಿನ ರಾಹುಕಾಲ: ${panchanga.rahuKala} • ಮುಂದಿನ ಹಬ್ಬಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.`;
       }

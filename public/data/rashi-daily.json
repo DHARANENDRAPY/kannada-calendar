@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-28",
+  "updatedAt": "2026-12-28T13:42:10.232Z",
+  "readings": {
+    "mesha": {
+      "date": "2026-12-28",
+      "rashiId": "mesha",
+      "messageKn": "ಹೊಸ ಯೋಜನೆಗಳನ್ನು ಆರಂಭಿಸಲು ಅನುಕೂಲಕರ ದಿನ. ಹಿರಿಯರ ಆಶೀರ್ವಾದ ನಿಮ್ಮೊಂದಿಗಿರಲಿದೆ.",
+      "messageEn": "Auspicious day to start new plans. Blessings of elders will support your steps.",
+      "luckyColorKn": "ಕೆಂಪು",
+      "luckyColorEn": "Red",
+      "luckyNumber": 9,
+      "score": 5
+    },
+    "vrishabha": {
+      "date": "2026-12-28",
+      "rashiId": "vrishabha",
+      "messageKn": "ಸ್ನೇಹಿತರಿಂದ ಶುಭ ಸುದ್ದಿ ಬರುವ ಸಾಧ್ಯತೆ ಇದೆ. ಮಾತುಕತೆಯಲ್ಲಿ ಸಂಯಮ ವಹಿಸಿ.",
+      "messageEn": "Good news from a friend is likely. Keep patience and warmth in conversations.",
+      "luckyColorKn": "ಬಿಳಿ",
+      "luckyColorEn": "White",
+      "luckyNumber": 2,
+      "score": 4
+    },
+    "mithuna": {
+      "date": "2026-12-28",
+      "rashiId": "mithuna",
+      "messageKn": "ಪ್ರೀತಿಪಾತ್ರರೊಂದಿಗೆ ಉತ್ತಮ ಬಾಂಧವ್ಯ ವೃದ್ಧಿಸುತ್ತದೆ. ಸಣ್ಣ ಉಡುಗೊರೆ ಸಂತೋಷ ತರಲಿದೆ.",
+      "messageEn": "Bonds with loved ones grow warmer today. A small kind gesture brings big smiles.",
+      "luckyColorKn": "ಹಸಿರು",
+      "luckyColorEn": "Green",
+      "luckyNumber": 9,
+      "score": 4
+    },
+    "karka": {
+      "date": "2026-12-28",
+      "rashiId": "karka",
+      "messageKn": "ಹೊಸ ಯೋಜನೆಗಳನ್ನು ಆರಂಭಿಸಲು ಅನುಕೂಲಕರ ದಿನ. ಹಿರಿಯರ ಆಶೀರ್ವಾದ ನಿಮ್ಮೊಂದಿಗಿರಲಿದೆ.",
+      "messageEn": "Auspicious day to start new plans. Blessings of elders will support your steps.",
+      "luckyColorKn": "ಬಿಳಿ",
+      "luckyColorEn": "White",
+      "luckyNumber": 2,
+      "score": 5
+    },
+    "simha": {
+      "date": "2026-12-28",
+      "rashiId": "simha",
+      "messageKn": "ಹೊಸ ಯೋಜನೆಗಳನ್ನು ಆರಂಭಿಸಲು ಅನುಕೂಲಕರ ದಿನ. ಹಿರಿಯರ ಆಶೀರ್ವಾದ ನಿಮ್ಮೊಂದಿಗಿರಲಿದೆ.",
+      "messageEn": "Auspicious day to start new plans. Blessings of elders will support your steps.",
+      "luckyColorKn": "ಬಂಗಾರ",
+      "luckyColorEn": "Gold",
+      "luckyNumber": 1,
+      "score": 5
+    },
+    "kanya": {
+      "date": "2026-12-28",
+      "rashiId": "kanya",
+      "messageKn": "ಬಾಕಿ ಇದ್ದ ಕೆಲಸಗಳು ಇಂದು ಪೂರ್ಣಗೊಳ್ಳಲಿವೆ. ನಿಮ್ಮ ನಿರ್ಧಾರಗಳು ಸರಿಯಾದ ದಿಕ್ಕಿನಲ್ಲಿರುತ್ತವೆ.",
+      "messageEn": "Pending tasks will wrap up today. Your decisions are moving in the right direction.",
+      "luckyColorKn": "ಹಸಿರು",
+      "luckyColorEn": "Green",
+      "luckyNumber": 3,
+      "score": 5
+    },
+    "tula": {
+      "date": "2026-12-28",
+      "rashiId": "tula",
+      "messageKn": "ಕುಟುಂಬದಲ್ಲಿ ಶುಭ ಕಾರ್ಯಗಳ ಬಗ್ಗೆ ಚರ್ಚೆ ನಡೆಯಲಿದೆ. ಮನಸ್ಸಿಗೆ ನೆಮ್ಮದಿ ದೊರೆಯುತ್ತದೆ.",
+      "messageEn": "Positive family discussions bring peace of mind and renewed motivation.",
+      "luckyColorKn": "ಗುಲಾಬಿ",
+      "luckyColorEn": "Pink",
+      "luckyNumber": 7,
+      "score": 3
+    },
+    "vrishchika": {
+      "date": "2026-12-28",
+      "rashiId": "vrishchika",
+      "messageKn": "ಕೆಲಸದ ಸ್ಥಳದಲ್ಲಿ ನಿಮ್ಮ ಶ್ರಮಕ್ಕೆ ಮೆಚ್ಚುಗೆ ಸಿಗಲಿದೆ. ಕುಟುಂಬದೊಂದಿಗೆ ಸಂತೋಷದ ಸಮಯ ಕಳೆಯಿರಿ.",
+      "messageEn": "Your hard work at the workplace will be appreciated. Spend joyful time with family.",
+      "luckyColorKn": "ಕೆಂಪು",
+      "luckyColorEn": "Red",
+      "luckyNumber": 9,
+      "score": 3
+    },
+    "dhanu": {
+      "date": "2026-12-28",
+      "rashiId": "dhanu",
+      "messageKn": "ಕೆಲಸದ ಸ್ಥಳದಲ್ಲಿ ನಿಮ್ಮ ಶ್ರಮಕ್ಕೆ ಮೆಚ್ಚುಗೆ ಸಿಗಲಿದೆ. ಕುಟುಂಬದೊಂದಿಗೆ ಸಂತೋಷದ ಸಮಯ ಕಳೆಯಿರಿ.",
+      "messageEn": "Your hard work at the workplace will be appreciated. Spend joyful time with family.",
+      "luckyColorKn": "ಹಳದಿ",
+      "luckyColorEn": "Yellow",
+      "luckyNumber": 3,
+      "score": 3
+    },
+    "makara": {
+      "date": "2026-12-28",
+      "rashiId": "makara",
+      "messageKn": "ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಯುವಕರಿಗೆ ಉತ್ತಮ ದಿನ. ಏಕಾಗ್ರತೆಯಿಂದ ಯಶಸ್ಸು ಖಚಿತ.",
+      "messageEn": "A productive day for students and learners. Focused effort brings sure success.",
+      "luckyColorKn": "ಕಪ್ಪು",
+      "luckyColorEn": "Grey",
+      "luckyNumber": 6,
+      "score": 3
+    },
+    "kumbha": {
+      "date": "2026-12-28",
+      "rashiId": "kumbha",
+      "messageKn": "ಕೆಲಸದ ಸ್ಥಳದಲ್ಲಿ ನಿಮ್ಮ ಶ್ರಮಕ್ಕೆ ಮೆಚ್ಚುಗೆ ಸಿಗಲಿದೆ. ಕುಟುಂಬದೊಂದಿಗೆ ಸಂತೋಷದ ಸಮಯ ಕಳೆಯಿರಿ.",
+      "messageEn": "Your hard work at the workplace will be appreciated. Spend joyful time with family.",
+      "luckyColorKn": "ಆಕಾಶ ನೀಲಿ",
+      "luckyColorEn": "Sky Blue",
+      "luckyNumber": 8,
+      "score": 3
+    },
+    "meena": {
+      "date": "2026-12-28",
+      "rashiId": "meena",
+      "messageKn": "ಹೊಸ ಯೋಜನೆಗಳನ್ನು ಆರಂಭಿಸಲು ಅನುಕೂಲಕರ ದಿನ. ಹಿರಿಯರ ಆಶೀರ್ವಾದ ನಿಮ್ಮೊಂದಿಗಿರಲಿದೆ.",
+      "messageEn": "Auspicious day to start new plans. Blessings of elders will support your steps.",
+      "luckyColorKn": "ಹಳದಿ",
+      "luckyColorEn": "Yellow",
+      "luckyNumber": 3,
+      "score": 5
+    }
+  }
+}

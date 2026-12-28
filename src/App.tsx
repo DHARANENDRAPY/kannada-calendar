@@ -8,6 +8,14 @@ import { CalendarGrid } from './components/CalendarGrid';
 import { DayDetailsModal } from './components/DayDetailsModal';
 import { NotificationPromptModal } from './components/NotificationPromptModal';
 import { FestivalWishBanner } from './components/FestivalWishBanner';
+import { RashiCard } from './components/RashiCard';
+import {
+  getSavedRashi,
+  loadTodayRashiMap,
+  saveUserRashi,
+  type DailyRashiReading,
+  type RashiId,
+} from './utils/rashi';
 import {
   PLAY_STORE_URL,
   RateAppModal,
@@ -83,6 +91,8 @@ export function App() {
   const [dailyAlerts, setDailyAlerts] = useState<boolean>(() => getDailyPanchangaEnabled());
   const [notifPromptOpen, setNotifPromptOpen] = useState<boolean>(false);
   const [rateModalOpen, setRateModalOpen] = useState<boolean>(false);
+  const [userRashi, setUserRashi] = useState<RashiId>(() => getSavedRashi() || 'mesha');
+  const [rashiMap, setRashiMap] = useState<Partial<Record<RashiId, DailyRashiReading>>>({});
   const modalOpenRef = useRef(modalOpen);
   modalOpenRef.current = modalOpen;
   const rateModalRef = useRef(rateModalOpen);
@@ -118,13 +128,15 @@ export function App() {
     let active = true;
     async function init() {
       try {
-        const [{ snapshot: snap }, storedNotes] = await Promise.all([
+        const [{ snapshot: snap }, storedNotes, dailyRashis] = await Promise.all([
           loadCalendarSnapshot(),
           getAllNotes(),
+          loadTodayRashiMap(todayKey),
         ]);
         if (!active) return;
         setSnapshot(snap);
         setNotes(storedNotes);
+        setRashiMap(dailyRashis);
 
         // Keep 21-day daily Panchanga notification queue topped up if enabled
         if (getDailyPanchangaEnabled()) {
@@ -257,11 +269,21 @@ export function App() {
     setDailyAlerts(next);
   };
 
-  const handleAllowNotificationsFromPrompt = async () => {
+  const handleAllowNotificationsFromPrompt = async (rashiId: RashiId) => {
+    saveUserRashi(rashiId);
+    setUserRashi(rashiId);
     setNotifPromptOpen(false);
     const res = await requestAndEnableAllAlerts(allHolidays);
     setDailyAlerts(res.dailyEnabled);
     setEveAlerts(res.eveEnabled);
+  };
+
+  const handleChangeUserRashi = async (rashiId: RashiId) => {
+    saveUserRashi(rashiId);
+    setUserRashi(rashiId);
+    if (dailyAlerts) {
+      await scheduleDailyMorningPanchanga(allHolidays);
+    }
   };
 
   const handleDismissNotificationsPrompt = () => {
@@ -481,6 +503,15 @@ export function App() {
                 </button>
               </div>
             </div>
+
+            {/* Daily Rashi Bhavishya Card (auto-updated daily from GitHub Pages + offline fallback) */}
+            <RashiCard
+              userRashi={userRashi}
+              todayKey={todayKey}
+              rashiMap={rashiMap}
+              language={language}
+              onChangeUserRashi={handleChangeUserRashi}
+            />
 
             {/* 2. BELOW THE FOLD: Upcoming Festivals */}
             <section className="space-y-3">
