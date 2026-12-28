@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Bell, BellOff, CalendarArrowDown, Search, Share2, Sparkles, Star, Sun, X } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
+import { Share } from '@capacitor/share';
 import { Header } from './components/Header';
 import { CalendarGrid } from './components/CalendarGrid';
 import { DayDetailsModal } from './components/DayDetailsModal';
@@ -335,7 +336,14 @@ export function App() {
   const handleShareApp = async () => {
     const text = `ಕನ್ನಡ ಪಂಚಾಂಗ (Kannada Calendar) — Karnataka govt holidays, festivals, daily Rahu Kala, Tithi & reminders offline! 🙏\n${PLAY_STORE_URL}`;
     try {
-      if (navigator.share) {
+      if (Capacitor.isNativePlatform()) {
+        await Share.share({
+          title: 'ಕನ್ನಡ ಪಂಚಾಂಗ',
+          text,
+          url: PLAY_STORE_URL,
+          dialogTitle: 'Share ಕನ್ನಡ ಪಂಚಾಂಗ',
+        });
+      } else if (navigator.share) {
         await navigator.share({ title: 'ಕನ್ನಡ ಪಂಚಾಂಗ', text, url: PLAY_STORE_URL });
       } else {
         await navigator.clipboard.writeText(text);

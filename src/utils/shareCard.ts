@@ -1,3 +1,6 @@
+import { Capacitor } from '@capacitor/core';
+import { Filesystem, Directory } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import type { HolidayRecord } from '../types';
 import { MONTHS_EN, MONTHS_KN, parseDateKey } from './kannada';
 
@@ -112,8 +115,27 @@ export async function shareHolidayWish(holiday: HolidayRecord): Promise<'shared'
   });
 
   const fileName = `${holiday.date}-kannada-wish.png`;
-  const file = new File([blob], fileName, { type: 'image/png' });
   const shareText = `${holiday.nameKn} (${holiday.nameEn}) — ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! 🙏\n\nDownload ಕನ್ನಡ ಪಂಚಾಂಗ:\nhttps://play.google.com/store/apps/details?id=in.kannadacalendar.app`;
+
+  // Native Android: save PNG to Cache directory and open real Android Share Sheet (WhatsApp, etc.)
+  if (Capacitor.isNativePlatform()) {
+    const dataUrl = canvas.toDataURL('image/png');
+    const base64Data = dataUrl.split(',')[1];
+    const saved = await Filesystem.writeFile({
+      path: fileName,
+      data: base64Data,
+      directory: Directory.Cache,
+    });
+    await Share.share({
+      title: holiday.nameKn,
+      text: shareText,
+      files: [saved.uri],
+      dialogTitle: 'Share Greeting Card',
+    });
+    return 'shared';
+  }
+
+  const file = new File([blob], fileName, { type: 'image/png' });
 
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     await navigator.share({
