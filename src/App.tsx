@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, BellOff, CalendarArrowDown, Search, Share2, Sparkles, Star, Sun, X } from 'lucide-react';
+import { Bell, BellOff, Search, Share2, Sparkles, Star, Sun, X } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { Share } from '@capacitor/share';
@@ -37,8 +37,6 @@ import {
   CATEGORY_META,
   MONTHS_EN,
   MONTHS_KN,
-  buildIcsCalendar,
-  downloadTextFile,
   getHolidaysForYear,
   getTodayKey,
   parseDateKey,
@@ -54,7 +52,7 @@ import {
   toggleDailyPanchangaAlerts,
   toggleFestivalEveAlerts,
 } from './utils/notifications';
-import { initAndShowBannerAd, maybeShowInterstitial } from './utils/admob';
+import { initAndShowBannerAd } from './utils/admob';
 
 const ALL_CATEGORIES: Array<'all' | HolidayCategory> = [
   'all',
@@ -371,12 +369,6 @@ export function App() {
     }
   };
 
-  const handleExportIcs = () => {
-    const ics = buildIcsCalendar(allHolidays);
-    downloadTextFile('kannada-calendar-2026-2027.ics', ics, 'text/calendar;charset=utf-8');
-    maybeShowInterstitial();
-  };
-
   return (
     <div className={`min-h-screen w-full overflow-x-clip ${Capacitor.isNativePlatform() ? 'pb-24' : 'pb-12'}`}>
       <Header language={language} onLanguageChange={setLanguage} />
@@ -652,13 +644,6 @@ export function App() {
                 >
                   <Star className="h-3.5 w-3.5 fill-[#d97706] text-[#d97706]" />
                   {language === 'en' ? 'Rate 5★' : 'ರೇಟಿಂಗ್ ನೀಡಿ'}
-                </button>
-                <button
-                  onClick={handleExportIcs}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#b91c1c]/30 bg-[#fff5f5] px-3 py-1.5 text-xs font-bold text-[#991b1b] transition hover:bg-[#feecec]"
-                >
-                  <CalendarArrowDown className="h-3.5 w-3.5" />
-                  {language === 'en' ? 'Export (.ics)' : 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ (.ics)'}
                 </button>
               </div>
               <span className="font-semibold">
