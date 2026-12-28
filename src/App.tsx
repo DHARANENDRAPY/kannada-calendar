@@ -1,11 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, BellOff, CalendarArrowDown, Search, Sparkles, Sun, X } from 'lucide-react';
+import { Bell, BellOff, CalendarArrowDown, Search, Share2, Sparkles, Star, Sun, X } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { Header } from './components/Header';
 import { CalendarGrid } from './components/CalendarGrid';
 import { DayDetailsModal } from './components/DayDetailsModal';
 import { NotificationPromptModal } from './components/NotificationPromptModal';
+import { FestivalWishBanner } from './components/FestivalWishBanner';
+import {
+  PLAY_STORE_URL,
+  RateAppModal,
+  markRatePromptDeferred,
+  markRatePromptOptOut,
+  openPlayStoreRating,
+  shouldShowWeeklyRatePrompt,
+} from './components/RateAppModal';
 import { FestivalListView } from './components/FestivalListView';
 import { LongWeekendsView } from './components/LongWeekendsView';
 import type {
@@ -72,8 +81,13 @@ export function App() {
   const [eveAlerts, setEveAlerts] = useState<boolean>(() => getFestivalAlertsEnabled());
   const [dailyAlerts, setDailyAlerts] = useState<boolean>(() => getDailyPanchangaEnabled());
   const [notifPromptOpen, setNotifPromptOpen] = useState<boolean>(false);
+  const [rateModalOpen, setRateModalOpen] = useState<boolean>(false);
   const modalOpenRef = useRef(modalOpen);
   modalOpenRef.current = modalOpen;
+  const rateModalRef = useRef(rateModalOpen);
+  rateModalRef.current = rateModalOpen;
+  const notifModalRef = useRef(notifPromptOpen);
+  notifModalRef.current = notifPromptOpen;
 
   // Handle Android hardware back button: close popup first before exiting app
   useEffect(() => {
@@ -82,6 +96,10 @@ export function App() {
     CapApp.addListener('backButton', ({ canGoBack }) => {
       if (modalOpenRef.current) {
         setModalOpen(false);
+      } else if (rateModalRef.current) {
+        setRateModalOpen(false);
+      } else if (notifModalRef.current) {
+        setNotifPromptOpen(false);
       } else if (canGoBack) {
         window.history.back();
       } else {
@@ -115,6 +133,11 @@ export function App() {
           setTimeout(() => {
             if (active) setNotifPromptOpen(true);
           }, 900);
+        } else if (shouldShowWeeklyRatePrompt()) {
+          // Ask for Play Store rating gently once a week
+          setTimeout(() => {
+            if (active) setRateModalOpen(true);
+          }, 1500);
         }
       } finally {
         if (active) setLoading(false);
@@ -297,10 +320,30 @@ export function App() {
     [notesByDate, selectedDate]
   );
 
-  const upcomingHolidays = useMemo(
-    () => allHolidays.filter((h) => h.date >= todayKey).slice(0, 6),
-    [allHolidays, todayKey]
-  );
+  // Always include current year + next year so upcoming never runs empty in December
+  const upcomingHolidays = useMemo(() => {
+    const cur = getHolidaysForYear(allHolidays, today.getFullYear());
+    const next = getHolidaysForYear(allHolidays, today.getFullYear() + 1);
+    return [...cur, ...next].filter((h) => h.date >= todayKey).slice(0, 6);
+  }, [allHolidays, today, todayKey]);
+
+  const todayFestival = useMemo(() => {
+    const cur = getHolidaysForYear(allHolidays, today.getFullYear());
+    return cur.find((h) => h.date === todayKey) || null;
+  }, [allHolidays, today, todayKey]);
+
+  const handleShareApp = async () => {
+    const text = `ಕನ್ನಡ ಪಂಚಾಂಗ (Kannada Calendar) — Karnataka govt holidays, festivals, daily Rahu Kala, Tithi & reminders offline! 🙏\n${PLAY_STORE_URL}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'ಕನ್ನಡ ಪಂಚಾಂಗ', text, url: PLAY_STORE_URL });
+      } else {
+        await navigator.clipboard.writeText(text);
+      }
+    } catch {
+      // Cancelled
+    }
+  };
 
   const handleExportIcs = () => {
     const ics = buildIcsCalendar(allHolidays);
@@ -322,6 +365,15 @@ export function App() {
           </div>
         ) : (
           <div className="space-y-10">
+            {/* Special Festive Wishing Card (auto-shown on festival/holiday days!) */}
+            {todayFestival && (
+              <FestivalWishBanner
+                holiday={todayFestival}
+                language={language}
+                onOpenDetails={() => handleSelectDate(todayFestival.date)}
+              />
+            )}
+
             {/* 1. FIRST THING USER SEES: Classic Shabdhimatt-Inspired Paper Wall Calendar */}
             <CalendarGrid
               year={year}
@@ -549,18 +601,34 @@ export function App() {
               />
             </section>
 
-            {/* Clean Consumer Footer (zero database/developer jargon) */}
-            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d9c7ab] pt-5 text-xs text-[#6f5444]">
+            {/* Clean Consumer Footer with Share App, Rate Us & Export */}
+            <footer className="flex flex-col gap-3 border-t border-[#d9c7ab] pt-5 text-xs text-[#6f5444]">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={handleShareApp}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#b91c1c] px-3 py-1.5 text-xs font-bold text-[#fef08a] transition hover:bg-[#991b1b]"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  {language === 'en' ? 'Share App' : 'ಆಪ್ ಹಂಚಿಕೊಳ್ಳಿ'}
+                </button>
+                <button
+                  onClick={() => openPlayStoreRating()}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#d9c7ab] bg-[#fbf3e4] px-3 py-1.5 text-xs font-bold text-[#5b3d2e] transition hover:bg-[#f4e8d2]"
+                >
+                  <Star className="h-3.5 w-3.5 fill-[#d97706] text-[#d97706]" />
+                  {language === 'en' ? 'Rate 5★' : 'ರೇಟಿಂಗ್ ನೀಡಿ'}
+                </button>
+                <button
+                  onClick={handleExportIcs}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#b91c1c]/30 bg-[#fff5f5] px-3 py-1.5 text-xs font-bold text-[#991b1b] transition hover:bg-[#feecec]"
+                >
+                  <CalendarArrowDown className="h-3.5 w-3.5" />
+                  {language === 'en' ? 'Export (.ics)' : 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ (.ics)'}
+                </button>
+              </div>
               <span className="font-semibold">
                 © {year} ಕನ್ನಡ ಪಂಚಾಂಗ • Kannada Calendar
               </span>
-              <button
-                onClick={handleExportIcs}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#b91c1c]/30 bg-[#fff5f5] px-3 py-1.5 text-xs font-bold text-[#991b1b] transition hover:bg-[#feecec]"
-              >
-                <CalendarArrowDown className="h-3.5 w-3.5" />
-                {language === 'en' ? 'Add to Phone Calendar (.ics)' : 'ಫೋನ್ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ (.ics)'}
-              </button>
             </footer>
           </div>
         )}
@@ -585,6 +653,24 @@ export function App() {
         language={language}
         onAllow={handleAllowNotificationsFromPrompt}
         onLater={handleDismissNotificationsPrompt}
+      />
+
+      {/* Gentle Weekly Rating Prompt */}
+      <RateAppModal
+        open={rateModalOpen}
+        language={language}
+        onRate={() => {
+          setRateModalOpen(false);
+          openPlayStoreRating();
+        }}
+        onLater={() => {
+          markRatePromptDeferred();
+          setRateModalOpen(false);
+        }}
+        onNever={() => {
+          markRatePromptOptOut();
+          setRateModalOpen(false);
+        }}
       />
     </div>
   );

@@ -113,7 +113,7 @@ export async function shareHolidayWish(holiday: HolidayRecord): Promise<'shared'
 
   const fileName = `${holiday.date}-kannada-wish.png`;
   const file = new File([blob], fileName, { type: 'image/png' });
-  const shareText = `${holiday.nameKn} (${holiday.nameEn}) — ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! 🙏`;
+  const shareText = `${holiday.nameKn} (${holiday.nameEn}) — ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! 🙏\n\nDownload ಕನ್ನಡ ಪಂಚಾಂಗ:\nhttps://play.google.com/store/apps/details?id=in.kannadacalendar.app`;
 
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     await navigator.share({

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">ಕನ್ನಡ ಕ್ಯಾಲೆಂಡರ್</string>
-    <string name="title_activity_main">ಕನ್ನಡ ಕ್ಯಾಲೆಂಡರ್</string>
+    <string name="app_name">ಕನ್ನಡ ಪಂಚಾಂಗ</string>
+    <string name="title_activity_main">ಕನ್ನಡ ಪಂಚಾಂಗ</string>
     <string name="package_name">in.kannadacalendar.app</string>
     <string name="custom_url_scheme">in.kannadacalendar.app</string>
 </resources>

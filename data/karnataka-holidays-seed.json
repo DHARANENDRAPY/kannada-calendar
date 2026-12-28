@@ -598,5 +598,325 @@
     "panchanga": "ಮಾರ್ಗಶಿರ ಕೃಷ್ಣ",
     "descriptionEn": "Christmas Day (falls on 4th Saturday in 2027).",
     "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ಜನ್ಮದಿನದ ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ."
+  },
+  {
+    "date": "2028-01-01",
+    "nameEn": "New Year's Day",
+    "nameKn": "ಹೊಸ ವರ್ಷದ ದಿನ",
+    "category": "restricted",
+    "region": "All Karnataka",
+    "panchanga": "ಪುಷ್ಯ ಶುಕ್ಲ",
+    "descriptionEn": "Gregorian New Year observed as an optional holiday.",
+    "descriptionKn": "ಐಚ್ಛಿಕ ರಜೆಯಾಗಿ ಆಚರಿಸಲಾಗುವ ಹೊಸ ವರ್ಷ."
+  },
+  {
+    "date": "2028-01-15",
+    "nameEn": "Makara Sankranti / Uttarayana Punyakala",
+    "nameKn": "ಮಕರ ಸಂಕ್ರಾಂತಿ / ಉತ್ತರಾಯಣ ಪುಣ್ಯಕಾಲ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಪುಷ್ಯ / ಉತ್ತರಾಯಣ",
+    "descriptionEn": "Major Karnataka harvest festival celebrated with Ellu-Bella and sugarcane.",
+    "descriptionKn": "ಎಳ್ಳು-ಬೆಲ್ಲ ಹಂಚಿ, ಕಬ್ಬು ಮತ್ತು ರಾಸುಗಳನ್ನು ಸಿಂಗರಿಸಿ ಆಚರಿಸುವ ಸುಗ್ಗಿ ಹಬ್ಬ."
+  },
+  {
+    "date": "2028-01-26",
+    "nameEn": "Republic Day",
+    "nameKn": "ಗಣರಾಜ್ಯೋತ್ಸವ",
+    "category": "national",
+    "region": "All India",
+    "panchanga": "ಪುಷ್ಯ ಅಮಾವಾಸ್ಯೆ",
+    "descriptionEn": "National holiday commemorating the Constitution of India.",
+    "descriptionKn": "ಭಾರತ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದ ದಿನದ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ."
+  },
+  {
+    "date": "2028-02-23",
+    "nameEn": "Maha Shivaratri",
+    "nameKn": "ಮಹಾ ಶಿವರಾತ್ರಿ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಮಾಘ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
+    "descriptionEn": "Sacred night dedicated to Lord Shiva with fasting and all-night jaagaran.",
+    "descriptionKn": "ಶಿವನ ಆರಾಧನೆ, ಉಪವಾಸ ಮತ್ತು ಜಾಗರಣೆಯ ಪವಿತ್ರ ಹಬ್ಬ."
+  },
+  {
+    "date": "2028-02-27",
+    "nameEn": "Khutub-e-Ramzan (Id-ul-Fitr)",
+    "nameKn": "ರಂಜಾನ್ (ಈದ್-ಉಲ್-ಫಿತರ್)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಫಾಲ್ಗುಣ ಶುಕ್ಲ",
+    "descriptionEn": "Festival marking the end of the holy month of Ramadan (subject to moon sighting).",
+    "descriptionKn": "ಪವಿತ್ರ ರಂಜಾನ್ ಮಾಸದ ಸಮಾಪ್ತಿಯ ಹಬ್ಬ (ಚಂದ್ರ ದರ್ಶನಕ್ಕೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ)."
+  },
+  {
+    "date": "2028-03-27",
+    "nameEn": "Chandramana Ugadi",
+    "nameKn": "ಚಾಂದ್ರಮಾನ ಯುಗಾದಿ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ಪಾಡ್ಯ • ಕೀಲಕ ನಾಮ ಸಂವತ್ಸರ",
+    "descriptionEn": "Kannada New Year celebrated with Bevu-Bella, Panchanga Shravana, and Holige.",
+    "descriptionKn": "ಬೇವು-ಬೆಲ್ಲ ಸೇವನೆ, ಪಂಚಾಂಗ ಶ್ರವಣ ಮತ್ತು ಹೋಳಿಗೆಯೊಂದಿಗೆ ಆಚರಿಸುವ ಕನ್ನಡ ಹೊಸ ವರ್ಷ."
+  },
+  {
+    "date": "2028-04-14",
+    "nameEn": "Dr. B. R. Ambedkar Jayanthi & Good Friday",
+    "nameKn": "ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ / ಶುಭ ಶುಕ್ರವಾರ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಚೈತ್ರ ಕೃಷ್ಣ",
+    "descriptionEn": "Birth anniversary of Dr. B. R. Ambedkar, coinciding with Good Friday in 2028.",
+    "descriptionKn": "ಸಂವಿಧಾನ ಶಿಲ್ಪಿ ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ ಹಾಗೂ ಗುಡ್ ಫ್ರೈಡೇ."
+  },
+  {
+    "date": "2028-05-01",
+    "nameEn": "May Day (Labour Day)",
+    "nameKn": "ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ವೈಶಾಖ ಶುಕ್ಲ",
+    "descriptionEn": "International Workers' Day.",
+    "descriptionKn": "ವಿಶ್ವ ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ."
+  },
+  {
+    "date": "2028-05-05",
+    "nameEn": "Bakrid (Id-ul-Adha)",
+    "nameKn": "ಬಕ್ರೀದ್ (ಈದ್-ಉಲ್-ಜುಹಾ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ವೈಶಾಖ ಶುಕ್ಲ",
+    "descriptionEn": "Festival of sacrifice (subject to moon sighting).",
+    "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ದಾನದ ಬಕ್ರೀದ್ ಹಬ್ಬ."
+  },
+  {
+    "date": "2028-08-15",
+    "nameEn": "Independence Day",
+    "nameKn": "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ",
+    "category": "national",
+    "region": "All India",
+    "panchanga": "ಶ್ರಾವಣ ಕೃಷ್ಣ",
+    "descriptionEn": "National holiday celebrating India's independence.",
+    "descriptionKn": "ಭಾರತದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆಯ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ."
+  },
+  {
+    "date": "2028-08-23",
+    "nameEn": "Varasiddhi Vinayaka Vrata (Ganesha Chaturthi)",
+    "nameKn": "ವರಸಿದ್ಧಿ ವಿನಾಯಕ ವ್ರತ (ಗಣೇಶ ಚತುರ್ಥಿ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಭಾದ್ರಪದ ಶುಕ್ಲ ಚತುರ್ಥಿ",
+    "descriptionEn": "Grand festival celebrating Lord Ganesha across Karnataka.",
+    "descriptionKn": "ಸಂಭ್ರಮದ ಶ್ರೀ ವಿನಾಯಕ ಚತುರ್ಥಿ ಹಬ್ಬ."
+  },
+  {
+    "date": "2028-09-27",
+    "nameEn": "Vijayadashami (Mysuru Dasara)",
+    "nameKn": "ವಿಜಯದಶಮಿ (ಮೈಸೂರು ದಸರಾ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ದಶಮಿ",
+    "descriptionEn": "Grand finale of Nada Habba Mysuru Dasara with Jamboo Savari.",
+    "descriptionKn": "ನಾಡಹಬ್ಬ ಮೈಸೂರು ದಸರಾದ ಜಂಬೂ ಸವಾರಿ ದಿನ."
+  },
+  {
+    "date": "2028-10-02",
+    "nameEn": "Mahatma Gandhi Jayanthi",
+    "nameKn": "ಮಹಾತ್ಮ ಗಾಂಧಿ ಜಯಂತಿ",
+    "category": "national",
+    "region": "All India",
+    "panchanga": "ಆಶ್ವಯುಜ ಹುಣ್ಣಿಮೆ",
+    "descriptionEn": "Birth anniversary of Mahatma Gandhi.",
+    "descriptionKn": "ರಾಷ್ಟ್ರಪಿತ ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರ ಜನ್ಮದಿನ."
+  },
+  {
+    "date": "2028-10-17",
+    "nameEn": "Deepavali (Naraka Chaturdashi / Lakshmi Pooja)",
+    "nameKn": "ದೀಪಾವಳಿ (ಲಕ್ಷ್ಮಿ ಪೂಜೆ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಆಶ್ವಯುಜ ಅಮಾವಾಸ್ಯೆ",
+    "descriptionEn": "Festival of lights celebrating prosperity and victory of light over darkness.",
+    "descriptionKn": "ಬೆಳಕಿನ ಹಬ್ಬ ದೀಪಾವಳಿ ಮತ್ತು ಲಕ್ಷ್ಮಿ ಪೂಜೆ."
+  },
+  {
+    "date": "2028-11-01",
+    "nameEn": "Kannada Rajyotsava",
+    "nameKn": "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ",
+    "descriptionEn": "Karnataka Formation Day (Nada Habba).",
+    "descriptionKn": "ಕರ್ನಾಟಕ ಏಕೀಕರಣ ದಿನದ ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ."
+  },
+  {
+    "date": "2028-12-25",
+    "nameEn": "Christmas Day",
+    "nameKn": "ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಮಾರ್ಗಶಿರ ಶುಕ್ಲ",
+    "descriptionEn": "Christian festival celebrating the birth of Jesus Christ.",
+    "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ಜನ್ಮದಿನದ ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-01-01",
+    "nameEn": "New Year's Day",
+    "nameKn": "ಹೊಸ ವರ್ಷದ ದಿನ",
+    "category": "restricted",
+    "region": "All Karnataka",
+    "panchanga": "ಪುಷ್ಯ ಶುಕ್ಲ",
+    "descriptionEn": "Gregorian New Year observed as an optional holiday.",
+    "descriptionKn": "ಐಚ್ಛಿಕ ರಜೆಯಾಗಿ ಆಚರಿಸಲಾಗುವ ಹೊಸ ವರ್ಷ."
+  },
+  {
+    "date": "2029-01-15",
+    "nameEn": "Makara Sankranti / Uttarayana Punyakala",
+    "nameKn": "ಮಕರ ಸಂಕ್ರಾಂತಿ / ಉತ್ತರಾಯಣ ಪುಣ್ಯಕಾಲ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಪುಷ್ಯ / ಉತ್ತರಾಯಣ",
+    "descriptionEn": "Major Karnataka harvest festival celebrated with Ellu-Bella and sugarcane.",
+    "descriptionKn": "ಎಳ್ಳು-ಬೆಲ್ಲ ಹಂಚಿ, ಕಬ್ಬು ಮತ್ತು ರಾಸುಗಳನ್ನು ಸಿಂಗರಿಸಿ ಆಚರಿಸುವ ಸುಗ್ಗಿ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-01-26",
+    "nameEn": "Republic Day",
+    "nameKn": "ಗಣರಾಜ್ಯೋತ್ಸವ",
+    "category": "national",
+    "region": "All India",
+    "panchanga": "ಮಾಘ ಶುಕ್ಲ",
+    "descriptionEn": "National holiday commemorating the Constitution of India.",
+    "descriptionKn": "ಭಾರತ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದ ದಿನದ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-02-11",
+    "nameEn": "Maha Shivaratri",
+    "nameKn": "ಮಹಾ ಶಿವರಾತ್ರಿ",
+    "category": "regional",
+    "region": "All Karnataka",
+    "panchanga": "ಮಾಘ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
+    "descriptionEn": "Sacred night dedicated to Lord Shiva (falls on Sunday in 2029).",
+    "descriptionKn": "ಶಿವನ ಆರಾಧನೆ ಮತ್ತು ಜಾಗರಣೆಯ ಪವಿತ್ರ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-02-14",
+    "nameEn": "Khutub-e-Ramzan (Id-ul-Fitr)",
+    "nameKn": "ರಂಜಾನ್ (ಈದ್-ಉಲ್-ಫಿತರ್)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಫಾಲ್ಗುಣ ಶುಕ್ಲ",
+    "descriptionEn": "Festival marking the end of Ramadan (subject to moon sighting).",
+    "descriptionKn": "ಪವಿತ್ರ ರಂಜಾನ್ ಮಾಸದ ಸಮಾಪ್ತಿಯ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-03-30",
+    "nameEn": "Good Friday",
+    "nameKn": "ಶುಭ ಶುಕ್ರವಾರ (ಗುಡ್ ಫ್ರೈಡೇ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಫಾಲ್ಗುಣ ಹುಣ್ಣಿಮೆ",
+    "descriptionEn": "Christian observance commemorating the crucifixion of Jesus Christ.",
+    "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ತ್ಯಾಗವನ್ನು ಸ್ಮರಿಸುವ ಪವಿತ್ರ ದಿನ."
+  },
+  {
+    "date": "2029-04-14",
+    "nameEn": "Chandramana Ugadi & Ambedkar Jayanthi",
+    "nameKn": "ಚಾಂದ್ರಮಾನ ಯುಗಾದಿ / ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ಪಾಡ್ಯ • ಸೌಮ್ಯ ನಾಮ ಸಂವತ್ಸರ",
+    "descriptionEn": "Kannada New Year coinciding with Dr. B. R. Ambedkar Jayanthi in 2029.",
+    "descriptionKn": "ಕನ್ನಡ ಹೊಸ ವರ್ಷ ಯುಗಾದಿ ಹಾಗೂ ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ."
+  },
+  {
+    "date": "2029-04-24",
+    "nameEn": "Bakrid (Id-ul-Adha)",
+    "nameKn": "ಬಕ್ರೀದ್ (ಈದ್-ಉಲ್-ಜುಹಾ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ",
+    "descriptionEn": "Festival of sacrifice (subject to moon sighting).",
+    "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ದಾನದ ಬಕ್ರೀದ್ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-05-01",
+    "nameEn": "May Day (Labour Day)",
+    "nameKn": "ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ವೈಶಾಖ ಕೃಷ್ಣ",
+    "descriptionEn": "International Workers' Day.",
+    "descriptionKn": "ವಿಶ್ವ ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ."
+  },
+  {
+    "date": "2029-08-15",
+    "nameEn": "Independence Day",
+    "nameKn": "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ",
+    "category": "national",
+    "region": "All India",
+    "panchanga": "ಶ್ರಾವಣ ಶುಕ್ಲ",
+    "descriptionEn": "National holiday celebrating India's independence.",
+    "descriptionKn": "ಭಾರತದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆಯ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-09-11",
+    "nameEn": "Varasiddhi Vinayaka Vrata (Ganesha Chaturthi)",
+    "nameKn": "ವರಸಿದ್ಧಿ ವಿನಾಯಕ ವ್ರತ (ಗಣೇಶ ಚತುರ್ಥಿ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಭಾದ್ರಪದ ಶುಕ್ಲ ಚತುರ್ಥಿ",
+    "descriptionEn": "Grand festival celebrating Lord Ganesha across Karnataka.",
+    "descriptionKn": "ಸಂಭ್ರಮದ ಶ್ರೀ ವಿನಾಯಕ ಚತುರ್ಥಿ ಹಬ್ಬ."
+  },
+  {
+    "date": "2029-10-02",
+    "nameEn": "Mahatma Gandhi Jayanthi",
+    "nameKn": "ಮಹಾತ್ಮ ಗಾಂಧಿ ಜಯಂತಿ",
+    "category": "national",
+    "region": "All India",
+    "panchanga": "ಭಾದ್ರಪದ ಕೃಷ್ಣ",
+    "descriptionEn": "Birth anniversary of Mahatma Gandhi.",
+    "descriptionKn": "ರಾಷ್ಟ್ರಪಿತ ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರ ಜನ್ಮದಿನ."
+  },
+  {
+    "date": "2029-10-16",
+    "nameEn": "Vijayadashami (Mysuru Dasara)",
+    "nameKn": "ವಿಜಯದಶಮಿ (ಮೈಸೂರು ದಸರಾ)",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ದಶಮಿ",
+    "descriptionEn": "Grand finale of Nada Habba Mysuru Dasara with Jamboo Savari.",
+    "descriptionKn": "ನಾಡಹಬ್ಬ ಮೈಸೂರು ದಸರಾದ ಜಂಬೂ ಸವಾರಿ ದಿನ."
+  },
+  {
+    "date": "2029-11-01",
+    "nameEn": "Kannada Rajyotsava",
+    "nameKn": "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಆಶ್ವಯುಜ ಕೃಷ್ಣ",
+    "descriptionEn": "Karnataka Formation Day (Nada Habba).",
+    "descriptionKn": "ಕರ್ನಾಟಕ ಏಕೀಕರಣ ದಿನದ ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ."
+  },
+  {
+    "date": "2029-11-05",
+    "nameEn": "Deepavali (Balipadyami)",
+    "nameKn": "ಬಲಿಪಾಡ್ಯಮಿ / ದೀಪಾವಳಿ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಕಾರ್ತಿಕ ಶುಕ್ಲ ಪಾಡ್ಯ",
+    "descriptionEn": "Festival of lights celebrating King Bali.",
+    "descriptionKn": "ಬೆಳಕಿನ ಹಬ್ಬ ಬಲಿಪಾಡ್ಯಮಿ / ದೀಪಾವಳಿ."
+  },
+  {
+    "date": "2029-12-25",
+    "nameEn": "Christmas Day",
+    "nameKn": "ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ",
+    "category": "state_govt",
+    "region": "All Karnataka",
+    "panchanga": "ಮಾರ್ಗಶಿರ ಕೃಷ್ಣ",
+    "descriptionEn": "Christian festival celebrating the birth of Jesus Christ.",
+    "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ಜನ್ಮದಿನದ ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ."
   }
 ]

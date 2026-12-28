@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'in.kannadacalendar.app',
-  appName: 'ಕನ್ನಡ ಕ್ಯಾಲೆಂಡರ್',
+  appName: 'ಕನ್ನಡ ಪಂಚಾಂಗ',
   webDir: 'dist',
   server: {
     androidScheme: 'https',

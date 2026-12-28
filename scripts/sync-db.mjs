@@ -11,7 +11,7 @@ const SEED_PATH = path.join(ROOT, 'data', 'karnataka-holidays-seed.json');
 const DB_PATH = path.join(ROOT, 'data', 'kannada_calendar.db');
 const PUBLIC_JSON_PATH = path.join(ROOT, 'public', 'data', 'calendar-db.json');
 
-const YEARS = [2026, 2027];
+const YEARS = [2026, 2027, 2028, 2029];
 
 async function fetchNagerHolidays(year) {
   const url = `https://date.nager.at/api/v3/PublicHolidays/${year}/IN`;
