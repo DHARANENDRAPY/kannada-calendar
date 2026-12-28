@@ -48,8 +48,6 @@ import {
   cancelPersonalReminder,
   getDailyPanchangaEnabled,
   getFestivalAlertsEnabled,
-  hasSeenNotificationPrompt,
-  markNotificationPromptSeen,
   requestAndEnableAllAlerts,
   scheduleDailyMorningPanchanga,
   schedulePersonalReminder,
@@ -89,7 +87,7 @@ export function App() {
   const [notes, setNotes] = useState<PersonalNote[]>([]);
   const [eveAlerts, setEveAlerts] = useState<boolean>(() => getFestivalAlertsEnabled());
   const [dailyAlerts, setDailyAlerts] = useState<boolean>(() => getDailyPanchangaEnabled());
-  const [notifPromptOpen, setNotifPromptOpen] = useState<boolean>(false);
+  const [notifPromptOpen, setNotifPromptOpen] = useState<boolean>(() => !getSavedRashi());
   const [rateModalOpen, setRateModalOpen] = useState<boolean>(false);
   const [userRashi, setUserRashi] = useState<RashiId>(() => getSavedRashi() || 'mesha');
   const [rashiMap, setRashiMap] = useState<Partial<Record<RashiId, DailyRashiReading>>>({});
@@ -110,7 +108,8 @@ export function App() {
       } else if (rateModalRef.current) {
         setRateModalOpen(false);
       } else if (notifModalRef.current) {
-        setNotifPromptOpen(false);
+        // Mandatory onboarding gate: exit app instead of dismissing without selecting Rashi
+        CapApp.exitApp();
       } else if (canGoBack) {
         window.history.back();
       } else {
@@ -138,14 +137,16 @@ export function App() {
         setNotes(storedNotes);
         setRashiMap(dailyRashis);
 
-        // Keep 21-day daily Panchanga notification queue topped up if enabled
-        if (getDailyPanchangaEnabled()) {
+        // Require Rashi + notification onboarding on every launch until user picks their Rashi
+        if (!getSavedRashi()) {
+          setNotifPromptOpen(true);
+        } else if (getDailyPanchangaEnabled()) {
           scheduleDailyMorningPanchanga(snap.holidays);
-        } else if (!hasSeenNotificationPrompt()) {
-          // Gentle first-open prompt asking user to allow daily Panchanga & festival alerts
-          setTimeout(() => {
-            if (active) setNotifPromptOpen(true);
-          }, 900);
+          if (shouldShowWeeklyRatePrompt()) {
+            setTimeout(() => {
+              if (active) setRateModalOpen(true);
+            }, 1500);
+          }
         } else if (shouldShowWeeklyRatePrompt()) {
           // Ask for Play Store rating gently once a week
           setTimeout(() => {
@@ -284,11 +285,6 @@ export function App() {
     if (dailyAlerts) {
       await scheduleDailyMorningPanchanga(allHolidays);
     }
-  };
-
-  const handleDismissNotificationsPrompt = () => {
-    markNotificationPromptSeen();
-    setNotifPromptOpen(false);
   };
 
   const allHolidays = snapshot?.holidays || [];
@@ -686,12 +682,11 @@ export function App() {
         onDeleteNote={handleDeleteNote}
       />
 
-      {/* First-open Notification Permission Prompt */}
+      {/* Mandatory First-Open Rashi & Notification Setup */}
       <NotificationPromptModal
         open={notifPromptOpen}
         language={language}
-        onAllow={handleAllowNotificationsFromPrompt}
-        onLater={handleDismissNotificationsPrompt}
+        onComplete={handleAllowNotificationsFromPrompt}
       />
 
       {/* Gentle Weekly Rating Prompt */}
