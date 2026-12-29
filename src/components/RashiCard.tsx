@@ -15,6 +15,7 @@ interface RashiCardProps {
   todayKey: string;
   rashiMap: Partial<Record<RashiId, DailyRashiReading>>;
   dataSource?: RashiDataSource;
+  isStale?: boolean;
   language: LanguageMode;
   onChangeUserRashi: (id: RashiId) => void;
 }
@@ -24,6 +25,7 @@ export function RashiCard({
   todayKey,
   rashiMap,
   dataSource,
+  isStale,
   language,
   onChangeUserRashi,
 }: RashiCardProps) {
@@ -45,6 +47,16 @@ export function RashiCard({
           {dataSource === 'offline_fallback' && (
             <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">
               {language === 'en' ? 'Offline' : 'ಆಫ್‌ಲೈನ್'}
+            </span>
+          )}
+          {dataSource === 'cache' && (
+            <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[9px] font-bold text-stone-700">
+              {language === 'en' ? 'Cached' : 'ಸಂಗ್ರಹಿತ'}
+            </span>
+          )}
+          {dataSource === 'remote' && isStale && (
+            <span className="rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-bold text-red-800">
+              {language === 'en' ? 'Previous Day' : 'ಹಿಂದಿನ ದಿನ'}
             </span>
           )}
         </div>

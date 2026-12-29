@@ -1,6 +1,6 @@
 {
   "meta": {
-    "syncedAt": "2026-12-28T13:12:23.924Z",
+    "syncedAt": "2026-12-29T17:30:37.282Z",
     "years": [
       2026,
       2027,
@@ -49,6 +49,7 @@
       "panchanga": "ಪುಷ್ಯ ಮಾಸ",
       "descriptionEn": "Gregorian New Year observed as a restricted holiday in Karnataka.",
       "descriptionKn": "ಕರ್ನಾಟಕದಲ್ಲಿ ಐಚ್ಛಿಕ ರಜೆಯಾಗಿ ಆಚರಿಸಲಾಗುವ ಹೊಸ ವರ್ಷ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -64,6 +65,7 @@
       "panchanga": "ಪುಷ್ಯ ಶುಕ್ಲ / ಉತ್ತರಾಯಣ",
       "descriptionEn": "Major harvest festival celebrated with Ellu-Bella, sugarcane, and cattle decoration across Karnataka.",
       "descriptionKn": "ಎಳ್ಳು-ಬೆಲ್ಲ ಹಂಚಿ, ಕಬ್ಬು ಮತ್ತು ರಾಸುಗಳನ್ನು ಸಿಂಗರಿಸಿ ಆಚರಿಸುವ ಪ್ರಮುಖ ಸುಗ್ಗಿ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -79,6 +81,7 @@
       "panchanga": "ಮಾಘ ಶುಕ್ಲ",
       "descriptionEn": "National holiday commemorating the adoption of the Constitution of India in 1950.",
       "descriptionKn": "೧೯೫೦ ರಲ್ಲಿ ಭಾರತೀಯ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದ ದಿನದ ಸ್ಮರಣಾರ್ಥ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -94,6 +97,7 @@
       "panchanga": "ಮಾಘ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
       "descriptionEn": "Sacred night dedicated to Lord Shiva with fasting, abhisheka, and all-night jaagaran.",
       "descriptionKn": "ಶಿವನ ಆರಾಧನೆ, ಉಪವಾಸ ಮತ್ತು ಜಾಗರಣೆಯೊಂದಿಗೆ ಆಚರಿಸುವ ಪವಿತ್ರ ಹಬ್ಬ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -109,6 +113,7 @@
       "panchanga": "ಫಾಲ್ಗುಣ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Festival of colours celebrated enthusiastically especially in North Karnataka (Kama Dahana).",
       "descriptionKn": "ವಿಶೇಷವಾಗಿ ಉತ್ತರ ಕರ್ನಾಟಕದಲ್ಲಿ ಕಾಮದಹನ ಮತ್ತು ಬಣ್ಣದೊಂದಿಗೆ ಆಚರಿಸುವ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -124,6 +129,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ಪಾಡ್ಯ • ಪರಭಾವ ನಾಮ ಸಂವತ್ಸರ",
       "descriptionEn": "Kannada New Year celebrated with Bevu-Bella (neem and jaggery), Panchanga Shravana, and Holige.",
       "descriptionKn": "ಬೇವು-ಬೆಲ್ಲ ಸೇವನೆ, ಪಂಚಾಂಗ ಶ್ರವಣ ಮತ್ತು ಹೋಳಿಗೆಯೊಂದಿಗೆ ಆಚರಿಸುವ ಕನ್ನಡ ಹೊಸ ವರ್ಷ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -139,6 +145,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ",
       "descriptionEn": "Festival marking the end of the holy month of Ramadan.",
       "descriptionKn": "ಪವಿತ್ರ ರಂಜಾನ್ ಉಪವಾಸ ಮಾಸದ ಸಮಾಪ್ತಿಯನ್ನು ಸೂಚಿಸುವ ಹಬ್ಬ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -154,6 +161,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ನವಮಿ",
       "descriptionEn": "Birthday of Lord Rama celebrated with Panaka, Kosambari, and musical concerts across Bengaluru and Karnataka.",
       "descriptionKn": "ಪಾನಕ, ಕೋಸಂಬರಿ ಮತ್ತು ಸಂಗೀತ ಸೇವೆಯೊಂದಿಗೆ ಆಚರಿಸುವ ಶ್ರೀ ರಾಮನ ಜನ್ಮದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -169,6 +177,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ತ್ರಯೋದಶಿ",
       "descriptionEn": "Birth anniversary of Bhagavan Mahaveera, the 24th Tirthankara of Jainism.",
       "descriptionKn": "ಜೈನ ಧರ್ಮದ ೨೪ನೇ ತೀರ್ಥಂಕರ ಭಗವಾನ್ ಮಹಾವೀರರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -184,6 +193,7 @@
       "panchanga": "ಚೈತ್ರ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Historic centuries-old festival of Sri Dharmaraya Swamy temple honouring Draupadi in old Bengaluru.",
       "descriptionKn": "ಹಳೆ ಬೆಂಗಳೂರಿನ ಶ್ರೀ ಧರ್ಮರಾಯ ಸ್ವಾಮಿ ದೇವಸ್ಥಾನದ ಐತಿಹಾಸಿಕ ದ್ರೌಪದಿ ಕರಗ ಉತ್ಸವ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -199,6 +209,7 @@
       "panchanga": "ಚೈತ್ರ ಕೃಷ್ಣ",
       "descriptionEn": "Christian observance commemorating the crucifixion of Jesus Christ.",
       "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ತ್ಯಾಗವನ್ನು ಸ್ಮರಿಸುವ ಕ್ರೈಸ್ತ ಧರ್ಮದ ಪವಿತ್ರ ದಿನ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -214,6 +225,7 @@
       "panchanga": "ಚೈತ್ರ ಕೃಷ್ಣ",
       "descriptionEn": "Birth anniversary of Bharat Ratna Dr. B. R. Ambedkar, architect of the Indian Constitution.",
       "descriptionKn": "ಭಾರತ ಸಂವಿಧಾನ ಶಿಲ್ಪಿ ಭಾರತರತ್ನ ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್ ಅವರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -229,6 +241,7 @@
       "panchanga": "ಮೇಷ ಸಂಕ್ರಾಂತಿ",
       "descriptionEn": "Solar New Year celebrated in coastal Karnataka (Mangaluru, Udupi) and Tulu Nadu.",
       "descriptionKn": "ಕರಾವಳಿ ಕರ್ನಾಟಕ ಮತ್ತು ತುಳುನಾಡಿನಲ್ಲಿ ಆಚರಿಸುವ ಸೌರಮಾನ ಹೊಸ ವರ್ಷ ಬಿಸು ಪರ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -244,6 +257,7 @@
       "panchanga": "ವೈಶಾಖ ಶುಕ್ಲ ತೃತೀಯ",
       "descriptionEn": "Birth anniversary of 12th-century philosopher and social reformer Vishwaguru Basavanna, coinciding with Akshaya Tritiya.",
       "descriptionKn": "ವಿಶ್ವಗುರು ಬಸವಣ್ಣನವರ ಜಯಂತಿ ಮತ್ತು ಶುಭ ಅಕ್ಷಯ ತೃತೀಯ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -259,6 +273,7 @@
       "panchanga": "ವೈಶಾಖ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "International Workers' Day celebrating the contributions of workers.",
       "descriptionKn": "ವಿಶ್ವ ಕಾರ್ಮಿಕರ ಶ್ರಮ ಮತ್ತು ಕೊಡುಗೆಯನ್ನು ಗೌರವಿಸುವ ದಿನ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -274,6 +289,7 @@
       "panchanga": "ಜ್ಯೇಷ್ಠ ಶುಕ್ಲ",
       "descriptionEn": "Festival of sacrifice observed by the Muslim community.",
       "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ದಾನದ ಪ್ರತೀಕವಾದ ಬಕ್ರೀದ್ ಹಬ್ಬ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -289,6 +305,7 @@
       "panchanga": "ಜ್ಯೇಷ್ಠ ಶುಕ್ಲ",
       "descriptionEn": "Day of remembrance marking Ashura / Muharram.",
       "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ಸ್ಮರಣೆಯ ಮೊಹರಂ ಕೊನೆಯ ದಿನ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -304,6 +321,7 @@
       "panchanga": "ಶ್ರಾವಣ ಶುಕ್ಲ",
       "descriptionEn": "National holiday celebrating India's independence in 1947.",
       "descriptionKn": "೧೯೪೭ ರಲ್ಲಿ ಭಾರತ ಸ್ವಾತಂತ್ರ್ಯ ಪಡೆದ ದಿನದ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -319,6 +337,7 @@
       "panchanga": "ಶ್ರಾವಣ ಶುಕ್ಲ ಪಂಚಮಿ",
       "descriptionEn": "Traditional Karnataka festival worshipping Nagadevaru with milk offering, Tambittu, and swings.",
       "descriptionKn": "ನಾಗದೇವರಿಗೆ ಹಾಲೆರೆದು, ತಂಬಿಟ್ಟು ಮಾಡಿ ಆಚರಿಸುವ ಶ್ರಾವಣ ಮಾಸದ ಪ್ರಮುಖ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -334,6 +353,7 @@
       "panchanga": "ಶ್ರಾವಣ ಶುಕ್ಲ ಶುಕ್ರವಾರ",
       "descriptionEn": "Auspicious Friday festival worshipping Goddess Lakshmi for prosperity and family well-being.",
       "descriptionKn": "ಸಂಪತ್ತು ಮತ್ತು ಸಮೃದ್ಧಿಗಾಗಿ ಮಹಾಲಕ್ಷ್ಮಿಯನ್ನು ಪೂಜಿಸುವ ಶ್ರಾವಣ ಶುಕ್ರವಾರದ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -349,6 +369,7 @@
       "panchanga": "ಶ್ರಾವಣ ಶುಕ್ಲ",
       "descriptionEn": "Birthday observance of Prophet Muhammad.",
       "descriptionKn": "ಪ್ರವಾದಿ ಮಹಮ್ಮದ್ ಪೈಗಂಬರರ ಜನ್ಮದಿನಾಚರಣೆ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -364,6 +385,7 @@
       "panchanga": "ಶ್ರಾವಣ ಕೃಷ್ಣ ಅಷ್ಟಮಿ",
       "descriptionEn": "Birth of Lord Krishna celebrated grandly in Udupi Sri Krishna Matha with Vittal Pindi.",
       "descriptionKn": "ಉಡುಪಿ ಶ್ರೀ ಕೃಷ್ಣ ಮಠದಲ್ಲಿ ವಿಟ್ಲ ಪಿಂಡಿಯೊಂದಿಗೆ ವೈಭವದಿಂದ ಆಚರಿಸುವ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -379,6 +401,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಶುಕ್ಲ ತೃತೀಯ",
       "descriptionEn": "Celebrated a day before Ganesha Chaturthi honouring Goddess Gowri with Bagina exchange.",
       "descriptionKn": "ಗಣೇಶ ಚತುರ್ಥಿಯ ಮುನ್ನಾದಿನ ಬಾಗಿನ ನೀಡಿ ಗೌರಮ್ಮನನ್ನು ಪೂಜಿಸುವ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -394,6 +417,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಶುಕ್ಲ ಚತುರ್ಥಿ",
       "descriptionEn": "Grand festival celebrating Lord Ganesha with Modaka, Karjikai, and community pandals.",
       "descriptionKn": "ಮೋದಕ, ಕಡಬು ಮತ್ತು ಸಾರ್ವಜನಿಕ ಉತ್ಸವಗಳೊಂದಿಗೆ ಆಚರಿಸುವ ಗಣೇಶ ಹಬ್ಬ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -409,6 +433,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಕೃಷ್ಣ",
       "descriptionEn": "National holiday honouring the Father of the Nation, Mahatma Gandhi.",
       "descriptionKn": "ರಾಷ್ಟ್ರಪಿತ ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರ ಜನ್ಮದಿನದ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -424,6 +449,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಅಮಾವಾಸ್ಯೆ",
       "descriptionEn": "Day to honour ancestors, marking the eve of Navaratri / Mysuru Dasara.",
       "descriptionKn": "ಪಿತೃಗಳಿಗೆ ತರ್ಪಣ ಸಲ್ಲಿಸಿ, ನವರಾತ್ರಿ / ದಸರಾವನ್ನು ಸ್ವಾಗತಿಸುವ ದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -439,6 +465,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ನವಮಿ",
       "descriptionEn": "Ninth day of Dasara dedicated to worshipping tools, vehicles, books, and instruments.",
       "descriptionKn": "ವಾಹನ, ಯಂತ್ರೋಪಕರಣ ಮತ್ತು ಪುಸ್ತಕಗಳನ್ನು ಪೂಜಿಸುವ ದಸರಾ ಆಯುಧ ಪೂಜೆ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -454,6 +481,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ದಶಮಿ",
       "descriptionEn": "Grand finale of Nada Habba Mysuru Dasara featuring the iconic Jamboo Savari procession.",
       "descriptionKn": "ನಾಡಹಬ್ಬ ಮೈಸೂರು ದಸರಾದ ವಿಶ್ವಪ್ರಸಿದ್ಧ ಜಂಬೂ ಸವಾರಿ ನಡೆಯುವ ವಿಜಯದಶಮಿ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -469,6 +497,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Birth anniversary of Adi Kavi Maharshi Valmiki, author of the Ramayana.",
       "descriptionKn": "ಆದಿಕವಿ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಅವರ ಜನ್ಮದಿನಾಚರಣೆ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -484,6 +513,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಕೃಷ್ಣ",
       "descriptionEn": "Karnataka Formation Day celebrating the unification of Kannada-speaking regions in 1956.",
       "descriptionKn": "೧೯೫೬ ರಲ್ಲಿ ಕರ್ನಾಟಕ ಏಕೀಕರಣವಾದ ಸುವರ್ಣ ದಿನದ ನಾಡಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -499,6 +529,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
       "descriptionEn": "Festival of lights celebrating victory of good over evil with early morning oil bath (Abhyanga).",
       "descriptionKn": "ಎಣ್ಣೆ ಸ್ನಾನ ಮತ್ತು ದೀಪಾಲಂಕಾರದೊಂದಿಗೆ ಆಚರಿಸುವ ದೀಪಾವಳಿಯ ಮೊದಲ ದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -514,6 +545,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಶುಕ್ಲ ಪಾಡ್ಯ",
       "descriptionEn": "Festival of lights welcoming King Bali with lamps, rangoli, and festive sweets.",
       "descriptionKn": "ದೀಪ ಹಚ್ಚಿ, ರಂಗೋಲಿ ಹಾಕಿ ಬಲಿ ಚಕ್ರವರ್ತಿಯನ್ನು ಸ್ವಾಗತಿಸುವ ದೀಪಾವಳಿ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -529,6 +561,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Traditional Kodava harvest festival celebrated with dance and paddy harvesting in Kodagu.",
       "descriptionKn": "ಕೊಡಗು ಜಿಲ್ಲೆಯಲ್ಲಿ ಭತ್ತದ ಕೊಯ್ಲು ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ನೃತ್ಯದೊಂದಿಗೆ ಆಚರಿಸುವ ಹುತ್ತರಿ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -544,6 +577,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಕೃಷ್ಣ",
       "descriptionEn": "Birth anniversary of great Haridasa poet-saint Sri Kanakadasa.",
       "descriptionKn": "ಶ್ರೇಷ್ಠ ದಾಸಶ್ರೇಷ್ಠ ಕವಿ ಶ್ರೀ ಕನಕದಾಸರ ಜನ್ಮದಿನಾಚರಣೆ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -559,6 +593,7 @@
       "panchanga": "ಮಾರ್ಗಶಿರ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Christian festival celebrating the birth of Jesus Christ.",
       "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ಜನ್ಮದಿನದ ಸಂಭ್ರಮದ ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -574,6 +609,7 @@
       "panchanga": "ಮಾರ್ಗಶಿರ ಕೃಷ್ಣ",
       "descriptionEn": "Gregorian New Year observed as an optional holiday.",
       "descriptionKn": "ಐಚ್ಛಿಕ ರಜೆಯಾಗಿ ಆಚರಿಸಲಾಗುವ ಹೊಸ ವರ್ಷ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -589,6 +625,7 @@
       "panchanga": "ಪುಷ್ಯ ಶುಕ್ಲ / ಉತ್ತರಾಯಣ",
       "descriptionEn": "Major Karnataka harvest festival celebrated with Ellu-Bella and sugarcane.",
       "descriptionKn": "ಎಳ್ಳು-ಬೆಲ್ಲ ಹಂಚಿ, ಕಬ್ಬು ಮತ್ತು ರಾಸುಗಳನ್ನು ಸಿಂಗರಿಸಿ ಆಚರಿಸುವ ಸುಗ್ಗಿ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -604,6 +641,7 @@
       "panchanga": "ಪುಷ್ಯ ಕೃಷ್ಣ",
       "descriptionEn": "National holiday commemorating the Constitution of India.",
       "descriptionKn": "ಭಾರತ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದ ದಿನದ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -619,6 +657,7 @@
       "panchanga": "ಮಾಘ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
       "descriptionEn": "Sacred night dedicated to Lord Shiva.",
       "descriptionKn": "ಶಿವನ ಆರಾಧನೆ ಮತ್ತು ಜಾಗರಣೆಯ ಪವಿತ್ರ ಹಬ್ಬ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -634,6 +673,7 @@
       "panchanga": "ಫಾಲ್ಗುಣ ಶುಕ್ಲ",
       "descriptionEn": "Festival marking the end of Ramadan.",
       "descriptionKn": "ಪವಿತ್ರ ರಂಜಾನ್ ಮಾಸದ ಸಮಾಪ್ತಿಯ ಹಬ್ಬ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -649,6 +689,7 @@
       "panchanga": "ಫಾಲ್ಗುಣ ಕೃಷ್ಣ",
       "descriptionEn": "Christian observance commemorating the crucifixion of Jesus Christ.",
       "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ತ್ಯಾಗವನ್ನು ಸ್ಮರಿಸುವ ಪವಿತ್ರ ದಿನ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -664,6 +705,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ಪಾಡ್ಯ • ಪ್ಲವಂಗ ನಾಮ ಸಂವತ್ಸರ",
       "descriptionEn": "Kannada New Year celebrated with Bevu-Bella and Panchanga Shravana.",
       "descriptionKn": "ಬೇವು-ಬೆಲ್ಲ ಸೇವನೆ ಮತ್ತು ಪಂಚಾಂಗ ಶ್ರವಣದ ಕನ್ನಡ ಹೊಸ ವರ್ಷ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -679,6 +721,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ",
       "descriptionEn": "Birth anniversary of Dr. B. R. Ambedkar.",
       "descriptionKn": "ಸಂವಿಧಾನ ಶಿಲ್ಪಿ ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್ ಅವರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -694,6 +737,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ",
       "descriptionEn": "Birth anniversary of Bhagavan Mahaveera (falls on Sunday in 2027).",
       "descriptionKn": "ಭಗವಾನ್ ಮಹಾವೀರರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -709,6 +753,7 @@
       "panchanga": "ಚೈತ್ರ ಕೃಷ್ಣ",
       "descriptionEn": "International Workers' Day.",
       "descriptionKn": "ವಿಶ್ವ ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -724,6 +769,7 @@
       "panchanga": "ವೈಶಾಖ ಶುಕ್ಲ ತೃತೀಯ",
       "descriptionEn": "Birth anniversary of Vishwaguru Basavanna (falls on Sunday in 2027).",
       "descriptionKn": "ವಿಶ್ವಗುರು ಬಸವಣ್ಣನವರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -739,6 +785,7 @@
       "panchanga": "ವೈಶಾಖ ಶುಕ್ಲ",
       "descriptionEn": "Festival of sacrifice.",
       "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ದಾನದ ಬಕ್ರೀದ್ ಹಬ್ಬ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -754,6 +801,7 @@
       "panchanga": "ಜ್ಯೇಷ್ಠ ಶುಕ್ಲ",
       "descriptionEn": "Day of remembrance marking Muharram.",
       "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ಸ್ಮರಣೆಯ ಮೊಹರಂ ಕೊನೆಯ ದಿನ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -769,6 +817,7 @@
       "panchanga": "ಶ್ರಾವಣ ಶುಕ್ಲ",
       "descriptionEn": "India's Independence Day coinciding with Eid-Milad in 2027.",
       "descriptionKn": "ಭಾರತದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ ಹಾಗೂ ಈದ್ ಮಿಲಾದ್.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -784,6 +833,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಶುಕ್ಲ ಚತುರ್ಥಿ",
       "descriptionEn": "Grand festival celebrating Lord Ganesha.",
       "descriptionKn": "ಸಂಭ್ರಮದ ಶ್ರೀ ವಿನಾಯಕ ಚತುರ್ಥಿ ಹಬ್ಬ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -799,6 +849,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಅಮಾವಾಸ್ಯೆ",
       "descriptionEn": "Day to honour ancestors ahead of Dasara.",
       "descriptionKn": "ಪಿತೃಗಳಿಗೆ ತರ್ಪಣ ಸಲ್ಲಿಸುವ ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -814,6 +865,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ",
       "descriptionEn": "Birth anniversary of Mahatma Gandhi.",
       "descriptionKn": "ರಾಷ್ಟ್ರಪಿತ ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -829,6 +881,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ನವಮಿ",
       "descriptionEn": "Worship of tools, books, and vehicles (falls on 2nd Saturday in 2027).",
       "descriptionKn": "ಆಯುಧ, ವಾಹನ ಮತ್ತು ಪುಸ್ತಕಗಳ ಪೂಜೆ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -844,6 +897,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ದಶಮಿ",
       "descriptionEn": "Grand finale of Mysuru Dasara (falls on Sunday in 2027).",
       "descriptionKn": "ನಾಡಹಬ್ಬ ಮೈಸೂರು ದಸರಾದ ಜಂಬೂ ಸವಾರಿ ದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -859,6 +913,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Birth anniversary of Adi Kavi Maharshi Valmiki.",
       "descriptionKn": "ಆದಿಕವಿ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಜಯಂತಿ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -874,6 +929,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
       "descriptionEn": "First day of Deepavali celebrated with morning Abhyanga oil bath.",
       "descriptionKn": "ಅಭ್ಯಂಜನ ಸ್ನಾನ ಮತ್ತು ದೀಪಗಳ ನರಕ ಚತುರ್ದಶಿ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -889,6 +945,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಶುಕ್ಲ ಪಾಡ್ಯ",
       "descriptionEn": "Festival of lights celebrating King Bali.",
       "descriptionKn": "ದೀಪಗಳ ಹಬ್ಬ ಬಲಿಪಾಡ್ಯಮಿ / ದೀಪಾವಳಿ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -904,6 +961,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಶುಕ್ಲ",
       "descriptionEn": "Karnataka Formation Day (Nada Habba).",
       "descriptionKn": "ಕರ್ನಾಟಕ ಏಕೀಕರಣ ದಿನದ ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -919,6 +977,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಕೃಷ್ಣ",
       "descriptionEn": "Birth anniversary of Haridasa saint-poet Kanakadasa.",
       "descriptionKn": "ಶ್ರೀ ಕನಕದಾಸರ ಜನ್ಮದಿನಾಚರಣೆ.",
+      "verificationStatus": "verified_dpar",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -934,6 +993,7 @@
       "panchanga": "ಮಾರ್ಗಶಿರ ಕೃಷ್ಣ",
       "descriptionEn": "Christmas Day (falls on 4th Saturday in 2027).",
       "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ಜನ್ಮದಿನದ ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -949,6 +1009,7 @@
       "panchanga": "ಪುಷ್ಯ ಶುಕ್ಲ",
       "descriptionEn": "Gregorian New Year observed as an optional holiday.",
       "descriptionKn": "ಐಚ್ಛಿಕ ರಜೆಯಾಗಿ ಆಚರಿಸಲಾಗುವ ಹೊಸ ವರ್ಷ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -964,6 +1025,7 @@
       "panchanga": "ಪುಷ್ಯ / ಉತ್ತರಾಯಣ",
       "descriptionEn": "Major Karnataka harvest festival celebrated with Ellu-Bella and sugarcane.",
       "descriptionKn": "ಎಳ್ಳು-ಬೆಲ್ಲ ಹಂಚಿ, ಕಬ್ಬು ಮತ್ತು ರಾಸುಗಳನ್ನು ಸಿಂಗರಿಸಿ ಆಚರಿಸುವ ಸುಗ್ಗಿ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -979,6 +1041,7 @@
       "panchanga": "ಪುಷ್ಯ ಅಮಾವಾಸ್ಯೆ",
       "descriptionEn": "National holiday commemorating the Constitution of India.",
       "descriptionKn": "ಭಾರತ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದ ದಿನದ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -994,6 +1057,7 @@
       "panchanga": "ಮಾಘ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
       "descriptionEn": "Sacred night dedicated to Lord Shiva with fasting and all-night jaagaran.",
       "descriptionKn": "ಶಿವನ ಆರಾಧನೆ, ಉಪವಾಸ ಮತ್ತು ಜಾಗರಣೆಯ ಪವಿತ್ರ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1009,6 +1073,7 @@
       "panchanga": "ಫಾಲ್ಗುಣ ಶುಕ್ಲ",
       "descriptionEn": "Festival marking the end of the holy month of Ramadan (subject to moon sighting).",
       "descriptionKn": "ಪವಿತ್ರ ರಂಜಾನ್ ಮಾಸದ ಸಮಾಪ್ತಿಯ ಹಬ್ಬ (ಚಂದ್ರ ದರ್ಶನಕ್ಕೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ).",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1024,6 +1089,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ಪಾಡ್ಯ • ಕೀಲಕ ನಾಮ ಸಂವತ್ಸರ",
       "descriptionEn": "Kannada New Year celebrated with Bevu-Bella, Panchanga Shravana, and Holige.",
       "descriptionKn": "ಬೇವು-ಬೆಲ್ಲ ಸೇವನೆ, ಪಂಚಾಂಗ ಶ್ರವಣ ಮತ್ತು ಹೋಳಿಗೆಯೊಂದಿಗೆ ಆಚರಿಸುವ ಕನ್ನಡ ಹೊಸ ವರ್ಷ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1039,6 +1105,7 @@
       "panchanga": "ಚೈತ್ರ ಕೃಷ್ಣ",
       "descriptionEn": "Birth anniversary of Dr. B. R. Ambedkar, coinciding with Good Friday in 2028.",
       "descriptionKn": "ಸಂವಿಧಾನ ಶಿಲ್ಪಿ ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ ಹಾಗೂ ಗುಡ್ ಫ್ರೈಡೇ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1054,6 +1121,7 @@
       "panchanga": "ವೈಶಾಖ ಶುಕ್ಲ",
       "descriptionEn": "International Workers' Day.",
       "descriptionKn": "ವಿಶ್ವ ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1069,6 +1137,7 @@
       "panchanga": "ವೈಶಾಖ ಶುಕ್ಲ",
       "descriptionEn": "Festival of sacrifice (subject to moon sighting).",
       "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ದಾನದ ಬಕ್ರೀದ್ ಹಬ್ಬ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1084,6 +1153,7 @@
       "panchanga": "ಶ್ರಾವಣ ಕೃಷ್ಣ",
       "descriptionEn": "National holiday celebrating India's independence.",
       "descriptionKn": "ಭಾರತದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆಯ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1099,6 +1169,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಶುಕ್ಲ ಚತುರ್ಥಿ",
       "descriptionEn": "Grand festival celebrating Lord Ganesha across Karnataka.",
       "descriptionKn": "ಸಂಭ್ರಮದ ಶ್ರೀ ವಿನಾಯಕ ಚತುರ್ಥಿ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1114,6 +1185,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ದಶಮಿ",
       "descriptionEn": "Grand finale of Nada Habba Mysuru Dasara with Jamboo Savari.",
       "descriptionKn": "ನಾಡಹಬ್ಬ ಮೈಸೂರು ದಸರಾದ ಜಂಬೂ ಸವಾರಿ ದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1129,6 +1201,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Birth anniversary of Mahatma Gandhi.",
       "descriptionKn": "ರಾಷ್ಟ್ರಪಿತ ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1144,6 +1217,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಅಮಾವಾಸ್ಯೆ",
       "descriptionEn": "Festival of lights celebrating prosperity and victory of light over darkness.",
       "descriptionKn": "ಬೆಳಕಿನ ಹಬ್ಬ ದೀಪಾವಳಿ ಮತ್ತು ಲಕ್ಷ್ಮಿ ಪೂಜೆ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1159,6 +1233,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Karnataka Formation Day (Nada Habba).",
       "descriptionKn": "ಕರ್ನಾಟಕ ಏಕೀಕರಣ ದಿನದ ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1174,6 +1249,7 @@
       "panchanga": "ಮಾರ್ಗಶಿರ ಶುಕ್ಲ",
       "descriptionEn": "Christian festival celebrating the birth of Jesus Christ.",
       "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ಜನ್ಮದಿನದ ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1189,6 +1265,7 @@
       "panchanga": "ಪುಷ್ಯ ಶುಕ್ಲ",
       "descriptionEn": "Gregorian New Year observed as an optional holiday.",
       "descriptionKn": "ಐಚ್ಛಿಕ ರಜೆಯಾಗಿ ಆಚರಿಸಲಾಗುವ ಹೊಸ ವರ್ಷ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1204,6 +1281,7 @@
       "panchanga": "ಪುಷ್ಯ / ಉತ್ತರಾಯಣ",
       "descriptionEn": "Major Karnataka harvest festival celebrated with Ellu-Bella and sugarcane.",
       "descriptionKn": "ಎಳ್ಳು-ಬೆಲ್ಲ ಹಂಚಿ, ಕಬ್ಬು ಮತ್ತು ರಾಸುಗಳನ್ನು ಸಿಂಗರಿಸಿ ಆಚರಿಸುವ ಸುಗ್ಗಿ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1219,6 +1297,7 @@
       "panchanga": "ಮಾಘ ಶುಕ್ಲ",
       "descriptionEn": "National holiday commemorating the Constitution of India.",
       "descriptionKn": "ಭಾರತ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದ ದಿನದ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1234,6 +1313,7 @@
       "panchanga": "ಮಾಘ ಕೃಷ್ಣ ಚತುರ್ದಶಿ",
       "descriptionEn": "Sacred night dedicated to Lord Shiva (falls on Sunday in 2029).",
       "descriptionKn": "ಶಿವನ ಆರಾಧನೆ ಮತ್ತು ಜಾಗರಣೆಯ ಪವಿತ್ರ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1249,6 +1329,7 @@
       "panchanga": "ಫಾಲ್ಗುಣ ಶುಕ್ಲ",
       "descriptionEn": "Festival marking the end of Ramadan (subject to moon sighting).",
       "descriptionKn": "ಪವಿತ್ರ ರಂಜಾನ್ ಮಾಸದ ಸಮಾಪ್ತಿಯ ಹಬ್ಬ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1264,6 +1345,7 @@
       "panchanga": "ಫಾಲ್ಗುಣ ಹುಣ್ಣಿಮೆ",
       "descriptionEn": "Christian observance commemorating the crucifixion of Jesus Christ.",
       "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ತ್ಯಾಗವನ್ನು ಸ್ಮರಿಸುವ ಪವಿತ್ರ ದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1279,6 +1361,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ ಪಾಡ್ಯ • ಸೌಮ್ಯ ನಾಮ ಸಂವತ್ಸರ",
       "descriptionEn": "Kannada New Year coinciding with Dr. B. R. Ambedkar Jayanthi in 2029.",
       "descriptionKn": "ಕನ್ನಡ ಹೊಸ ವರ್ಷ ಯುಗಾದಿ ಹಾಗೂ ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1294,6 +1377,7 @@
       "panchanga": "ಚೈತ್ರ ಶುಕ್ಲ",
       "descriptionEn": "Festival of sacrifice (subject to moon sighting).",
       "descriptionKn": "ತ್ಯಾಗ ಮತ್ತು ದಾನದ ಬಕ್ರೀದ್ ಹಬ್ಬ.",
+      "verificationStatus": "estimated_moon_sighting",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1309,6 +1393,7 @@
       "panchanga": "ವೈಶಾಖ ಕೃಷ್ಣ",
       "descriptionEn": "International Workers' Day.",
       "descriptionKn": "ವಿಶ್ವ ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1324,6 +1409,7 @@
       "panchanga": "ಶ್ರಾವಣ ಶುಕ್ಲ",
       "descriptionEn": "National holiday celebrating India's independence.",
       "descriptionKn": "ಭಾರತದ ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆಯ ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1339,6 +1425,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಶುಕ್ಲ ಚತುರ್ಥಿ",
       "descriptionEn": "Grand festival celebrating Lord Ganesha across Karnataka.",
       "descriptionKn": "ಸಂಭ್ರಮದ ಶ್ರೀ ವಿನಾಯಕ ಚತುರ್ಥಿ ಹಬ್ಬ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1354,6 +1441,7 @@
       "panchanga": "ಭಾದ್ರಪದ ಕೃಷ್ಣ",
       "descriptionEn": "Birth anniversary of Mahatma Gandhi.",
       "descriptionKn": "ರಾಷ್ಟ್ರಪಿತ ಮಹಾತ್ಮ ಗಾಂಧೀಜಿಯವರ ಜನ್ಮದಿನ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1369,6 +1457,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಶುಕ್ಲ ದಶಮಿ",
       "descriptionEn": "Grand finale of Nada Habba Mysuru Dasara with Jamboo Savari.",
       "descriptionKn": "ನಾಡಹಬ್ಬ ಮೈಸೂರು ದಸರಾದ ಜಂಬೂ ಸವಾರಿ ದಿನ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1384,6 +1473,7 @@
       "panchanga": "ಆಶ್ವಯುಜ ಕೃಷ್ಣ",
       "descriptionEn": "Karnataka Formation Day (Nada Habba).",
       "descriptionKn": "ಕರ್ನಾಟಕ ಏಕೀಕರಣ ದಿನದ ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1399,6 +1489,7 @@
       "panchanga": "ಕಾರ್ತಿಕ ಶುಕ್ಲ ಪಾಡ್ಯ",
       "descriptionEn": "Festival of lights celebrating King Bali.",
       "descriptionKn": "ಬೆಳಕಿನ ಹಬ್ಬ ಬಲಿಪಾಡ್ಯಮಿ / ದೀಪಾವಳಿ.",
+      "verificationStatus": "verified_panchanga",
       "source": "karnataka_dpar_curated"
     },
     {
@@ -1414,6 +1505,7 @@
       "panchanga": "ಮಾರ್ಗಶಿರ ಕೃಷ್ಣ",
       "descriptionEn": "Christian festival celebrating the birth of Jesus Christ.",
       "descriptionKn": "ಏಸು ಕ್ರಿಸ್ತರ ಜನ್ಮದಿನದ ಕ್ರಿಸ್‌ಮಸ್ ಹಬ್ಬ.",
+      "verificationStatus": "fixed_annual",
       "source": "karnataka_dpar_curated"
     }
   ]

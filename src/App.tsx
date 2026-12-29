@@ -45,10 +45,13 @@ import {
 import { deleteNote, getAllNotes, loadCalendarSnapshot, saveNote } from './utils/db';
 import {
   cancelPersonalReminder,
+  checkNotificationPermissionStatus,
   getDailyPanchangaEnabled,
   getFestivalAlertsEnabled,
+  openAndroidNotificationSettings,
   requestAndEnableAllAlerts,
   scheduleDailyMorningPanchanga,
+  scheduleFestivalEveAlerts,
   schedulePersonalReminder,
   toggleDailyPanchangaAlerts,
   toggleFestivalEveAlerts,
@@ -91,6 +94,8 @@ export function App() {
   const [userRashi, setUserRashi] = useState<RashiId>(() => getSavedRashi() || 'mesha');
   const [rashiMap, setRashiMap] = useState<Partial<Record<RashiId, DailyRashiReading>>>({});
   const [rashiSource, setRashiSource] = useState<RashiDataSource | undefined>(undefined);
+  const [rashiIsStale, setRashiIsStale] = useState<boolean>(false);
+  const [notifDenied, setNotifDenied] = useState<boolean>(false);
   const modalOpenRef = useRef(modalOpen);
   modalOpenRef.current = modalOpen;
   const rateModalRef = useRef(rateModalOpen);
@@ -137,22 +142,30 @@ export function App() {
         setNotes(storedNotes);
         setRashiMap(rashiResult.readings);
         setRashiSource(rashiResult.source);
+        setRashiIsStale(rashiResult.isStale);
+
+        // Check actual OS permission state on startup
+        if (Capacitor.isNativePlatform()) {
+          const perm = await checkNotificationPermissionStatus();
+          if (active) setNotifDenied(perm === 'denied');
+        }
 
         // Require Rashi + notification onboarding on every launch until user picks their Rashi
         if (!getSavedRashi()) {
           setNotifPromptOpen(true);
-        } else if (getDailyPanchangaEnabled()) {
-          scheduleDailyMorningPanchanga(snap.holidays);
+        } else {
+          // Refresh both rolling 30-day daily Panchanga & upcoming festival eve alerts on startup
+          if (getDailyPanchangaEnabled()) {
+            scheduleDailyMorningPanchanga(snap.holidays);
+          }
+          if (getFestivalAlertsEnabled()) {
+            scheduleFestivalEveAlerts(snap.holidays);
+          }
           if (shouldShowWeeklyRatePrompt()) {
             setTimeout(() => {
               if (active) setRateModalOpen(true);
             }, 1500);
           }
-        } else if (shouldShowWeeklyRatePrompt()) {
-          // Ask for Play Store rating gently once a week
-          setTimeout(() => {
-            if (active) setRateModalOpen(true);
-          }, 1500);
         }
       } finally {
         if (active) setLoading(false);
@@ -264,20 +277,33 @@ export function App() {
   const handleToggleEveAlerts = async () => {
     const next = await toggleFestivalEveAlerts(!eveAlerts, allHolidays);
     setEveAlerts(next);
+    if (!next && Capacitor.isNativePlatform()) {
+      const perm = await checkNotificationPermissionStatus();
+      setNotifDenied(perm === 'denied');
+    } else if (next) {
+      setNotifDenied(false);
+    }
   };
 
   const handleToggleDailyAlerts = async () => {
     const next = await toggleDailyPanchangaAlerts(!dailyAlerts, allHolidays);
     setDailyAlerts(next);
+    if (!next && Capacitor.isNativePlatform()) {
+      const perm = await checkNotificationPermissionStatus();
+      setNotifDenied(perm === 'denied');
+    } else if (next) {
+      setNotifDenied(false);
+    }
   };
 
   const handleAllowNotificationsFromPrompt = async (rashiId: RashiId) => {
     saveUserRashi(rashiId);
     setUserRashi(rashiId);
-    setNotifPromptOpen(false);
     const res = await requestAndEnableAllAlerts(allHolidays);
     setDailyAlerts(res.dailyEnabled);
     setEveAlerts(res.eveEnabled);
+    setNotifDenied(!res.granted);
+    setNotifPromptOpen(false);
   };
 
   const handleChangeUserRashi = async (rashiId: RashiId) => {
@@ -501,9 +527,28 @@ export function App() {
               todayKey={todayKey}
               rashiMap={rashiMap}
               dataSource={rashiSource}
+              isStale={rashiIsStale}
               language={language}
               onChangeUserRashi={handleChangeUserRashi}
             />
+
+            {/* Permission-denied helper: lets user jump directly to Android notification settings */}
+            {notifDenied && Capacitor.isNativePlatform() && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#b91c1c]/30 bg-[#fff5f5] px-4 py-2.5 text-xs text-[#7f1d1d]">
+                <span className="font-semibold">
+                  {language === 'en'
+                    ? 'Notifications are blocked in Android settings.'
+                    : 'Android ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ.'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => openAndroidNotificationSettings()}
+                  className="shrink-0 rounded-lg bg-[#b91c1c] px-3 py-1 text-[11px] font-bold text-white"
+                >
+                  {language === 'en' ? 'Open Settings' : 'ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ'}
+                </button>
+              </div>
+            )}
 
             {/* 2. BELOW THE FOLD: Upcoming Festivals */}
             <section className="space-y-3">

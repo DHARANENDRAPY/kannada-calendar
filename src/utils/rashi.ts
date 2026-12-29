@@ -245,10 +245,13 @@ export async function loadTodayRashiData(dateKey: string): Promise<RashiLoadResu
       }
 
       const isStale = validated.date !== dateKey;
-      try {
-        localStorage.setItem(RASHI_CACHE_KEY, JSON.stringify(rawJson));
-      } catch {
-        // Ignore quota error
+      // Never cache stale remote readings as today's fresh prediction
+      if (!isStale) {
+        try {
+          localStorage.setItem(RASHI_CACHE_KEY, JSON.stringify(rawJson));
+        } catch {
+          // Ignore quota error
+        }
       }
       return {
         date: validated.date,

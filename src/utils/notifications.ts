@@ -605,6 +605,25 @@ export async function cancelPersonalReminder(noteId: string): Promise<void> {
   }
 }
 
+export function openAndroidNotificationSettings(): boolean {
+  const bridge = (
+    window as unknown as {
+      KannadaCalendarNative?: { openNotificationSettings?: () => void };
+    }
+  ).KannadaCalendarNative;
+  if (bridge?.openNotificationSettings) {
+    try {
+      bridge.openNotificationSettings();
+      recordDiagnostic('openNotificationSettings', 'ok', 'Opened Android app notification settings');
+      return true;
+    } catch (err) {
+      recordDiagnostic('openNotificationSettings', 'error', String(err));
+      return false;
+    }
+  }
+  return false;
+}
+
 // Development/debug-only notification test helper (never shown in production UI)
 export async function sendDebugTestNotification(delaySeconds = 2): Promise<ScheduleResult> {
   if (!import.meta.env.DEV || !Capacitor.isNativePlatform()) {

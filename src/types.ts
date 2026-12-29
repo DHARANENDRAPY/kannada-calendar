@@ -18,6 +18,7 @@ export interface HolidayRecord {
   descriptionEn: string;
   descriptionKn: string;
   source: string;
+  verificationStatus?: 'verified_dpar' | 'verified_panchanga' | 'estimated_moon_sighting' | 'fixed_annual';
 }
 
 export interface SyncMeta {

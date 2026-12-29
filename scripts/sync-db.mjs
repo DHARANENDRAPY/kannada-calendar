@@ -71,6 +71,7 @@ async function run() {
       panchanga: item.panchanga || '',
       descriptionEn: item.descriptionEn || '',
       descriptionKn: item.descriptionKn || '',
+      verificationStatus: item.verificationStatus || 'verified_panchanga',
       source: 'karnataka_dpar_curated',
     });
   }
