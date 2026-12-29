@@ -26,7 +26,13 @@ import {
   isKarnatakaSecondOrFourthSaturday,
   parseDateKey,
 } from '../utils/kannada';
-import { getDailyPanchanga } from '../utils/panchanga';
+import {
+  KARNATAKA_LOCATIONS,
+  getDailyPanchanga,
+  getSavedLocation,
+  saveLocation,
+  type KarnatakaLocation,
+} from '../utils/panchanga';
 import { shareHolidayWish } from '../utils/shareCard';
 
 interface DayDetailsModalProps {
@@ -57,6 +63,7 @@ export function DayDetailsModal({
   const [tag, setTag] = useState<PersonalNote['tag']>('personal');
   const [submitting, setSubmitting] = useState(false);
   const [sharingId, setSharingId] = useState<string | null>(null);
+  const [location, setLocation] = useState<KarnatakaLocation>(() => getSavedLocation());
 
   const dt = parseDateKey(selectedDate);
   const weekdayIdx = dt.getDay();
@@ -67,7 +74,7 @@ export function DayDetailsModal({
     dt.getDate()
   );
   const masa = APPROX_MASA_BY_MONTH[dt.getMonth()];
-  const panchanga = getDailyPanchanga(dt);
+  const panchanga = getDailyPanchanga(dt, location);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -243,10 +250,58 @@ export function DayDetailsModal({
                   </div>
                 </div>
 
-                <div className="mt-2.5 text-xs font-semibold text-[#3d281c]">
-                  {language === 'en'
-                    ? `${masa.en} Masa • ${panchanga.pakshaEn} • ${panchanga.tithiEn}`
-                    : `${masa.kn} ಮಾಸ • ${panchanga.pakshaKn} • ${panchanga.tithiKn}`}
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#3d281c]">
+                  <span>
+                    {language === 'en'
+                      ? `${masa.en} Masa • ${panchanga.pakshaEn} • ${panchanga.tithiEn}${panchanga.tithiEndTime ? ` (till ${panchanga.tithiEndTime})` : ''}`
+                      : `${masa.kn} ಮಾಸ • ${panchanga.pakshaKn} • ${panchanga.tithiKn}${panchanga.tithiEndTime ? ` (${panchanga.tithiEndTime} ವರೆಗೆ)` : ''}`}
+                  </span>
+                </div>
+
+                {/* Location selector for accurate solar sunrise/sunset */}
+                <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-white/70 px-2.5 py-1.5 text-[11px]">
+                  <span className="flex items-center gap-1 font-bold text-[#7f1d1d]">
+                    <MapPin className="h-3 w-3" />
+                    {language === 'en' ? 'Sunrise City' : 'ಸೂರ್ಯೋದಯ ನಗರ'}
+                  </span>
+                  <select
+                    value={location.id}
+                    onChange={(e) => setLocation(saveLocation(e.target.value))}
+                    className="rounded-lg border border-[#dfd0b8] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#2a1b14] focus:border-[#b91c1c] focus:outline-none"
+                  >
+                    {KARNATAKA_LOCATIONS.map((loc) => (
+                      <option key={loc.id} value={loc.id}>
+                        {language === 'en' ? loc.nameEn : loc.nameKn}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="mt-2 grid grid-cols-3 gap-1.5 text-[10px]">
+                  <div className="rounded-lg bg-white/80 px-2 py-1.5 text-center">
+                    <div className="font-bold text-[#7f1d1d]">
+                      {language === 'en' ? 'Nakshatra' : 'ನಕ್ಷತ್ರ'}
+                    </div>
+                    <div className="truncate font-semibold text-[#2a1b14]">
+                      {language === 'en' ? panchanga.nakshatraEn : panchanga.nakshatraKn}
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-white/80 px-2 py-1.5 text-center">
+                    <div className="font-bold text-[#7f1d1d]">
+                      {language === 'en' ? 'Yoga' : 'ಯೋಗ'}
+                    </div>
+                    <div className="truncate font-semibold text-[#2a1b14]">
+                      {language === 'en' ? panchanga.yogaEn : panchanga.yogaKn}
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-white/80 px-2 py-1.5 text-center">
+                    <div className="font-bold text-[#7f1d1d]">
+                      {language === 'en' ? 'Karana' : 'ಕರಣ'}
+                    </div>
+                    <div className="truncate font-semibold text-[#2a1b14]">
+                      {language === 'en' ? panchanga.karanaEn : panchanga.karanaKn}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="mt-2.5 grid grid-cols-2 gap-2 text-[11px]">

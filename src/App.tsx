@@ -11,9 +11,10 @@ import { FestivalWishBanner } from './components/FestivalWishBanner';
 import { RashiCard } from './components/RashiCard';
 import {
   getSavedRashi,
-  loadTodayRashiMap,
+  loadTodayRashiData,
   saveUserRashi,
   type DailyRashiReading,
+  type RashiDataSource,
   type RashiId,
 } from './utils/rashi';
 import {
@@ -89,6 +90,7 @@ export function App() {
   const [rateModalOpen, setRateModalOpen] = useState<boolean>(false);
   const [userRashi, setUserRashi] = useState<RashiId>(() => getSavedRashi() || 'mesha');
   const [rashiMap, setRashiMap] = useState<Partial<Record<RashiId, DailyRashiReading>>>({});
+  const [rashiSource, setRashiSource] = useState<RashiDataSource | undefined>(undefined);
   const modalOpenRef = useRef(modalOpen);
   modalOpenRef.current = modalOpen;
   const rateModalRef = useRef(rateModalOpen);
@@ -125,15 +127,16 @@ export function App() {
     let active = true;
     async function init() {
       try {
-        const [{ snapshot: snap }, storedNotes, dailyRashis] = await Promise.all([
+        const [{ snapshot: snap }, storedNotes, rashiResult] = await Promise.all([
           loadCalendarSnapshot(),
           getAllNotes(),
-          loadTodayRashiMap(todayKey),
+          loadTodayRashiData(todayKey),
         ]);
         if (!active) return;
         setSnapshot(snap);
         setNotes(storedNotes);
-        setRashiMap(dailyRashis);
+        setRashiMap(rashiResult.readings);
+        setRashiSource(rashiResult.source);
 
         // Require Rashi + notification onboarding on every launch until user picks their Rashi
         if (!getSavedRashi()) {
@@ -497,6 +500,7 @@ export function App() {
               userRashi={userRashi}
               todayKey={todayKey}
               rashiMap={rashiMap}
+              dataSource={rashiSource}
               language={language}
               onChangeUserRashi={handleChangeUserRashi}
             />

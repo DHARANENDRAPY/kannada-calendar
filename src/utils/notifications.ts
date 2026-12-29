@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { LocalNotifications } from '@capacitor/local-notifications';
+import { LocalNotifications, type Channel } from '@capacitor/local-notifications';
 import type { HolidayRecord, PersonalNote } from '../types';
 import {
   APPROX_MASA_BY_MONTH,
@@ -14,16 +14,96 @@ import { getOfflineRashiReading, getRashiMeta, getSavedRashi } from './rashi';
 const ALERTS_PREF_KEY = 'kannada_cal_eve_alerts_enabled';
 const DAILY_PREF_KEY = 'kannada_cal_daily_panchanga_enabled';
 const PROMPT_SHOWN_KEY = 'kannada_cal_notif_prompt_done';
+const DIAG_LOG_KEY = 'kannada_cal_notif_diagnostics';
 
-function hashToInt(str: string): number {
+const CHANNEL_DAILY = 'daily_panchanga';
+const CHANNEL_FESTIVAL = 'festival_alerts';
+const CHANNEL_REMINDER = 'personal_reminders';
+
+const ROLLING_DAILY_DAYS = 30;
+const MAX_FESTIVAL_ALERTS = 45;
+
+export interface NotificationDiagnosticEntry {
+  timestamp: string;
+  action: string;
+  status: 'ok' | 'warn' | 'error';
+  detail: string;
+}
+
+export interface ScheduleResult {
+  ok: boolean;
+  permissionStatus: string;
+  scheduledCount: number;
+  error?: string;
+}
+
+function recordDiagnostic(
+  action: string,
+  status: 'ok' | 'warn' | 'error',
+  detail: string
+): void {
+  const entry: NotificationDiagnosticEntry = {
+    timestamp: new Date().toISOString(),
+    action,
+    status,
+    detail,
+  };
+  try {
+    const raw = localStorage.getItem(DIAG_LOG_KEY);
+    const list: NotificationDiagnosticEntry[] = raw ? JSON.parse(raw) : [];
+    const next = [entry, ...list].slice(0, 40);
+    localStorage.setItem(DIAG_LOG_KEY, JSON.stringify(next));
+  } catch {
+    // Do not throw from diagnostics logger
+  }
+  if (status === 'error') {
+    console.error(`[Notifications] ${action}: ${detail}`);
+  } else if (status === 'warn') {
+    console.warn(`[Notifications] ${action}: ${detail}`);
+  }
+}
+
+export function getNotificationDiagnostics(): NotificationDiagnosticEntry[] {
+  try {
+    const raw = localStorage.getItem(DIAG_LOG_KEY);
+    return raw ? (JSON.parse(raw) as NotificationDiagnosticEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function hashToNotificationId(str: string): number {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = (hash * 31 + str.charCodeAt(i)) | 0;
   }
-  return Math.abs(hash) % 2_000_000_000;
+  return Math.abs(hash) % 2_000_000_000 || 1;
 }
 
-// Warm, culturally resonant rotating weekday greetings (drives high daily open rate)
+// Strict HH:MM time parser — fixes the midnight bug (`0 || 9` previously turned 00:xx into 09:xx!)
+export function parseReminderTime(time?: string): { hour: number; minute: number } {
+  if (!time || typeof time !== 'string' || !time.includes(':')) {
+    return { hour: 8, minute: 0 };
+  }
+  const parts = time.trim().split(':');
+  if (parts.length !== 2) return { hour: 8, minute: 0 };
+
+  const hour = Number.parseInt(parts[0], 10);
+  const minute = Number.parseInt(parts[1], 10);
+
+  if (
+    !Number.isInteger(hour) ||
+    !Number.isInteger(minute) ||
+    hour < 0 ||
+    hour > 23 ||
+    minute < 0 ||
+    minute > 59
+  ) {
+    return { hour: 8, minute: 0 };
+  }
+  return { hour, minute };
+}
+
 const WEEKDAY_MORNING_WISHES_KN = [
   'ಭಾನುವಾರದ ಶುಭೋದಯ! ಕುಟುಂಬದೊಂದಿಗೆ ಸಂತಸದ ದಿನವಾಗಿರಲಿ ☀️',
   'ಸೋಮವಾರದ ಶುಭೋದಯ! ಓಂ ನಮಃ ಶಿವಾಯ — ವಾರ ಶುಭವಾಗಲಿ 🔱',
@@ -33,6 +113,80 @@ const WEEKDAY_MORNING_WISHES_KN = [
   'ಶುಕ್ರವಾರದ ಶುಭೋದಯ! ಮಹಾಲಕ್ಷ್ಮಿ ಕೃಪೆ ನಿಮ್ಮ ಮನೆ ತುಂಬಲಿ 🪔',
   'ಶನಿವಾರದ ಶುಭೋದಯ! ಶಾಂತಿ ಮತ್ತು ನೆಮ್ಮದಿಯ ದಿನವಾಗಿರಲಿ 🌸',
 ];
+
+let channelsCreated = false;
+
+export async function ensureNotificationChannels(): Promise<void> {
+  if (!Capacitor.isNativePlatform() || channelsCreated) return;
+  const channels: Channel[] = [
+    {
+      id: CHANNEL_DAILY,
+      name: 'Daily Panchanga & Rashi',
+      description: 'Daily 7:30 AM Rashi Bhavishya, Rahu Kala and Tithi updates',
+      importance: 4,
+      visibility: 1,
+      vibration: true,
+    },
+    {
+      id: CHANNEL_FESTIVAL,
+      name: 'Festival Eve Alerts',
+      description: '7:00 PM reminder the evening before Karnataka festivals and holidays',
+      importance: 4,
+      visibility: 1,
+      vibration: true,
+    },
+    {
+      id: CHANNEL_REMINDER,
+      name: 'Personal Reminders',
+      description: 'Custom reminders, pooja notes, and birthdays you save',
+      importance: 5,
+      visibility: 1,
+      vibration: true,
+    },
+  ];
+
+  for (const ch of channels) {
+    try {
+      await LocalNotifications.createChannel(ch);
+    } catch (err) {
+      recordDiagnostic('createChannel', 'warn', `${ch.id}: ${String(err)}`);
+    }
+  }
+  channelsCreated = true;
+}
+
+export async function checkNotificationPermissionStatus(): Promise<
+  'granted' | 'denied' | 'prompt' | 'prompt-with-rationale' | 'web'
+> {
+  if (!Capacitor.isNativePlatform()) return 'web';
+  try {
+    const status = await LocalNotifications.checkPermissions();
+    recordDiagnostic('checkPermissions', 'ok', `display=${status.display}`);
+    return status.display;
+  } catch (err) {
+    recordDiagnostic('checkPermissions', 'error', String(err));
+    return 'denied';
+  }
+}
+
+export async function requestNotificationPermission(): Promise<{
+  granted: boolean;
+  status: string;
+}> {
+  if (!Capacitor.isNativePlatform()) return { granted: true, status: 'web' };
+  try {
+    const current = await LocalNotifications.checkPermissions();
+    if (current.display === 'granted') {
+      return { granted: true, status: 'granted' };
+    }
+    const req = await LocalNotifications.requestPermissions();
+    recordDiagnostic('requestPermissions', req.display === 'granted' ? 'ok' : 'warn', `display=${req.display}`);
+    return { granted: req.display === 'granted', status: req.display };
+  } catch (err) {
+    recordDiagnostic('requestPermissions', 'error', String(err));
+    return { granted: false, status: 'error' };
+  }
+}
 
 export function hasSeenNotificationPrompt(): boolean {
   try {
@@ -46,14 +200,13 @@ export function markNotificationPromptSeen(): void {
   try {
     localStorage.setItem(PROMPT_SHOWN_KEY, 'true');
   } catch {
-    // Ignore
+    // Ignore storage error
   }
 }
 
 export function getFestivalAlertsEnabled(): boolean {
   try {
-    const val = localStorage.getItem(ALERTS_PREF_KEY);
-    return val === null ? false : val === 'true';
+    return localStorage.getItem(ALERTS_PREF_KEY) === 'true';
   } catch {
     return false;
   }
@@ -61,17 +214,29 @@ export function getFestivalAlertsEnabled(): boolean {
 
 export function getDailyPanchangaEnabled(): boolean {
   try {
-    const val = localStorage.getItem(DAILY_PREF_KEY);
-    return val === null ? false : val === 'true';
+    return localStorage.getItem(DAILY_PREF_KEY) === 'true';
   } catch {
     return false;
   }
 }
 
+// Group holidays by date so multiple festivals on one date are NEVER silently dropped
+export function groupHolidaysByDate(holidays: HolidayRecord[]): Map<string, HolidayRecord[]> {
+  const map = new Map<string, HolidayRecord[]>();
+  for (const h of holidays) {
+    const list = map.get(h.date) || [];
+    if (!list.some((x) => x.id === h.id)) list.push(h);
+    map.set(h.date, list);
+  }
+  return map;
+}
+
 export async function requestAndEnableAllAlerts(holidays: HolidayRecord[]): Promise<{
   granted: boolean;
+  permissionStatus: string;
   dailyEnabled: boolean;
   eveEnabled: boolean;
+  error?: string;
 }> {
   markNotificationPromptSeen();
 
@@ -82,53 +247,88 @@ export async function requestAndEnableAllAlerts(holidays: HolidayRecord[]): Prom
     } catch {
       // Ignore
     }
-    return { granted: true, dailyEnabled: true, eveEnabled: true };
+    return {
+      granted: true,
+      permissionStatus: 'web',
+      dailyEnabled: true,
+      eveEnabled: true,
+    };
   }
 
-  try {
-    const perm = await LocalNotifications.requestPermissions();
-    const granted = perm.display === 'granted';
-    if (!granted) {
+  const perm = await requestNotificationPermission();
+  if (!perm.granted) {
+    try {
       localStorage.setItem(DAILY_PREF_KEY, 'false');
       localStorage.setItem(ALERTS_PREF_KEY, 'false');
-      return { granted: false, dailyEnabled: false, eveEnabled: false };
+    } catch {
+      // Ignore
     }
-
-    await scheduleDailyMorningPanchanga(holidays);
-    await toggleFestivalEveAlerts(true, holidays);
-    localStorage.setItem(DAILY_PREF_KEY, 'true');
-    localStorage.setItem(ALERTS_PREF_KEY, 'true');
-    return { granted: true, dailyEnabled: true, eveEnabled: true };
-  } catch {
-    return { granted: false, dailyEnabled: false, eveEnabled: false };
+    return {
+      granted: false,
+      permissionStatus: perm.status,
+      dailyEnabled: false,
+      eveEnabled: false,
+      error: 'Notification permission was denied.',
+    };
   }
-}
 
-// Schedule next 21 days of creative 7:30 AM daily Panchanga notifications (100% offline!)
-export async function scheduleDailyMorningPanchanga(holidays: HolidayRecord[]): Promise<void> {
-  if (!Capacitor.isNativePlatform()) return;
+  const dailyRes = await scheduleDailyMorningPanchanga(holidays);
+  const eveRes = await scheduleFestivalEveAlerts(holidays);
 
   try {
-    // Cancel previous daily slots first
-    const cancelList = Array.from({ length: 21 }, (_, i) => ({
-      id: hashToInt(`daily_slot_${i}`),
-    }));
-    await LocalNotifications.cancel({ notifications: cancelList });
+    localStorage.setItem(DAILY_PREF_KEY, dailyRes.ok ? 'true' : 'false');
+    localStorage.setItem(ALERTS_PREF_KEY, eveRes.ok ? 'true' : 'false');
+  } catch {
+    // Ignore
+  }
 
-    const holidayMap = new Map<string, HolidayRecord>();
-    for (const h of holidays) {
-      if (!holidayMap.has(h.date)) holidayMap.set(h.date, h);
+  return {
+    granted: true,
+    permissionStatus: perm.status,
+    dailyEnabled: dailyRes.ok,
+    eveEnabled: eveRes.ok,
+    error: dailyRes.error || eveRes.error,
+  };
+}
+
+// Schedule rolling 30 days of 7:30 AM personalized Rashi + Panchanga notifications
+export async function scheduleDailyMorningPanchanga(
+  holidays: HolidayRecord[],
+  nowOverride?: Date
+): Promise<ScheduleResult> {
+  if (!Capacitor.isNativePlatform()) {
+    return { ok: true, permissionStatus: 'web', scheduledCount: 0 };
+  }
+
+  const perm = await checkNotificationPermissionStatus();
+  if (perm !== 'granted') {
+    recordDiagnostic('scheduleDaily', 'warn', `Skipped: permission=${perm}`);
+    return { ok: false, permissionStatus: perm, scheduledCount: 0, error: `Permission is ${perm}` };
+  }
+
+  try {
+    await ensureNotificationChannels();
+
+    // Cancel any existing pending daily notifications to prevent duplicates
+    const pending = await LocalNotifications.getPending();
+    const toCancel = pending.notifications
+      .filter((n) => n.extra?.kind === 'daily_panchanga')
+      .map((n) => ({ id: n.id }));
+    if (toCancel.length > 0) {
+      await LocalNotifications.cancel({ notifications: toCancel });
     }
 
-    const now = new Date();
+    const holidayMap = groupHolidaysByDate(holidays);
+    const now = nowOverride || new Date();
+    const userRashi = getSavedRashi();
     const notifications = [];
 
-    for (let i = 0; i < 21; i++) {
+    for (let i = 0; i < ROLLING_DAILY_DAYS; i++) {
       const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 7, 30, 0, 0);
-      if (dt.getTime() <= Date.now()) continue;
+      if (dt.getTime() <= now.getTime()) continue;
 
       const key = toDateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
-      const holiday = holidayMap.get(key);
+      const dayHolidays = holidayMap.get(key) || [];
       const panchanga = getDailyPanchanga(dt);
       const masa = APPROX_MASA_BY_MONTH[dt.getMonth()];
       const isAltSat = isKarnatakaSecondOrFourthSaturday(
@@ -137,7 +337,6 @@ export async function scheduleDailyMorningPanchanga(holidays: HolidayRecord[]): 
         dt.getDate()
       );
 
-      const userRashi = getSavedRashi();
       let title = `ಶುಭೋದಯ • ${WEEKDAYS_FULL_KN[dt.getDay()]}`;
       let body = `${WEEKDAY_MORNING_WISHES_KN[dt.getDay()]} ರಾಹುಕಾಲ: ${panchanga.rahuKala}`;
 
@@ -148,38 +347,50 @@ export async function scheduleDailyMorningPanchanga(holidays: HolidayRecord[]): 
         body = `${reading.messageKn} ಅದೃಷ್ಟ ಸಂಖ್ಯೆ: ${reading.luckyNumber} • ಬಣ್ಣ: ${reading.luckyColorKn}`;
       }
 
-      if (holiday) {
-        title = `🎉 ಇಂದು ${holiday.nameKn}!`;
-        body = `${holiday.nameEn} ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! ಶುಭಾಶಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ತೆರೆಯಿರಿ.`;
+      if (dayHolidays.length > 0) {
+        const namesKn = dayHolidays.map((h) => h.nameKn).join(' & ');
+        const namesEn = dayHolidays.map((h) => h.nameEn).join(' & ');
+        title = `🎉 ಇಂದು ${namesKn}!`;
+        body = `${namesEn} ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! ಶುಭಾಶಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ತೆರೆಯಿರಿ.`;
       } else if (panchanga.lunarMarker === 'hunnime') {
         title = `○ ಇಂದು ${masa.kn} ಹುಣ್ಣಿಮೆ${userRashi ? ` • ${getRashiMeta(userRashi).nameKn} ರಾಶಿ` : ''}`;
         body = userRashi
           ? `${getOfflineRashiReading(userRashi, key).messageKn} ರಾಹುಕಾಲ: ${panchanga.rahuKala}`
-          : `ಪವಿತ್ರ ಹುಣ್ಣಿಮೆಯ ಶುಭಾಶಯಗಳು! ರಾಹುಕಾಲ: ${panchanga.rahuKala} • ವಿವರ ನೋಡಿ.`;
+          : `ಪವಿತ್ರ ಹುಣ್ಣಿಮೆಯ ಶುಭಾಶಯಗಳು! ರಾಹುಕಾಲ: ${panchanga.rahuKala}`;
       } else if (panchanga.lunarMarker === 'amavasye') {
         title = `● ಇಂದು ${masa.kn} ಅಮಾವಾಸ್ಯೆ`;
-        body = `ಅಮಾವಾಸ್ಯೆ ಪೂಜೆ ಮತ್ತು ರಾಹುಕಾಲ (${panchanga.rahuKala}) ತಿಳಿಯಲು ತೆರೆಯಿರಿ.`;
+        body = `ತಿಥಿ: ${panchanga.tithiKn} • ರಾಹುಕಾಲ: ${panchanga.rahuKala}`;
       } else if (panchanga.lunarMarker === 'ekadashi') {
         title = `✦ ಇಂದು ಶುಭ ಏಕಾದಶಿ`;
-        body = `ಓಂ ನಮೋ ನಾರಾಯಣಾಯ • ಇಂದಿನ ತಿಥಿ ಮತ್ತು ಮುಹೂರ್ತ ತಿಳಿಯಲು ತೆರೆಯಿರಿ.`;
+        body = `ಓಂ ನಮೋ ನಾರಾಯಣಾಯ • ರಾಹುಕಾಲ: ${panchanga.rahuKala}`;
       } else if (isAltSat && !userRashi) {
         title = `☀️ ಇಂದು ಶನಿವಾರ ಸರ್ಕಾರಿ ರಜೆ!`;
-        body = `ಇಂದಿನ ರಾಹುಕಾಲ: ${panchanga.rahuKala} • ಮುಂದಿನ ಹಬ್ಬಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.`;
+        body = `ಇಂದಿನ ರಾಹುಕಾಲ: ${panchanga.rahuKala}`;
       }
 
       notifications.push({
-        id: hashToInt(`daily_slot_${i}`),
+        id: hashToNotificationId(`daily_${key}`),
         title,
         body,
-        schedule: { at: dt },
+        channelId: CHANNEL_DAILY,
+        extra: { kind: 'daily_panchanga', date: key },
+        schedule: { at: dt, allowWhileIdle: true },
       });
     }
 
     if (notifications.length > 0) {
       await LocalNotifications.schedule({ notifications });
     }
-  } catch {
-    // Non-fatal
+    recordDiagnostic(
+      'scheduleDaily',
+      'ok',
+      `Scheduled ${notifications.length} daily notifications`
+    );
+    return { ok: true, permissionStatus: perm, scheduledCount: notifications.length };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    recordDiagnostic('scheduleDaily', 'error', msg);
+    return { ok: false, permissionStatus: perm, scheduledCount: 0, error: msg };
   }
 }
 
@@ -187,78 +398,108 @@ export async function toggleDailyPanchangaAlerts(
   enabled: boolean,
   holidays: HolidayRecord[]
 ): Promise<boolean> {
-  try {
-    localStorage.setItem(DAILY_PREF_KEY, enabled ? 'true' : 'false');
-  } catch {
-    // Ignore
+  if (!Capacitor.isNativePlatform()) {
+    try {
+      localStorage.setItem(DAILY_PREF_KEY, enabled ? 'true' : 'false');
+    } catch {
+      // Ignore
+    }
+    return enabled;
   }
-
-  if (!Capacitor.isNativePlatform()) return enabled;
 
   if (!enabled) {
     try {
-      const cancelList = Array.from({ length: 21 }, (_, i) => ({
-        id: hashToInt(`daily_slot_${i}`),
-      }));
-      await LocalNotifications.cancel({ notifications: cancelList });
+      const pending = await LocalNotifications.getPending();
+      const toCancel = pending.notifications
+        .filter((n) => n.extra?.kind === 'daily_panchanga')
+        .map((n) => ({ id: n.id }));
+      if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
+      localStorage.setItem(DAILY_PREF_KEY, 'false');
+      recordDiagnostic('cancelDaily', 'ok', `Cancelled ${toCancel.length} notifications`);
+    } catch (err) {
+      recordDiagnostic('cancelDaily', 'error', String(err));
+    }
+    return false;
+  }
+
+  const perm = await requestNotificationPermission();
+  if (!perm.granted) {
+    try {
+      localStorage.setItem(DAILY_PREF_KEY, 'false');
     } catch {
       // Ignore
     }
     return false;
   }
 
+  const res = await scheduleDailyMorningPanchanga(holidays);
   try {
-    const perm = await LocalNotifications.requestPermissions();
-    if (perm.display !== 'granted') {
-      localStorage.setItem(DAILY_PREF_KEY, 'false');
-      return false;
-    }
-    await scheduleDailyMorningPanchanga(holidays);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export async function schedulePersonalReminder(note: PersonalNote): Promise<void> {
-  if (!Capacitor.isNativePlatform()) return;
-  try {
-    const perm = await LocalNotifications.requestPermissions();
-    if (perm.display !== 'granted') return;
-
-    const dt = parseDateKey(note.date);
-    if (note.time) {
-      const [h, m] = note.time.split(':').map(Number);
-      dt.setHours(h || 9, m || 0, 0, 0);
-    } else {
-      dt.setHours(8, 0, 0, 0);
-    }
-
-    if (dt.getTime() <= Date.now()) return;
-
-    await LocalNotifications.schedule({
-      notifications: [
-        {
-          id: hashToInt(note.id),
-          title: 'ಕನ್ನಡ ಪಂಚಾಂಗ • ನೆನಪು',
-          body: note.title,
-          schedule: { at: dt },
-        },
-      ],
-    });
+    localStorage.setItem(DAILY_PREF_KEY, res.ok ? 'true' : 'false');
   } catch {
     // Ignore
   }
+  return res.ok;
 }
 
-export async function cancelPersonalReminder(noteId: string): Promise<void> {
-  if (!Capacitor.isNativePlatform()) return;
+export async function scheduleFestivalEveAlerts(
+  holidays: HolidayRecord[],
+  nowOverride?: Date
+): Promise<ScheduleResult> {
+  if (!Capacitor.isNativePlatform()) {
+    return { ok: true, permissionStatus: 'web', scheduledCount: 0 };
+  }
+
+  const perm = await checkNotificationPermissionStatus();
+  if (perm !== 'granted') {
+    recordDiagnostic('scheduleFestivalEve', 'warn', `Skipped: permission=${perm}`);
+    return { ok: false, permissionStatus: perm, scheduledCount: 0, error: `Permission is ${perm}` };
+  }
+
   try {
-    await LocalNotifications.cancel({
-      notifications: [{ id: hashToInt(noteId) }],
-    });
-  } catch {
-    // Ignore
+    await ensureNotificationChannels();
+
+    const pending = await LocalNotifications.getPending();
+    const toCancel = pending.notifications
+      .filter((n) => n.extra?.kind === 'festival_eve')
+      .map((n) => ({ id: n.id }));
+    if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
+
+    const nowMs = (nowOverride || new Date()).getTime();
+    const grouped = groupHolidaysByDate(holidays);
+    const upcoming = Array.from(grouped.entries())
+      .map(([dateKey, items]) => {
+        const dt = parseDateKey(dateKey);
+        dt.setDate(dt.getDate() - 1);
+        dt.setHours(19, 0, 0, 0);
+        return { dateKey, items, at: dt };
+      })
+      .filter((x) => x.at.getTime() > nowMs)
+      .sort((a, b) => a.at.getTime() - b.at.getTime())
+      .slice(0, MAX_FESTIVAL_ALERTS);
+
+    if (upcoming.length > 0) {
+      await LocalNotifications.schedule({
+        notifications: upcoming.map(({ dateKey, items, at }) => {
+          const namesKn = items.map((h) => h.nameKn).join(' & ');
+          const namesEn = items.map((h) => h.nameEn).join(' & ');
+          return {
+            id: hashToNotificationId(`eve_${dateKey}`),
+            title: `ನಾಳೆ: ${namesKn}!`,
+            body: `${namesEn} • ಶುಭಾಶಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ಈಗಲೇ ನೋಡಿ.`,
+            channelId: CHANNEL_FESTIVAL,
+            extra: { kind: 'festival_eve', date: dateKey },
+            schedule: { at, allowWhileIdle: true },
+          };
+        }),
+      });
+    }
+
+    recordDiagnostic('scheduleFestivalEve', 'ok', `Scheduled ${upcoming.length} festival eve alerts`);
+    return { ok: true, permissionStatus: perm, scheduledCount: upcoming.length };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    recordDiagnostic('scheduleFestivalEve', 'error', msg);
+    return { ok: false, permissionStatus: perm, scheduledCount: 0, error: msg };
   }
 }
 
@@ -266,50 +507,128 @@ export async function toggleFestivalEveAlerts(
   enabled: boolean,
   holidays: HolidayRecord[]
 ): Promise<boolean> {
+  if (!Capacitor.isNativePlatform()) {
+    try {
+      localStorage.setItem(ALERTS_PREF_KEY, enabled ? 'true' : 'false');
+    } catch {
+      // Ignore
+    }
+    return enabled;
+  }
+
+  if (!enabled) {
+    try {
+      const pending = await LocalNotifications.getPending();
+      const toCancel = pending.notifications
+        .filter((n) => n.extra?.kind === 'festival_eve')
+        .map((n) => ({ id: n.id }));
+      if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
+      localStorage.setItem(ALERTS_PREF_KEY, 'false');
+      recordDiagnostic('cancelFestivalEve', 'ok', `Cancelled ${toCancel.length} alerts`);
+    } catch (err) {
+      recordDiagnostic('cancelFestivalEve', 'error', String(err));
+    }
+    return false;
+  }
+
+  const perm = await requestNotificationPermission();
+  if (!perm.granted) {
+    try {
+      localStorage.setItem(ALERTS_PREF_KEY, 'false');
+    } catch {
+      // Ignore
+    }
+    return false;
+  }
+
+  const res = await scheduleFestivalEveAlerts(holidays);
   try {
-    localStorage.setItem(ALERTS_PREF_KEY, enabled ? 'true' : 'false');
+    localStorage.setItem(ALERTS_PREF_KEY, res.ok ? 'true' : 'false');
   } catch {
     // Ignore
   }
+  return res.ok;
+}
 
-  if (!Capacitor.isNativePlatform()) return enabled;
+export async function schedulePersonalReminder(note: PersonalNote): Promise<ScheduleResult> {
+  if (!Capacitor.isNativePlatform()) {
+    return { ok: true, permissionStatus: 'web', scheduledCount: 0 };
+  }
 
-  const eveIds = holidays.map((h) => ({ id: hashToInt(`eve_${h.id}`) }));
+  const perm = await requestNotificationPermission();
+  if (!perm.granted) {
+    recordDiagnostic('scheduleReminder', 'warn', `Denied: ${note.id}`);
+    return { ok: false, permissionStatus: perm.status, scheduledCount: 0, error: 'Permission denied' };
+  }
 
   try {
-    await LocalNotifications.cancel({ notifications: eveIds });
-    if (!enabled) return false;
+    await ensureNotificationChannels();
+    const dt = parseDateKey(note.date);
+    const { hour, minute } = parseReminderTime(note.time);
+    dt.setHours(hour, minute, 0, 0);
 
-    const perm = await LocalNotifications.requestPermissions();
-    if (perm.display !== 'granted') {
-      localStorage.setItem(ALERTS_PREF_KEY, 'false');
-      return false;
+    if (dt.getTime() <= Date.now()) {
+      recordDiagnostic('scheduleReminder', 'warn', `Skipped past reminder: ${note.date} ${hour}:${minute}`);
+      return { ok: false, permissionStatus: perm.status, scheduledCount: 0, error: 'Time is in the past' };
     }
 
-    const now = Date.now();
-    const upcoming = holidays
-      .map((h) => {
-        const dt = parseDateKey(h.date);
-        // 7:00 PM the evening before the holiday
-        dt.setDate(dt.getDate() - 1);
-        dt.setHours(19, 0, 0, 0);
-        return { h, at: dt };
-      })
-      .filter((x) => x.at.getTime() > now)
-      .slice(0, 20);
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: hashToNotificationId(note.id),
+          title: 'ಕನ್ನಡ ಪಂಚಾಂಗ • ನೆನಪು',
+          body: note.title,
+          channelId: CHANNEL_REMINDER,
+          extra: { kind: 'personal_reminder', noteId: note.id, date: note.date },
+          schedule: { at: dt, allowWhileIdle: true },
+        },
+      ],
+    });
+    recordDiagnostic('scheduleReminder', 'ok', `Scheduled ${note.id} at ${dt.toISOString()}`);
+    return { ok: true, permissionStatus: perm.status, scheduledCount: 1 };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    recordDiagnostic('scheduleReminder', 'error', msg);
+    return { ok: false, permissionStatus: perm.status, scheduledCount: 0, error: msg };
+  }
+}
 
-    if (upcoming.length > 0) {
-      await LocalNotifications.schedule({
-        notifications: upcoming.map(({ h, at }) => ({
-          id: hashToInt(`eve_${h.id}`),
-          title: `ನಾಳೆ: ${h.nameKn}!`,
-          body: `${h.nameEn} • ಶುಭಾಶಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ಈಗಲೇ ನೋಡಿ.`,
-          schedule: { at },
-        })),
-      });
-    }
-    return true;
-  } catch {
-    return false;
+export async function cancelPersonalReminder(noteId: string): Promise<void> {
+  if (!Capacitor.isNativePlatform()) return;
+  try {
+    await LocalNotifications.cancel({
+      notifications: [{ id: hashToNotificationId(noteId) }],
+    });
+    recordDiagnostic('cancelReminder', 'ok', `Cancelled ${noteId}`);
+  } catch (err) {
+    recordDiagnostic('cancelReminder', 'error', String(err));
+  }
+}
+
+// Development/debug-only notification test helper (never shown in production UI)
+export async function sendDebugTestNotification(delaySeconds = 2): Promise<ScheduleResult> {
+  if (!import.meta.env.DEV || !Capacitor.isNativePlatform()) {
+    return { ok: false, permissionStatus: 'unavailable', scheduledCount: 0 };
+  }
+  const perm = await requestNotificationPermission();
+  if (!perm.granted) {
+    return { ok: false, permissionStatus: perm.status, scheduledCount: 0, error: 'Permission denied' };
+  }
+  try {
+    await ensureNotificationChannels();
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: hashToNotificationId(`debug_test_${Date.now()}`),
+          title: 'ಕನ್ನಡ ಪಂಚಾಂಗ • Test Notification',
+          body: `Notification system verified (${delaySeconds}s delay).`,
+          channelId: CHANNEL_REMINDER,
+          schedule: { at: new Date(Date.now() + delaySeconds * 1000) },
+        },
+      ],
+    });
+    return { ok: true, permissionStatus: perm.status, scheduledCount: 1 };
+  } catch (err) {
+    return { ok: false, permissionStatus: perm.status, scheduledCount: 0, error: String(err) };
   }
 }

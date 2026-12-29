@@ -6,6 +6,7 @@ import {
   getOfflineRashiReading,
   getRashiMeta,
   type DailyRashiReading,
+  type RashiDataSource,
   type RashiId,
 } from '../utils/rashi';
 
@@ -13,6 +14,7 @@ interface RashiCardProps {
   userRashi: RashiId;
   todayKey: string;
   rashiMap: Partial<Record<RashiId, DailyRashiReading>>;
+  dataSource?: RashiDataSource;
   language: LanguageMode;
   onChangeUserRashi: (id: RashiId) => void;
 }
@@ -21,6 +23,7 @@ export function RashiCard({
   userRashi,
   todayKey,
   rashiMap,
+  dataSource,
   language,
   onChangeUserRashi,
 }: RashiCardProps) {
@@ -39,6 +42,11 @@ export function RashiCard({
           <h2 className="text-sm font-extrabold text-[#2a1b14]">
             {language === 'en' ? "Today's Rashi Bhavishya" : 'ಇಂದಿನ ರಾಶಿ ಭವಿಷ್ಯ'}
           </h2>
+          {dataSource === 'offline_fallback' && (
+            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">
+              {language === 'en' ? 'Offline' : 'ಆಫ್‌ಲೈನ್'}
+            </span>
+          )}
         </div>
 
         <button

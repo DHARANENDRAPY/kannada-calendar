@@ -12,6 +12,8 @@ export type RashiId =
   | 'kumbha'
   | 'meena';
 
+export type RashiDataSource = 'remote' | 'cache' | 'offline_fallback';
+
 export interface RashiMeta {
   id: RashiId;
   symbol: string;
@@ -32,6 +34,13 @@ export interface DailyRashiReading {
   luckyColorEn: string;
   luckyNumber: number;
   score: number; // 3..5 stars
+}
+
+export interface RashiLoadResult {
+  date: string;
+  source: RashiDataSource;
+  isStale: boolean;
+  readings: Partial<Record<RashiId, DailyRashiReading>>;
 }
 
 export const RASHIS: RashiMeta[] = [
@@ -83,6 +92,9 @@ const SAVED_RASHI_KEY = 'kannada_cal_user_rashi';
 const RASHI_CACHE_KEY = 'kannada_cal_daily_rashi_cache';
 const REMOTE_RASHI_URL =
   'https://dharanendrapy.github.io/kannada-calendar/data/rashi-daily.json';
+const FETCH_TIMEOUT_MS = 6000;
+
+const inflightRequests = new Map<string, Promise<RashiLoadResult>>();
 
 function hashStr(s: string): number {
   let h = 0;
@@ -90,6 +102,55 @@ function hashStr(s: string): number {
     h = (h * 33 + s.charCodeAt(i)) | 0;
   }
   return Math.abs(h);
+}
+
+export function isValidRashiReading(obj: unknown): obj is DailyRashiReading {
+  if (!obj || typeof obj !== 'object') return false;
+  const r = obj as Record<string, unknown>;
+  return (
+    typeof r.messageKn === 'string' &&
+    r.messageKn.trim().length > 0 &&
+    typeof r.messageEn === 'string' &&
+    r.messageEn.trim().length > 0 &&
+    typeof r.luckyColorKn === 'string' &&
+    typeof r.luckyColorEn === 'string' &&
+    typeof r.luckyNumber === 'number' &&
+    Number.isFinite(r.luckyNumber) &&
+    typeof r.score === 'number' &&
+    r.score >= 1 &&
+    r.score <= 5
+  );
+}
+
+export function validateRashiPayload(payload: unknown): {
+  valid: boolean;
+  date: string;
+  readings: Partial<Record<RashiId, DailyRashiReading>>;
+} {
+  if (!payload || typeof payload !== 'object') {
+    return { valid: false, date: '', readings: {} };
+  }
+  const p = payload as Record<string, unknown>;
+  if (typeof p.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) {
+    return { valid: false, date: '', readings: {} };
+  }
+  if (!p.readings || typeof p.readings !== 'object') {
+    return { valid: false, date: '', readings: {} };
+  }
+
+  const rawReadings = p.readings as Record<string, unknown>;
+  const cleaned: Partial<Record<RashiId, DailyRashiReading>> = {};
+  let validCount = 0;
+
+  for (const meta of RASHIS) {
+    const candidate = rawReadings[meta.id];
+    if (isValidRashiReading(candidate)) {
+      cleaned[meta.id] = candidate;
+      validCount += 1;
+    }
+  }
+
+  return { valid: validCount === RASHIS.length, date: p.date, readings: cleaned };
 }
 
 export function getSavedRashi(): RashiId | null {
@@ -106,7 +167,7 @@ export function saveUserRashi(id: RashiId): void {
   try {
     localStorage.setItem(SAVED_RASHI_KEY, id);
   } catch {
-    // Ignore
+    // Ignore storage error
   }
 }
 
@@ -114,14 +175,13 @@ export function getRashiMeta(id: RashiId): RashiMeta {
   return RASHIS.find((r) => r.id === id) || RASHIS[0];
 }
 
-// Instant offline deterministic reading (always available even with zero internet)
 export function getOfflineRashiReading(rashiId: RashiId, dateKey: string): DailyRashiReading {
   const meta = getRashiMeta(rashiId);
   const seed = hashStr(`${dateKey}_${rashiId}`);
   const msgIdx = seed % MESSAGES_KN.length;
   const colorIdx = seed % meta.colorsKn.length;
   const numIdx = (seed >> 2) % meta.luckyNumbers.length;
-  const score = 3 + (seed % 3); // 3, 4, or 5
+  const score = 3 + (seed % 3);
 
   return {
     date: dateKey,
@@ -135,48 +195,89 @@ export function getOfflineRashiReading(rashiId: RashiId, dateKey: string): Daily
   };
 }
 
-// Once-a-day silent fetch from GitHub Pages with offline cache fallback
-export async function loadTodayRashiMap(
-  dateKey: string
-): Promise<Partial<Record<RashiId, DailyRashiReading>>> {
-  try {
-    const cachedRaw = localStorage.getItem(RASHI_CACHE_KEY);
-    if (cachedRaw) {
-      const cached = JSON.parse(cachedRaw) as {
-        date: string;
-        readings: Partial<Record<RashiId, DailyRashiReading>>;
-      };
-      if (cached.date === dateKey && cached.readings) {
-        return cached.readings;
-      }
-    }
-  } catch {
-    // Continue to fetch
-  }
-
-  try {
-    const res = await fetch(`${REMOTE_RASHI_URL}?d=${dateKey}`, { cache: 'no-cache' });
-    if (res.ok) {
-      const data = (await res.json()) as {
-        date: string;
-        readings: Partial<Record<RashiId, DailyRashiReading>>;
-      };
-      if (data?.readings) {
-        try {
-          localStorage.setItem(RASHI_CACHE_KEY, JSON.stringify(data));
-        } catch {
-          // Ignore quota
-        }
-        return data.readings;
-      }
-    }
-  } catch {
-    // Silent offline fallback
-  }
-
+export function buildOfflineRashiMap(dateKey: string): Partial<Record<RashiId, DailyRashiReading>> {
   const fallback: Partial<Record<RashiId, DailyRashiReading>> = {};
   for (const r of RASHIS) {
     fallback[r.id] = getOfflineRashiReading(r.id, dateKey);
   }
   return fallback;
+}
+
+export async function loadTodayRashiData(dateKey: string): Promise<RashiLoadResult> {
+  // 1. Fresh cache check
+  try {
+    const cachedRaw = localStorage.getItem(RASHI_CACHE_KEY);
+    if (cachedRaw) {
+      const parsed = validateRashiPayload(JSON.parse(cachedRaw));
+      if (parsed.valid && parsed.date === dateKey) {
+        return {
+          date: parsed.date,
+          source: 'cache',
+          isStale: false,
+          readings: parsed.readings,
+        };
+      }
+    }
+  } catch {
+    // Corrupt cache — continue to network fetch
+  }
+
+  // 2. Deduplicate concurrent requests for same dateKey
+  const existing = inflightRequests.get(dateKey);
+  if (existing) return existing;
+
+  const task = (async (): Promise<RashiLoadResult> => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+    try {
+      const res = await fetch(`${REMOTE_RASHI_URL}?d=${encodeURIComponent(dateKey)}`, {
+        cache: 'no-cache',
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const rawJson: unknown = await res.json();
+      const validated = validateRashiPayload(rawJson);
+      if (!validated.valid) {
+        throw new Error('Malformed Rashi JSON schema');
+      }
+
+      const isStale = validated.date !== dateKey;
+      try {
+        localStorage.setItem(RASHI_CACHE_KEY, JSON.stringify(rawJson));
+      } catch {
+        // Ignore quota error
+      }
+      return {
+        date: validated.date,
+        source: 'remote',
+        isStale,
+        readings: validated.readings,
+      };
+    } catch (err) {
+      console.warn(`[Rashi] Falling back to offline guidance (${String(err)})`);
+      return {
+        date: dateKey,
+        source: 'offline_fallback',
+        isStale: false,
+        readings: buildOfflineRashiMap(dateKey),
+      };
+    } finally {
+      clearTimeout(timeoutId);
+      inflightRequests.delete(dateKey);
+    }
+  })();
+
+  inflightRequests.set(dateKey, task);
+  return task;
+}
+
+// Backwards-compatible wrapper
+export async function loadTodayRashiMap(
+  dateKey: string
+): Promise<Partial<Record<RashiId, DailyRashiReading>>> {
+  const res = await loadTodayRashiData(dateKey);
+  return res.readings;
 }
