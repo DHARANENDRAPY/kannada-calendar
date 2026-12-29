@@ -65,6 +65,8 @@ describe('Astronomical Panchanga Engine', () => {
       const p = getDailyPanchanga(d, KARNATAKA_LOCATIONS[0]);
       expect(p.tithiNumber).toBeGreaterThanOrEqual(1);
       expect(p.tithiNumber).toBeLessThanOrEqual(30);
+      expect(p.tithiStartTime).toBeTruthy();
+      expect(p.tithiEndTime).toBeTruthy();
       expect(p.nakshatraEn.length).toBeGreaterThan(0);
       expect(p.yogaEn.length).toBeGreaterThan(0);
       expect(p.karanaEn.length).toBeGreaterThan(0);

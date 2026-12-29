@@ -16,11 +16,14 @@ describe('Notification System Helpers', () => {
     expect(parseReminderTime('23:59')).toEqual({ hour: 23, minute: 59 });
   });
 
-  it('falls back safely to 08:00 AM on missing or invalid times', () => {
+  it('falls back safely to 08:00 AM on missing, malformed, or out-of-range times', () => {
     expect(parseReminderTime(undefined)).toEqual({ hour: 8, minute: 0 });
     expect(parseReminderTime('')).toEqual({ hour: 8, minute: 0 });
     expect(parseReminderTime('25:99')).toEqual({ hour: 8, minute: 0 });
     expect(parseReminderTime('bad')).toEqual({ hour: 8, minute: 0 });
+    expect(parseReminderTime('08abc:30')).toEqual({ hour: 8, minute: 0 });
+    expect(parseReminderTime('08:30xyz')).toEqual({ hour: 8, minute: 0 });
+    expect(parseReminderTime('8:5')).toEqual({ hour: 8, minute: 0 });
   });
 
   it('produces positive deterministic notification IDs', () => {

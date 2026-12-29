@@ -80,16 +80,20 @@ export function hashToNotificationId(str: string): number {
   return Math.abs(hash) % 2_000_000_000 || 1;
 }
 
-// Strict HH:MM time parser — fixes the midnight bug (`0 || 9` previously turned 00:xx into 09:xx!)
+const TIME_HHMM_RE = /^\d{2}:\d{2}$/;
+
+// Strict HH:MM time parser — rejects malformed strings like "08abc:30" and fixes midnight 00:xx
 export function parseReminderTime(time?: string): { hour: number; minute: number } {
-  if (!time || typeof time !== 'string' || !time.includes(':')) {
+  if (!time || typeof time !== 'string') {
     return { hour: 8, minute: 0 };
   }
-  const parts = time.trim().split(':');
-  if (parts.length !== 2) return { hour: 8, minute: 0 };
-
-  const hour = Number.parseInt(parts[0], 10);
-  const minute = Number.parseInt(parts[1], 10);
+  const trimmed = time.trim();
+  if (!TIME_HHMM_RE.test(trimmed)) {
+    return { hour: 8, minute: 0 };
+  }
+  const [hStr, mStr] = trimmed.split(':');
+  const hour = Number(hStr);
+  const minute = Number(mStr);
 
   if (
     !Number.isInteger(hour) ||
@@ -114,15 +118,15 @@ const WEEKDAY_MORNING_WISHES_KN = [
   'ಶನಿವಾರದ ಶುಭೋದಯ! ಶಾಂತಿ ಮತ್ತು ನೆಮ್ಮದಿಯ ದಿನವಾಗಿರಲಿ 🌸',
 ];
 
-let channelsCreated = false;
+const createdChannelIds = new Set<string>();
 
 export async function ensureNotificationChannels(): Promise<void> {
-  if (!Capacitor.isNativePlatform() || channelsCreated) return;
+  if (!Capacitor.isNativePlatform()) return;
   const channels: Channel[] = [
     {
       id: CHANNEL_DAILY,
       name: 'Daily Panchanga & Rashi',
-      description: 'Daily 7:30 AM Rashi Bhavishya, Rahu Kala and Tithi updates',
+      description: 'Daily ~7:30 AM Rashi Bhavishya, Rahu Kala and Tithi updates',
       importance: 4,
       visibility: 1,
       vibration: true,
@@ -130,7 +134,7 @@ export async function ensureNotificationChannels(): Promise<void> {
     {
       id: CHANNEL_FESTIVAL,
       name: 'Festival Eve Alerts',
-      description: '7:00 PM reminder the evening before Karnataka festivals and holidays',
+      description: 'Evening (~7:00 PM) reminder before Karnataka festivals and holidays',
       importance: 4,
       visibility: 1,
       vibration: true,
@@ -146,13 +150,14 @@ export async function ensureNotificationChannels(): Promise<void> {
   ];
 
   for (const ch of channels) {
+    if (createdChannelIds.has(ch.id)) continue;
     try {
       await LocalNotifications.createChannel(ch);
+      createdChannelIds.add(ch.id);
     } catch (err) {
       recordDiagnostic('createChannel', 'warn', `${ch.id}: ${String(err)}`);
     }
   }
-  channelsCreated = true;
 }
 
 export async function checkNotificationPermissionStatus(): Promise<
@@ -309,19 +314,17 @@ export async function scheduleDailyMorningPanchanga(
   try {
     await ensureNotificationChannels();
 
-    // Cancel any existing pending daily notifications to prevent duplicates
-    const pending = await LocalNotifications.getPending();
-    const toCancel = pending.notifications
+    // Snapshot existing daily IDs first, but DO NOT cancel until replacement succeeds!
+    const pendingBefore = await LocalNotifications.getPending();
+    const oldIds = pendingBefore.notifications
       .filter((n) => n.extra?.kind === 'daily_panchanga')
-      .map((n) => ({ id: n.id }));
-    if (toCancel.length > 0) {
-      await LocalNotifications.cancel({ notifications: toCancel });
-    }
+      .map((n) => n.id);
 
     const holidayMap = groupHolidaysByDate(holidays);
     const now = nowOverride || new Date();
     const userRashi = getSavedRashi();
     const notifications = [];
+    const newIdSet = new Set<number>();
 
     for (let i = 0; i < ROLLING_DAILY_DAYS; i++) {
       const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 7, 30, 0, 0);
@@ -368,8 +371,10 @@ export async function scheduleDailyMorningPanchanga(
         body = `ಇಂದಿನ ರಾಹುಕಾಲ: ${panchanga.rahuKala}`;
       }
 
+      const notifId = hashToNotificationId(`daily_${key}`);
+      newIdSet.add(notifId);
       notifications.push({
-        id: hashToNotificationId(`daily_${key}`),
+        id: notifId,
         title,
         body,
         channelId: CHANNEL_DAILY,
@@ -378,13 +383,21 @@ export async function scheduleDailyMorningPanchanga(
       });
     }
 
+    // Schedule replacements FIRST (same date IDs overwrite in place on Android)
     if (notifications.length > 0) {
       await LocalNotifications.schedule({ notifications });
     }
+
+    // Only remove obsolete old IDs AFTER replacement scheduling succeeded
+    const obsolete = oldIds.filter((id) => !newIdSet.has(id)).map((id) => ({ id }));
+    if (obsolete.length > 0) {
+      await LocalNotifications.cancel({ notifications: obsolete });
+    }
+
     recordDiagnostic(
       'scheduleDaily',
       'ok',
-      `Scheduled ${notifications.length} daily notifications`
+      `Scheduled ${notifications.length} daily notifications; pruned ${obsolete.length} obsolete`
     );
     return { ok: true, permissionStatus: perm, scheduledCount: notifications.length };
   } catch (err) {
@@ -416,10 +429,12 @@ export async function toggleDailyPanchangaAlerts(
       if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
       localStorage.setItem(DAILY_PREF_KEY, 'false');
       recordDiagnostic('cancelDaily', 'ok', `Cancelled ${toCancel.length} notifications`);
+      return false;
     } catch (err) {
       recordDiagnostic('cancelDaily', 'error', String(err));
+      // Do NOT falsely report disabled if cancellation failed!
+      return true;
     }
-    return false;
   }
 
   const perm = await requestNotificationPermission();
@@ -458,11 +473,11 @@ export async function scheduleFestivalEveAlerts(
   try {
     await ensureNotificationChannels();
 
-    const pending = await LocalNotifications.getPending();
-    const toCancel = pending.notifications
+    // Snapshot existing IDs first, schedule replacements BEFORE cancelling obsolete IDs
+    const pendingBefore = await LocalNotifications.getPending();
+    const oldIds = pendingBefore.notifications
       .filter((n) => n.extra?.kind === 'festival_eve')
-      .map((n) => ({ id: n.id }));
-    if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
+      .map((n) => n.id);
 
     const nowMs = (nowOverride || new Date()).getTime();
     const grouped = groupHolidaysByDate(holidays);
@@ -477,13 +492,16 @@ export async function scheduleFestivalEveAlerts(
       .sort((a, b) => a.at.getTime() - b.at.getTime())
       .slice(0, MAX_FESTIVAL_ALERTS);
 
+    const newIdSet = new Set<number>();
     if (upcoming.length > 0) {
       await LocalNotifications.schedule({
         notifications: upcoming.map(({ dateKey, items, at }) => {
           const namesKn = items.map((h) => h.nameKn).join(' & ');
           const namesEn = items.map((h) => h.nameEn).join(' & ');
+          const notifId = hashToNotificationId(`eve_${dateKey}`);
+          newIdSet.add(notifId);
           return {
-            id: hashToNotificationId(`eve_${dateKey}`),
+            id: notifId,
             title: `ನಾಳೆ: ${namesKn}!`,
             body: `${namesEn} • ಶುಭಾಶಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ಈಗಲೇ ನೋಡಿ.`,
             channelId: CHANNEL_FESTIVAL,
@@ -494,7 +512,16 @@ export async function scheduleFestivalEveAlerts(
       });
     }
 
-    recordDiagnostic('scheduleFestivalEve', 'ok', `Scheduled ${upcoming.length} festival eve alerts`);
+    const obsolete = oldIds.filter((id) => !newIdSet.has(id)).map((id) => ({ id }));
+    if (obsolete.length > 0) {
+      await LocalNotifications.cancel({ notifications: obsolete });
+    }
+
+    recordDiagnostic(
+      'scheduleFestivalEve',
+      'ok',
+      `Scheduled ${upcoming.length} festival eve alerts; pruned ${obsolete.length} obsolete`
+    );
     return { ok: true, permissionStatus: perm, scheduledCount: upcoming.length };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -525,10 +552,12 @@ export async function toggleFestivalEveAlerts(
       if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
       localStorage.setItem(ALERTS_PREF_KEY, 'false');
       recordDiagnostic('cancelFestivalEve', 'ok', `Cancelled ${toCancel.length} alerts`);
+      return false;
     } catch (err) {
       recordDiagnostic('cancelFestivalEve', 'error', String(err));
+      // Do NOT falsely report disabled if cancellation failed!
+      return true;
     }
-    return false;
   }
 
   const perm = await requestNotificationPermission();

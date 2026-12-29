@@ -61,6 +61,7 @@ export interface DailyPanchanga {
   tithiNumber: number; // 1..30
   tithiKn: string;
   tithiEn: string;
+  tithiStartTime: string | null;
   tithiEndTime: string | null;
   pakshaKn: string;
   pakshaEn: string;
@@ -270,6 +271,43 @@ function getKaranaName(halfTithiIndex: number): { kn: string; en: string } {
   return { kn: KARANA_CYCLE_KN[idx], en: KARANA_CYCLE_EN[idx] };
 }
 
+// Find approximate Tithi start time within previous 30 hours using bisection
+function findTithiStartTime(
+  startUtcMs: number,
+  targetTithi: number,
+  tzOffsetMinutes: number
+): string | null {
+  const stepMs = 30 * 60_000;
+  let hi = startUtcMs;
+  let lo = -1;
+
+  for (let i = 1; i <= 60; i++) {
+    const t = startUtcMs - i * stepMs;
+    if (getTithiNumber(t).tithi !== targetTithi) {
+      lo = t;
+      hi = t + stepMs;
+      break;
+    }
+  }
+  if (lo === -1) return null;
+
+  for (let iter = 0; iter < 10; iter++) {
+    const mid = (lo + hi) / 2;
+    if (getTithiNumber(mid).tithi === targetTithi) hi = mid;
+    else lo = mid;
+  }
+
+  const startLocalDt = new Date(startUtcMs + tzOffsetMinutes * 60_000);
+  const foundLocalDt = new Date(hi + tzOffsetMinutes * 60_000);
+  const mins = foundLocalDt.getUTCHours() * 60 + foundLocalDt.getUTCMinutes();
+  const formatted = formatMinutes12h(mins);
+  const sameDay =
+    foundLocalDt.getUTCFullYear() === startLocalDt.getUTCFullYear() &&
+    foundLocalDt.getUTCMonth() === startLocalDt.getUTCMonth() &&
+    foundLocalDt.getUTCDate() === startLocalDt.getUTCDate();
+  return sameDay ? formatted : `${formatted} (-1)`;
+}
+
 // Find approximate Tithi end time within next 30 hours using bisection
 function findTithiEndTime(
   startUtcMs: number,
@@ -382,6 +420,7 @@ export function getDailyPanchanga(
     tithiNumber,
     tithiKn: TITHI_NAMES_KN[tithiIdx],
     tithiEn: TITHI_NAMES_EN[tithiIdx],
+    tithiStartTime: findTithiStartTime(sunriseUtcMs, tithiNumber, location.tzOffsetMinutes),
     tithiEndTime: findTithiEndTime(sunriseUtcMs, tithiNumber, location.tzOffsetMinutes),
     pakshaKn: isShukla ? 'ಶುಕ್ಲ ಪಕ್ಷ' : 'ಕೃಷ್ಣ ಪಕ್ಷ',
     pakshaEn: isShukla ? 'Shukla Paksha' : 'Krishna Paksha',
