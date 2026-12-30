@@ -36,7 +36,7 @@ export function Header({ language, onLanguageChange }: HeaderProps) {
             <button
               key={opt.id}
               onClick={() => onLanguageChange(opt.id)}
-              className={`rounded-lg px-2 py-1 text-[10px] font-bold transition sm:px-2.5 sm:text-[11px] ${
+              className={`min-w-[40px] rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
                 language === opt.id
                   ? 'bg-[#f5c451] text-[#2a1b14] shadow-sm'
                   : 'text-amber-100 hover:bg-white/10'

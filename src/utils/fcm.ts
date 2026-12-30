@@ -65,6 +65,31 @@ export async function registerFcmNotificationTapListener(
   }
 }
 
+export async function registerFcmForegroundListener(
+  onReceive: (msg: { title?: string; body?: string; data: { kind?: string; date?: string } }) => void
+): Promise<(() => void) | null> {
+  if (!Capacitor.isNativePlatform()) return null;
+  try {
+    const handle = await FirebaseMessaging.addListener('notificationReceived', (event) => {
+      const raw = (event.notification?.data || {}) as Record<string, unknown>;
+      onReceive({
+        title: event.notification?.title,
+        body: event.notification?.body,
+        data: {
+          kind: typeof raw.kind === 'string' ? raw.kind : undefined,
+          date: typeof raw.date === 'string' ? raw.date : undefined,
+        },
+      });
+    });
+    return () => {
+      handle.remove().catch(() => {});
+    };
+  } catch (err) {
+    console.warn('[FCM] Could not register foreground listener:', err);
+    return null;
+  }
+}
+
 export async function syncFcmSubscriptions(opts: {
   dailyEnabled: boolean;
   eveEnabled: boolean;
@@ -84,16 +109,17 @@ export async function syncFcmSubscriptions(opts: {
       localStorage.removeItem(LAST_RASHI_TOPIC_KEY);
     }
 
-    if (targetRashiTopic && targetRashiTopic !== prevRashiTopic) {
+    // Always call subscribeToTopic (do not skip via localStorage) so reinstall/restore
+    // always attaches the new FCM token cleanly.
+    if (targetRashiTopic) {
       await FirebaseMessaging.subscribeToTopic({ topic: targetRashiTopic });
       localStorage.setItem(LAST_RASHI_TOPIC_KEY, targetRashiTopic);
     }
 
-    const prevFestSub = localStorage.getItem(FESTIVALS_SUB_KEY) === 'true';
-    if (opts.eveEnabled && !prevFestSub) {
+    if (opts.eveEnabled) {
       await FirebaseMessaging.subscribeToTopic({ topic: FCM_FESTIVALS_TOPIC });
       localStorage.setItem(FESTIVALS_SUB_KEY, 'true');
-    } else if (!opts.eveEnabled && prevFestSub) {
+    } else {
       await FirebaseMessaging.unsubscribeFromTopic({ topic: FCM_FESTIVALS_TOPIC });
       localStorage.setItem(FESTIVALS_SUB_KEY, 'false');
     }

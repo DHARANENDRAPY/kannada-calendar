@@ -7,6 +7,7 @@ vi.mock('../src/utils/fcm', () => ({
   requestFcmPermission: async () => ({ granted: true, status: 'granted' }),
   syncFcmSubscriptions: async () => ({ ok: true }),
   registerFcmNotificationTapListener: async () => null,
+  registerFcmForegroundListener: async () => null,
 }));
 
 import {

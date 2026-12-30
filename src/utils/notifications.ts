@@ -281,9 +281,10 @@ export async function requestAndEnableAllAlerts(_holidays: HolidayRecord[]): Pro
     rashiId: getSavedRashi(),
   });
 
+  // Keep user preference ON even if transient network subscribe fails so startup/resume retries!
   try {
-    localStorage.setItem(DAILY_PREF_KEY, fcmRes.ok ? 'true' : 'false');
-    localStorage.setItem(ALERTS_PREF_KEY, fcmRes.ok ? 'true' : 'false');
+    localStorage.setItem(DAILY_PREF_KEY, 'true');
+    localStorage.setItem(ALERTS_PREF_KEY, 'true');
   } catch {
     // Ignore
   }
@@ -291,8 +292,8 @@ export async function requestAndEnableAllAlerts(_holidays: HolidayRecord[]): Pro
   return {
     granted: true,
     permissionStatus: perm.status,
-    dailyEnabled: fcmRes.ok,
-    eveEnabled: fcmRes.ok,
+    dailyEnabled: true,
+    eveEnabled: true,
     error: fcmRes.error,
   };
 }
@@ -341,17 +342,18 @@ export async function toggleDailyPanchangaAlerts(
 
   await ensureNotificationChannels();
   await cancelLegacyDailyAndFestivalLocalAlarms();
-  const fcmRes = await syncFcmSubscriptions({
+  await syncFcmSubscriptions({
     dailyEnabled: true,
     eveEnabled: getFestivalAlertsEnabled(),
     rashiId: getSavedRashi(),
   });
+  // Keep user preference ON so transient failures retry on next app start/resume
   try {
-    localStorage.setItem(DAILY_PREF_KEY, fcmRes.ok ? 'true' : 'false');
+    localStorage.setItem(DAILY_PREF_KEY, 'true');
   } catch {
     // Ignore
   }
-  return fcmRes.ok;
+  return true;
 }
 
 export async function toggleFestivalEveAlerts(
@@ -398,17 +400,18 @@ export async function toggleFestivalEveAlerts(
 
   await ensureNotificationChannels();
   await cancelLegacyDailyAndFestivalLocalAlarms();
-  const fcmRes = await syncFcmSubscriptions({
+  await syncFcmSubscriptions({
     dailyEnabled: getDailyPanchangaEnabled(),
     eveEnabled: true,
     rashiId: getSavedRashi(),
   });
+  // Keep user preference ON so transient failures retry on next app start/resume
   try {
-    localStorage.setItem(ALERTS_PREF_KEY, fcmRes.ok ? 'true' : 'false');
+    localStorage.setItem(ALERTS_PREF_KEY, 'true');
   } catch {
     // Ignore
   }
-  return fcmRes.ok;
+  return true;
 }
 
 export async function schedulePersonalReminder(note: PersonalNote): Promise<ScheduleResult> {

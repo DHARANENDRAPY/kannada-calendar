@@ -56,7 +56,11 @@ import {
   toggleDailyPanchangaAlerts,
   toggleFestivalEveAlerts,
 } from './utils/notifications';
-import { registerFcmNotificationTapListener, syncFcmSubscriptions } from './utils/fcm';
+import {
+  registerFcmForegroundListener,
+  registerFcmNotificationTapListener,
+  syncFcmSubscriptions,
+} from './utils/fcm';
 import { initAndShowBannerAd } from './utils/admob';
 
 const ALL_CATEGORIES: Array<'all' | HolidayCategory> = [
@@ -97,6 +101,7 @@ export function App() {
   const [rashiSource, setRashiSource] = useState<RashiDataSource | undefined>(undefined);
   const [rashiIsStale, setRashiIsStale] = useState<boolean>(false);
   const [notifDenied, setNotifDenied] = useState<boolean>(false);
+  const [pushToast, setPushToast] = useState<{ title: string; body: string } | null>(null);
   const modalOpenRef = useRef(modalOpen);
   modalOpenRef.current = modalOpen;
   const rateModalRef = useRef(rateModalOpen);
@@ -210,6 +215,43 @@ export function App() {
       cleanup?.();
     };
   }, [todayKey]);
+
+  // Show an in-app toast when an FCM push arrives while the app is open
+  useEffect(() => {
+    let cleanup: (() => void) | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    registerFcmForegroundListener((msg) => {
+      if (!msg.title && !msg.body) return;
+      setPushToast({ title: msg.title || 'ಕನ್ನಡ ಪಂಚಾಂಗ', body: msg.body || '' });
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => setPushToast(null), 6000);
+    }).then((fn) => {
+      cleanup = fn;
+    });
+    return () => {
+      cleanup?.();
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
+  // Re-sync FCM topic subscriptions whenever app returns to foreground (retries transient failures)
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let handle: { remove: () => Promise<void> } | null = null;
+    CapApp.addListener('appStateChange', ({ isActive }) => {
+      if (!isActive || !getSavedRashi()) return;
+      syncFcmSubscriptions({
+        dailyEnabled: getDailyPanchangaEnabled(),
+        eveEnabled: getFestivalAlertsEnabled(),
+        rashiId: getSavedRashi(),
+      });
+    }).then((h) => {
+      handle = h;
+    });
+    return () => {
+      handle?.remove().catch(() => {});
+    };
+  }, []);
 
   // Keyboard navigation on desktop
   useEffect(() => {
@@ -435,6 +477,28 @@ export function App() {
     <div className={`min-h-screen w-full overflow-x-clip ${Capacitor.isNativePlatform() ? 'pb-24' : 'pb-12'}`}>
       <Header language={language} onLanguageChange={setLanguage} />
 
+      {pushToast && (
+        <div className="fixed inset-x-3 top-14 z-50 mx-auto max-w-md rounded-2xl border border-[#b91c1c]/30 bg-[#fffdf7] p-3.5 shadow-xl">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-xs font-extrabold text-[#991b1b]">{pushToast.title}</div>
+              {pushToast.body && (
+                <div className="mt-0.5 text-[11px] leading-snug text-[#3d281c]">
+                  {pushToast.body}
+                </div>
+              )}
+            </div>
+            <button
+              onClick={() => setPushToast(null)}
+              aria-label="Dismiss notification"
+              className="shrink-0 rounded-full p-1 text-[#6f5444] hover:bg-[#f4ece0]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       <main className="mx-auto w-full max-w-4xl px-2.5 pt-2.5 sm:px-5 sm:pt-5">
         {loading ? (
           <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-[#d9c7ab] bg-[#fffdf7] p-10 text-center shadow-sm">
@@ -486,7 +550,7 @@ export function App() {
                   </div>
                   <div className="min-w-0">
                     <div className="truncate text-xs font-extrabold text-[#2a1b14]">
-                      {language === 'en' ? 'Daily Panchanga (7:30 AM)' : 'ದೈನಂದಿನ ಪಂಚಾಂಗ (7:30 AM)'}
+                      {language === 'en' ? 'Daily Rashi (7:30 AM)' : 'ದೈನಂದಿನ ರಾಶಿ (7:30 AM)'}
                     </div>
                     <div className="text-[10px] font-medium text-[#6f5444]">
                       {language === 'en'

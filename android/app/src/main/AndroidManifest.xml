@@ -29,10 +29,13 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-8706484990836394~1298994868" />
 
-        <!-- Default Firebase Cloud Messaging notification channel (High importance). -->
+        <!-- Default Firebase Cloud Messaging notification channel & icon. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="daily_panchanga" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/ic_launcher" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

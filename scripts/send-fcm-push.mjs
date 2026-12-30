@@ -143,12 +143,16 @@ function buildMessages() {
     }
     const namesKn = matches.map((h) => h.nameKn).join(' & ');
     const namesEn = matches.map((h) => h.nameEn).join(' & ');
+    const solemnRe = /good friday|muharram|ashura|martyr|shradh|death/i;
+    const isSolemn = matches.some((h) => solemnRe.test(h.nameEn || ''));
     return [
       {
         topic: 'festivals',
         channelId: 'festival_alerts',
-        title: `ನಾಳೆ: ${namesKn}!`,
-        body: `${namesEn} • ಶುಭಾಶಯ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ಈಗಲೇ ತೆರೆಯಿರಿ.`,
+        title: `ನಾಳೆ: ${namesKn}`,
+        body: isSolemn
+          ? `${namesEn}`
+          : `${namesEn} • ವಿವರಗಳಿಗಾಗಿ ತೆರೆಯಿರಿ.`,
         data: { kind: 'festival_eve', date: tomorrowKey },
       },
     ];
@@ -171,8 +175,7 @@ async function main() {
 
   const rawSa = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (!rawSa || !rawSa.trim()) {
-    console.warn('[FCM] FIREBASE_SERVICE_ACCOUNT secret not configured yet. Skipping push send.');
-    return;
+    throw new Error('FIREBASE_SERVICE_ACCOUNT secret is missing. Add it in GitHub Repo Settings -> Secrets -> Actions.');
   }
 
   const serviceAccount = JSON.parse(rawSa);

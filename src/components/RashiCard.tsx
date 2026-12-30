@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sparkles, Star } from 'lucide-react';
 import type { LanguageMode } from '../types';
 import {
@@ -31,6 +31,11 @@ export function RashiCard({
 }: RashiCardProps) {
   const [viewing, setViewing] = useState<RashiId>(userRashi);
   const [showPicker, setShowPicker] = useState(false);
+
+  // Sync displayed Rashi when user selects/changes their Rashi in onboarding
+  useEffect(() => {
+    setViewing(userRashi);
+  }, [userRashi]);
 
   const meta = getRashiMeta(viewing);
   const reading = rashiMap[viewing] || getOfflineRashiReading(viewing, todayKey);
@@ -76,7 +81,7 @@ export function RashiCard({
       </div>
 
       {showPicker && (
-        <div className="grid grid-cols-4 gap-1.5 border-b border-[#e5d5b8] bg-[#fbf3e4]/60 p-3 sm:grid-cols-6">
+        <div className="grid grid-cols-3 gap-1.5 border-b border-[#e5d5b8] bg-[#fbf3e4]/60 p-3 sm:grid-cols-6">
           {RASHIS.map((r) => {
             const active = viewing === r.id;
             return (
@@ -87,14 +92,14 @@ export function RashiCard({
                   onChangeUserRashi(r.id);
                   setShowPicker(false);
                 }}
-                className={`flex flex-col items-center rounded-xl border px-1 py-1.5 text-center transition ${
+                className={`flex flex-col items-center rounded-xl border px-1.5 py-2 text-center transition ${
                   active
                     ? 'border-[#b91c1c] bg-[#b91c1c] text-white'
                     : 'border-[#dfd0b8] bg-white text-[#3d281c] hover:bg-[#fff5f5]'
                 }`}
               >
                 <span className="text-sm leading-none">{r.symbol}</span>
-                <span className="mt-0.5 text-[10px] font-bold leading-tight">
+                <span className="mt-0.5 text-[11px] font-bold leading-tight">
                   {language === 'en' ? r.nameEn : r.nameKn}
                 </span>
               </button>

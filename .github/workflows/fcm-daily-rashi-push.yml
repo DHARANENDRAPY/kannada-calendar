@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Generate fresh today's Kannada Rashi JSON
+        run: node scripts/generate-rashi.mjs
+
       - name: Send daily Rashi FCM topic pushes
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
