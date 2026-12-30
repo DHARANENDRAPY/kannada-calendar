@@ -24,7 +24,7 @@
     "@capacitor/local-notifications": "^7.0.1",
     "@capacitor/share": "^7.0.1",
     "@capacitor/status-bar": "^9.0.3",
-    "firebase": "^13.5.1",
+    "firebase": "11.10.0",
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.474.0",
     "react": "^19.0.0",
