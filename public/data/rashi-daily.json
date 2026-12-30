@@ -1,12 +1,12 @@
 {
   "date": "2026-12-30",
-  "updatedAt": "2026-12-30T03:36:36.218Z",
+  "updatedAt": "2026-12-30T08:44:42.804Z",
   "readings": {
     "mesha": {
       "date": "2026-12-30",
       "rashiId": "mesha",
-      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
-      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "messageKn": "ದಿನದ ಆರಂಭದಲ್ಲಿ ಸಣ್ಣ ಅಡೆತಡೆ ಇದ್ದರೂ ಸಂಜೆಗೆ ಎಲ್ಲವೂ ಸುಗಮವಾಗಲಿದೆ.",
+      "messageEn": "Minor morning delays will clear up smoothly by evening.",
       "luckyColorKn": "ಕಿತ್ತಳೆ",
       "luckyColorEn": "Orange",
       "luckyNumber": 9,
@@ -25,8 +25,8 @@
     "mithuna": {
       "date": "2026-12-30",
       "rashiId": "mithuna",
-      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
-      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
+      "messageKn": "ಆಹಾರ ಮತ್ತು ವಿಶ್ರಾಂತಿಯಲ್ಲಿ ಶಿಸ್ತು ಪಾಲಿಸಿ. ಪ್ರೀತಿಪಾತ್ರರ ಸಲಹೆ ಉಪಯುಕ್ತವಾಗಲಿದೆ.",
+      "messageEn": "Maintain steady rest and diet. Advice from loved ones will help.",
       "luckyColorKn": "ಹಳದಿ",
       "luckyColorEn": "Yellow",
       "luckyNumber": 3,
@@ -55,8 +55,8 @@
     "kanya": {
       "date": "2026-12-30",
       "rashiId": "kanya",
-      "messageKn": "ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಯುವಕರಿಗೆ ಉತ್ತಮ ದಿನ. ಏಕಾಗ್ರತೆಯಿಂದ ಯಶಸ್ಸು ಖಚಿತ.",
-      "messageEn": "A productive day for students and learners. Focused effort brings sure success.",
+      "messageKn": "ಸಹನೆ ಮತ್ತು ಕಠಿಣ ಪರಿಶ್ರಮದಿಂದ ಅಂದುಕೊಂಡ ಗುರಿ ಸಾಧಿಸುವಿರಿ.",
+      "messageEn": "Patience and steady effort will carry you toward your goal.",
       "luckyColorKn": "ನೀಲಿ",
       "luckyColorEn": "Blue",
       "luckyNumber": 3,
@@ -65,8 +65,8 @@
     "tula": {
       "date": "2026-12-30",
       "rashiId": "tula",
-      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
-      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "messageKn": "ದಿನದ ಆರಂಭದಲ್ಲಿ ಸಣ್ಣ ಅಡೆತಡೆ ಇದ್ದರೂ ಸಂಜೆಗೆ ಎಲ್ಲವೂ ಸುಗಮವಾಗಲಿದೆ.",
+      "messageEn": "Minor morning delays will clear up smoothly by evening.",
       "luckyColorKn": "ಬಿಳಿ",
       "luckyColorEn": "White",
       "luckyNumber": 6,
@@ -85,8 +85,8 @@
     "dhanu": {
       "date": "2026-12-30",
       "rashiId": "dhanu",
-      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
-      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
+      "messageKn": "ಆಹಾರ ಮತ್ತು ವಿಶ್ರಾಂತಿಯಲ್ಲಿ ಶಿಸ್ತು ಪಾಲಿಸಿ. ಪ್ರೀತಿಪಾತ್ರರ ಸಲಹೆ ಉಪಯುಕ್ತವಾಗಲಿದೆ.",
+      "messageEn": "Maintain steady rest and diet. Advice from loved ones will help.",
       "luckyColorKn": "ಕೇಸರಿ",
       "luckyColorEn": "Saffron",
       "luckyNumber": 9,
@@ -95,8 +95,8 @@
     "makara": {
       "date": "2026-12-30",
       "rashiId": "makara",
-      "messageKn": "ಕುಟುಂಬದಲ್ಲಿ ಶುಭ ಕಾರ್ಯಗಳ ಬಗ್ಗೆ ಚರ್ಚೆ ನಡೆಯಲಿದೆ. ಮನಸ್ಸಿಗೆ ನೆಮ್ಮದಿ ದೊರೆಯುತ್ತದೆ.",
-      "messageEn": "Positive family discussions bring peace of mind and renewed motivation.",
+      "messageKn": "ಉದ್ಯೋಗದಲ್ಲಿ ಹೊಸ ಜವಾಬ್ದಾರಿಗಳು ಬರಬಹುದು. ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಎದುರಿಸಿ.",
+      "messageEn": "New responsibilities may arrive at work. Embrace them with confidence.",
       "luckyColorKn": "ನೀಲಿ",
       "luckyColorEn": "Blue",
       "luckyNumber": 4,
@@ -105,8 +105,8 @@
     "kumbha": {
       "date": "2026-12-30",
       "rashiId": "kumbha",
-      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
-      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "messageKn": "ದಿನದ ಆರಂಭದಲ್ಲಿ ಸಣ್ಣ ಅಡೆತಡೆ ಇದ್ದರೂ ಸಂಜೆಗೆ ಎಲ್ಲವೂ ಸುಗಮವಾಗಲಿದೆ.",
+      "messageEn": "Minor morning delays will clear up smoothly by evening.",
       "luckyColorKn": "ನೇರಳೆ",
       "luckyColorEn": "Purple",
       "luckyNumber": 8,
@@ -115,8 +115,8 @@
     "meena": {
       "date": "2026-12-30",
       "rashiId": "meena",
-      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
-      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "messageKn": "ದಿನದ ಆರಂಭದಲ್ಲಿ ಸಣ್ಣ ಅಡೆತಡೆ ಇದ್ದರೂ ಸಂಜೆಗೆ ಎಲ್ಲವೂ ಸುಗಮವಾಗಲಿದೆ.",
+      "messageEn": "Minor morning delays will clear up smoothly by evening.",
       "luckyColorKn": "ಬಂಗಾರ",
       "luckyColorEn": "Gold",
       "luckyNumber": 3,

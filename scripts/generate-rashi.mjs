@@ -35,6 +35,18 @@ const MESSAGES_KN = [
   'ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಯುವಕರಿಗೆ ಉತ್ತಮ ದಿನ. ಏಕಾಗ್ರತೆಯಿಂದ ಯಶಸ್ಸು ಖಚಿತ.',
   'ಪ್ರೀತಿಪಾತ್ರರೊಂದಿಗೆ ಉತ್ತಮ ಬಾಂಧವ್ಯ ವೃದ್ಧಿಸುತ್ತದೆ. ಸಣ್ಣ ಉಡುಗೊರೆ ಸಂತೋಷ ತರಲಿದೆ.',
   'ಆಧ್ಯಾತ್ಮಿಕ ಚಿಂತನೆಯಲ್ಲಿ ಮನಸ್ಸು ನೆಲೆಸಲಿದೆ. ದಾನ ಧರ್ಮಗಳಿಂದ ಮನಃಶಾಂತಿ ಸಿಗುತ್ತದೆ.',
+  'ಇಂದು ನಿಮ್ಮ ಮಾತುಗಳಿಗೆ ಹೆಚ್ಚಿನ ಬೆಲೆ ಸಿಗಲಿದೆ. ಸಹೋದ್ಯೋಗಿಗಳ ಸಹಕಾರ ಲಭಿಸುತ್ತದೆ.',
+  'ಮನೆ ಮತ್ತು ಆಸ್ತಿ ಸಂಬಂಧಿತ ವಿಷಯಗಳಲ್ಲಿ ಶುಭ ಫಲ ನಿರೀಕ್ಷಿಸಬಹುದು. ತಾಳ್ಮೆಯಿಂದ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳಿ.',
+  'ಸೃಜನಾತ್ಮಕ ಕೆಲಸಗಳಲ್ಲಿ ಆಸಕ್ತಿ ಹೆಚ್ಚುತ್ತದೆ. ಹೊಸ ಕೌಶಲ್ಯ ಕಲಿಯಲು ಉತ್ತಮ ಸಮಯ.',
+  'ದಿನದ ಆರಂಭದಲ್ಲಿ ಸಣ್ಣ ಅಡೆತಡೆ ಇದ್ದರೂ ಸಂಜೆಗೆ ಎಲ್ಲವೂ ಸುಗಮವಾಗಲಿದೆ.',
+  'ಹಳೆಯ ಸ್ನೇಹಿತರ ಭೇಟಿ ಮನಸ್ಸಿಗೆ ಉಲ್ಲಾಸ ನೀಡುತ್ತದೆ. ಹಣ ಉಳಿತಾಯಕ್ಕೆ ಗಮನ ಕೊಡಿ.',
+  'ಆಹಾರ ಮತ್ತು ವಿಶ್ರಾಂತಿಯಲ್ಲಿ ಶಿಸ್ತು ಪಾಲಿಸಿ. ಪ್ರೀತಿಪಾತ್ರರ ಸಲಹೆ ಉಪಯುಕ್ತವಾಗಲಿದೆ.',
+  'ಉದ್ಯೋಗದಲ್ಲಿ ಹೊಸ ಜವಾಬ್ದಾರಿಗಳು ಬರಬಹುದು. ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಎದುರಿಸಿ.',
+  'ಪೂಜೆ ಮತ್ತು ಪ್ರಾರ್ಥನೆಯಿಂದ ಮನಸ್ಸಿಗೆ ಹೊಸ ಹುಮ್ಮಸ್ಸು ದೊರೆಯುತ್ತದೆ.',
+  'ವ್ಯಾಪಾರಸ್ಥರಿಗೆ ಹೊಸ ಗ್ರಾಹಕರ ಪರಿಚಯವಾಗಲಿದೆ. ವ್ಯವಹಾರದಲ್ಲಿ ಪಾರದರ್ಶಕತೆ ಕಾಪಾಡಿ.',
+  'ಸಹನೆ ಮತ್ತು ಕಠಿಣ ಪರಿಶ್ರಮದಿಂದ ಅಂದುಕೊಂಡ ಗುರಿ ಸಾಧಿಸುವಿರಿ.',
+  'ಮಕ್ಕಳ ಪ್ರಗತಿ ನಿಮಗೆ ಹೆಮ್ಮೆ ತರುತ್ತದೆ. ಸಂಜೆ ದೇವಾಲಯ ಭೇಟಿ ಶುಭಕರ.',
+  'ಸಣ್ಣ ವಿಚಾರಗಳಿಗೆ ಚಿಂತಿಸಬೇಡಿ; ನಿಮ್ಮ ಸಕಾರಾತ್ಮಕ ಚಿಂತನೆ ಯಶಸ್ಸು ತರುತ್ತದೆ.',
 ];
 
 const MESSAGES_EN = [
@@ -50,6 +62,18 @@ const MESSAGES_EN = [
   'A productive day for students and learners. Focused effort brings sure success.',
   'Bonds with loved ones grow warmer today. A small kind gesture brings big smiles.',
   'A peaceful day for reflection and gratitude. Helping others brings inner harmony.',
+  'Your words carry weight today. Expect smooth cooperation from colleagues.',
+  'Positive progress on home and property matters. Take decisions patiently.',
+  'Creativity runs high today — a great time to learn a new skill.',
+  'Minor morning delays will clear up smoothly by evening.',
+  'Meeting an old friend lifts your spirits. Keep an eye on savings.',
+  'Maintain steady rest and diet. Advice from loved ones will help.',
+  'New responsibilities may arrive at work. Embrace them with confidence.',
+  'Prayer and quiet reflection bring fresh clarity and energy.',
+  'Business owners may connect with new clients. Keep dealings transparent.',
+  'Patience and steady effort will carry you toward your goal.',
+  'Family achievements bring pride and joy. An evening temple visit feels grounding.',
+  'Let go of small worries — a positive mindset opens the right doors.',
 ];
 
 function hashStr(s) {
