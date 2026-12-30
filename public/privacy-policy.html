@@ -41,18 +41,27 @@
           Google&rsquo;s Privacy Policy</a
         >.
       </p>
-      <h2>2. Local Storage &amp; Reminders</h2>
+      <h2>2. Push Notifications (Firebase Cloud Messaging)</h2>
       <p>
-        All holiday data is bundled inside the app. Any personal reminders, notes, or events you
-        create are stored <strong>locally on your device only</strong> using IndexedDB. Uninstalling
-        the app or clearing app storage removes them completely.
+        If you enable daily Rashi/Panchanga or festival-eve alerts, the app uses
+        <strong>Google Firebase Cloud Messaging (FCM)</strong> to subscribe your device to
+        anonymous topic channels (such as your chosen Rashi or general Karnataka festivals).
+        Firebase may process a temporary app-instance messaging token strictly to deliver
+        notifications you opted into. No name, email, or phone number is collected.
       </p>
-      <h2>3. Permissions</h2>
+      <h2>3. Local Storage &amp; Reminders</h2>
+      <p>
+        Holiday and daily Rashi updates may be fetched from our public static JSON feed hosted on
+        GitHub Pages, with offline fallback bundled inside the app. Any personal reminders, notes,
+        or events you create are stored <strong>locally on your device only</strong> using
+        IndexedDB. Uninstalling the app or clearing app storage removes them completely.
+      </p>
+      <h2>4. Permissions</h2>
       <p>
         The app does not require sensitive permissions such as Camera, Microphone, Location, or
         Contacts.
       </p>
-      <h2>4. Contact</h2>
+      <h2>5. Contact</h2>
       <p>
         For questions about this privacy policy, contact the developer at:
         <a href="mailto:dharanendrabillionaire@gmail.com">dharanendrabillionaire@gmail.com</a>.

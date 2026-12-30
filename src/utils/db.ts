@@ -23,51 +23,82 @@ function openLocalDb(): Promise<IDBDatabase> {
   });
 }
 
+const REMOTE_CALENDAR_DB_URL =
+  'https://dharanendrapy.github.io/kannada-calendar/data/calendar-db.json';
+
+async function saveSnapshotCache(snapshot: CalendarDatabaseSnapshot): Promise<void> {
+  try {
+    const db = await openLocalDb();
+    const tx = db.transaction(STORE_CACHE, 'readwrite');
+    tx.objectStore(STORE_CACHE).put({
+      key: 'holiday_snapshot',
+      snapshot,
+      cachedAt: new Date().toISOString(),
+    });
+    db.close();
+  } catch {
+    // Non-fatal if IndexedDB is blocked
+  }
+}
+
+async function fetchRemoteCalendarSnapshot(): Promise<CalendarDatabaseSnapshot | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(`${REMOTE_CALENDAR_DB_URL}?t=${Date.now()}`, {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as CalendarDatabaseSnapshot;
+    if (!data || !Array.isArray(data.holidays) || data.holidays.length === 0) return null;
+    return data;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function loadCalendarSnapshot(): Promise<{
   snapshot: CalendarDatabaseSnapshot;
   fromCache: boolean;
 }> {
-  // Always load from our pre-synced local static DB snapshot (zero external API calls at runtime)
+  // 1) Try remote GitHub Pages JSON first so festival updates roll out without a Play Store release
+  const remote = await fetchRemoteCalendarSnapshot();
+  if (remote) {
+    await saveSnapshotCache(remote);
+    return { snapshot: remote, fromCache: false };
+  }
+
+  // 2) Fallback to IndexedDB cached snapshot (preserves latest downloaded remote copy offline)
   try {
-    const res = await fetch('./data/calendar-db.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const snapshot = (await res.json()) as CalendarDatabaseSnapshot;
-
-    // Mirror into IndexedDB for instant offline access
-    try {
-      const db = await openLocalDb();
-      const tx = db.transaction(STORE_CACHE, 'readwrite');
-      tx.objectStore(STORE_CACHE).put({
-        key: 'holiday_snapshot',
-        snapshot,
-        cachedAt: new Date().toISOString(),
-      });
-      db.close();
-    } catch {
-      // Non-fatal if IndexedDB is blocked
-    }
-
-    return { snapshot, fromCache: false };
-  } catch {
-    // Fallback to IndexedDB cached snapshot when offline
     const db = await openLocalDb();
-    return new Promise((resolve, reject) => {
+    const cached = await new Promise<CalendarDatabaseSnapshot | null>((resolve) => {
       const tx = db.transaction(STORE_CACHE, 'readonly');
       const req = tx.objectStore(STORE_CACHE).get('holiday_snapshot');
       req.onsuccess = () => {
         db.close();
-        if (req.result?.snapshot) {
-          resolve({ snapshot: req.result.snapshot as CalendarDatabaseSnapshot, fromCache: true });
-        } else {
-          reject(new Error('Could not load local calendar database snapshot.'));
-        }
+        resolve((req.result?.snapshot as CalendarDatabaseSnapshot) || null);
       };
       req.onerror = () => {
         db.close();
-        reject(req.error);
+        resolve(null);
       };
     });
+    if (cached?.holidays?.length) {
+      return { snapshot: cached, fromCache: true };
+    }
+  } catch {
+    // Continue to bundled static DB
   }
+
+  // 3) Final fallback: bundled static DB snapshot inside the APK
+  const res = await fetch('./data/calendar-db.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const snapshot = (await res.json()) as CalendarDatabaseSnapshot;
+  await saveSnapshotCache(snapshot);
+  return { snapshot, fromCache: false };
 }
 
 export async function getAllNotes(): Promise<PersonalNote[]> {

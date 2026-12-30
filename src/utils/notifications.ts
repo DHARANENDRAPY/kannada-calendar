@@ -10,6 +10,7 @@ import {
 } from './kannada';
 import { getDailyPanchanga } from './panchanga';
 import { getOfflineRashiReading, getRashiMeta, getSavedRashi } from './rashi';
+import { syncFcmSubscriptions } from './fcm';
 
 const ALERTS_PREF_KEY = 'kannada_cal_eve_alerts_enabled';
 const DAILY_PREF_KEY = 'kannada_cal_daily_panchanga_enabled';
@@ -236,7 +237,32 @@ export function groupHolidaysByDate(holidays: HolidayRecord[]): Map<string, Holi
   return map;
 }
 
-export async function requestAndEnableAllAlerts(holidays: HolidayRecord[]): Promise<{
+// Cancel legacy offline daily_panchanga & festival_eve local alarms so users upgrading
+// from 1.0.2 to FCM push topics never receive duplicate notifications.
+export async function cancelLegacyDailyAndFestivalLocalAlarms(): Promise<void> {
+  if (!Capacitor.isNativePlatform()) return;
+  try {
+    const pending = await LocalNotifications.getPending();
+    const toCancel = pending.notifications
+      .filter(
+        (n) =>
+          n.extra?.kind === 'daily_panchanga' || n.extra?.kind === 'festival_eve'
+      )
+      .map((n) => ({ id: n.id }));
+    if (toCancel.length > 0) {
+      await LocalNotifications.cancel({ notifications: toCancel });
+      recordDiagnostic(
+        'cancelLegacyLocalAlarms',
+        'ok',
+        `Removed ${toCancel.length} legacy local daily/festival alarms`
+      );
+    }
+  } catch (err) {
+    recordDiagnostic('cancelLegacyLocalAlarms', 'warn', String(err));
+  }
+}
+
+export async function requestAndEnableAllAlerts(_holidays: HolidayRecord[]): Promise<{
   granted: boolean;
   permissionStatus: string;
   dailyEnabled: boolean;
@@ -268,6 +294,7 @@ export async function requestAndEnableAllAlerts(holidays: HolidayRecord[]): Prom
     } catch {
       // Ignore
     }
+    await syncFcmSubscriptions({ dailyEnabled: false, eveEnabled: false, rashiId: null });
     return {
       granted: false,
       permissionStatus: perm.status,
@@ -277,12 +304,18 @@ export async function requestAndEnableAllAlerts(holidays: HolidayRecord[]): Prom
     };
   }
 
-  const dailyRes = await scheduleDailyMorningPanchanga(holidays);
-  const eveRes = await scheduleFestivalEveAlerts(holidays);
+  await ensureNotificationChannels();
+  await cancelLegacyDailyAndFestivalLocalAlarms();
+
+  const fcmRes = await syncFcmSubscriptions({
+    dailyEnabled: true,
+    eveEnabled: true,
+    rashiId: getSavedRashi(),
+  });
 
   try {
-    localStorage.setItem(DAILY_PREF_KEY, dailyRes.ok ? 'true' : 'false');
-    localStorage.setItem(ALERTS_PREF_KEY, eveRes.ok ? 'true' : 'false');
+    localStorage.setItem(DAILY_PREF_KEY, fcmRes.ok ? 'true' : 'false');
+    localStorage.setItem(ALERTS_PREF_KEY, fcmRes.ok ? 'true' : 'false');
   } catch {
     // Ignore
   }
@@ -290,9 +323,9 @@ export async function requestAndEnableAllAlerts(holidays: HolidayRecord[]): Prom
   return {
     granted: true,
     permissionStatus: perm.status,
-    dailyEnabled: dailyRes.ok,
-    eveEnabled: eveRes.ok,
-    error: dailyRes.error || eveRes.error,
+    dailyEnabled: fcmRes.ok,
+    eveEnabled: fcmRes.ok,
+    error: fcmRes.error,
   };
 }
 
@@ -409,7 +442,7 @@ export async function scheduleDailyMorningPanchanga(
 
 export async function toggleDailyPanchangaAlerts(
   enabled: boolean,
-  holidays: HolidayRecord[]
+  _holidays: HolidayRecord[]
 ): Promise<boolean> {
   if (!Capacitor.isNativePlatform()) {
     try {
@@ -421,20 +454,22 @@ export async function toggleDailyPanchangaAlerts(
   }
 
   if (!enabled) {
-    try {
-      const pending = await LocalNotifications.getPending();
-      const toCancel = pending.notifications
-        .filter((n) => n.extra?.kind === 'daily_panchanga')
-        .map((n) => ({ id: n.id }));
-      if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
-      localStorage.setItem(DAILY_PREF_KEY, 'false');
-      recordDiagnostic('cancelDaily', 'ok', `Cancelled ${toCancel.length} notifications`);
-      return false;
-    } catch (err) {
-      recordDiagnostic('cancelDaily', 'error', String(err));
-      // Do NOT falsely report disabled if cancellation failed!
+    const fcmRes = await syncFcmSubscriptions({
+      dailyEnabled: false,
+      eveEnabled: getFestivalAlertsEnabled(),
+      rashiId: getSavedRashi(),
+    });
+    if (!fcmRes.ok) {
+      recordDiagnostic('cancelDailyFcm', 'error', fcmRes.error || 'Failed to unsubscribe');
       return true;
     }
+    await cancelLegacyDailyAndFestivalLocalAlarms();
+    try {
+      localStorage.setItem(DAILY_PREF_KEY, 'false');
+    } catch {
+      // Ignore
+    }
+    return false;
   }
 
   const perm = await requestNotificationPermission();
@@ -447,13 +482,19 @@ export async function toggleDailyPanchangaAlerts(
     return false;
   }
 
-  const res = await scheduleDailyMorningPanchanga(holidays);
+  await ensureNotificationChannels();
+  await cancelLegacyDailyAndFestivalLocalAlarms();
+  const fcmRes = await syncFcmSubscriptions({
+    dailyEnabled: true,
+    eveEnabled: getFestivalAlertsEnabled(),
+    rashiId: getSavedRashi(),
+  });
   try {
-    localStorage.setItem(DAILY_PREF_KEY, res.ok ? 'true' : 'false');
+    localStorage.setItem(DAILY_PREF_KEY, fcmRes.ok ? 'true' : 'false');
   } catch {
     // Ignore
   }
-  return res.ok;
+  return fcmRes.ok;
 }
 
 export async function scheduleFestivalEveAlerts(
@@ -532,7 +573,7 @@ export async function scheduleFestivalEveAlerts(
 
 export async function toggleFestivalEveAlerts(
   enabled: boolean,
-  holidays: HolidayRecord[]
+  _holidays: HolidayRecord[]
 ): Promise<boolean> {
   if (!Capacitor.isNativePlatform()) {
     try {
@@ -544,20 +585,22 @@ export async function toggleFestivalEveAlerts(
   }
 
   if (!enabled) {
-    try {
-      const pending = await LocalNotifications.getPending();
-      const toCancel = pending.notifications
-        .filter((n) => n.extra?.kind === 'festival_eve')
-        .map((n) => ({ id: n.id }));
-      if (toCancel.length > 0) await LocalNotifications.cancel({ notifications: toCancel });
-      localStorage.setItem(ALERTS_PREF_KEY, 'false');
-      recordDiagnostic('cancelFestivalEve', 'ok', `Cancelled ${toCancel.length} alerts`);
-      return false;
-    } catch (err) {
-      recordDiagnostic('cancelFestivalEve', 'error', String(err));
-      // Do NOT falsely report disabled if cancellation failed!
+    const fcmRes = await syncFcmSubscriptions({
+      dailyEnabled: getDailyPanchangaEnabled(),
+      eveEnabled: false,
+      rashiId: getSavedRashi(),
+    });
+    if (!fcmRes.ok) {
+      recordDiagnostic('cancelFestivalFcm', 'error', fcmRes.error || 'Failed to unsubscribe');
       return true;
     }
+    await cancelLegacyDailyAndFestivalLocalAlarms();
+    try {
+      localStorage.setItem(ALERTS_PREF_KEY, 'false');
+    } catch {
+      // Ignore
+    }
+    return false;
   }
 
   const perm = await requestNotificationPermission();
@@ -570,13 +613,19 @@ export async function toggleFestivalEveAlerts(
     return false;
   }
 
-  const res = await scheduleFestivalEveAlerts(holidays);
+  await ensureNotificationChannels();
+  await cancelLegacyDailyAndFestivalLocalAlarms();
+  const fcmRes = await syncFcmSubscriptions({
+    dailyEnabled: getDailyPanchangaEnabled(),
+    eveEnabled: true,
+    rashiId: getSavedRashi(),
+  });
   try {
-    localStorage.setItem(ALERTS_PREF_KEY, res.ok ? 'true' : 'false');
+    localStorage.setItem(ALERTS_PREF_KEY, fcmRes.ok ? 'true' : 'false');
   } catch {
     // Ignore
   }
-  return res.ok;
+  return fcmRes.ok;
 }
 
 export async function schedulePersonalReminder(note: PersonalNote): Promise<ScheduleResult> {

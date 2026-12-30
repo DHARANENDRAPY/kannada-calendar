@@ -1,4 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('../src/utils/fcm', () => ({
+  FCM_FESTIVALS_TOPIC: 'festivals',
+  getRashiTopic: (id: string) => `rashi_${id}`,
+  checkFcmPermission: async () => 'granted',
+  requestFcmPermission: async () => ({ granted: true, status: 'granted' }),
+  syncFcmSubscriptions: async () => ({ ok: true }),
+}));
+
 import {
   groupHolidaysByDate,
   hashToNotificationId,

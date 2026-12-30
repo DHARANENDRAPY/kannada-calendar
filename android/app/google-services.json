@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "836648449256",
+    "project_id": "kannadacalendar-637aa",
+    "storage_bucket": "kannadacalendar-637aa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:836648449256:android:e38f9b20150602c622455d",
+        "android_client_info": {
+          "package_name": "in.kannadacalendar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDC1mpq6DzxLaIrATycf_KHZfXx3QskJik"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

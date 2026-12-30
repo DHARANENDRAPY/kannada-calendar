@@ -1,0 +1,24 @@
+name: Daily Rashi FCM Push (7:30 AM IST)
+
+on:
+  schedule:
+    # Runs daily at 7:30 AM IST (02:00 UTC)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-rashi-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Send daily Rashi FCM topic pushes
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/send-fcm-push.mjs --mode=rashi

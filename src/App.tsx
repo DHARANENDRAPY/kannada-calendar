@@ -44,18 +44,19 @@ import {
 } from './utils/kannada';
 import { deleteNote, getAllNotes, loadCalendarSnapshot, saveNote } from './utils/db';
 import {
+  cancelLegacyDailyAndFestivalLocalAlarms,
   cancelPersonalReminder,
   checkNotificationPermissionStatus,
+  ensureNotificationChannels,
   getDailyPanchangaEnabled,
   getFestivalAlertsEnabled,
   openAndroidNotificationSettings,
   requestAndEnableAllAlerts,
-  scheduleDailyMorningPanchanga,
-  scheduleFestivalEveAlerts,
   schedulePersonalReminder,
   toggleDailyPanchangaAlerts,
   toggleFestivalEveAlerts,
 } from './utils/notifications';
+import { syncFcmSubscriptions } from './utils/fcm';
 import { initAndShowBannerAd } from './utils/admob';
 
 const ALL_CATEGORIES: Array<'all' | HolidayCategory> = [
@@ -154,12 +155,15 @@ export function App() {
         if (!getSavedRashi()) {
           setNotifPromptOpen(true);
         } else {
-          // Refresh both rolling 30-day daily Panchanga & upcoming festival eve alerts on startup
-          if (getDailyPanchangaEnabled()) {
-            scheduleDailyMorningPanchanga(snap.holidays);
-          }
-          if (getFestivalAlertsEnabled()) {
-            scheduleFestivalEveAlerts(snap.holidays);
+          // Ensure FCM channels exist, clean up legacy local daily/festival alarms, and sync FCM topics
+          if (Capacitor.isNativePlatform()) {
+            await ensureNotificationChannels();
+            await cancelLegacyDailyAndFestivalLocalAlarms();
+            await syncFcmSubscriptions({
+              dailyEnabled: getDailyPanchangaEnabled(),
+              eveEnabled: getFestivalAlertsEnabled(),
+              rashiId: getSavedRashi(),
+            });
           }
           if (shouldShowWeeklyRatePrompt()) {
             setTimeout(() => {
@@ -310,7 +314,11 @@ export function App() {
     saveUserRashi(rashiId);
     setUserRashi(rashiId);
     if (dailyAlerts) {
-      await scheduleDailyMorningPanchanga(allHolidays);
+      await syncFcmSubscriptions({
+        dailyEnabled: true,
+        eveEnabled: eveAlerts,
+        rashiId,
+      });
     }
   };
 

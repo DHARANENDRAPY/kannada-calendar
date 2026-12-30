@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@capacitor-community/admob": "^7.0.3",
+    "@capacitor-firebase/messaging": "^7.5.0",
     "@capacitor/android": "^9.2.1",
     "@capacitor/app": "^7.0.0",
     "@capacitor/core": "^9.2.1",
@@ -23,6 +24,7 @@
     "@capacitor/local-notifications": "^7.0.1",
     "@capacitor/share": "^7.0.1",
     "@capacitor/status-bar": "^9.0.3",
+    "firebase": "^13.5.1",
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.474.0",
     "react": "^19.0.0",
