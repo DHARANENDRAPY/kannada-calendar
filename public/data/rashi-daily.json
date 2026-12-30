@@ -1,126 +1,126 @@
 {
-  "date": "2026-12-29",
-  "updatedAt": "2026-12-29T04:47:20.234Z",
+  "date": "2026-12-30",
+  "updatedAt": "2026-12-30T03:36:36.218Z",
   "readings": {
     "mesha": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "rashiId": "mesha",
-      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
-      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
-      "luckyColorKn": "ಕಿತ್ತಳೆ",
-      "luckyColorEn": "Orange",
-      "luckyNumber": 1,
-      "score": 5
-    },
-    "vrishabha": {
-      "date": "2026-12-29",
-      "rashiId": "vrishabha",
       "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
       "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "luckyColorKn": "ಕಿತ್ತಳೆ",
+      "luckyColorEn": "Orange",
+      "luckyNumber": 9,
+      "score": 3
+    },
+    "vrishabha": {
+      "date": "2026-12-30",
+      "rashiId": "vrishabha",
+      "messageKn": "ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಯುವಕರಿಗೆ ಉತ್ತಮ ದಿನ. ಏಕಾಗ್ರತೆಯಿಂದ ಯಶಸ್ಸು ಖಚಿತ.",
+      "messageEn": "A productive day for students and learners. Focused effort brings sure success.",
       "luckyColorKn": "ಹಸಿರು",
       "luckyColorEn": "Green",
-      "luckyNumber": 6,
+      "luckyNumber": 7,
       "score": 3
     },
     "mithuna": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "rashiId": "mithuna",
-      "messageKn": "ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಯುವಕರಿಗೆ ಉತ್ತಮ ದಿನ. ಏಕಾಗ್ರತೆಯಿಂದ ಯಶಸ್ಸು ಖಚಿತ.",
-      "messageEn": "A productive day for students and learners. Focused effort brings sure success.",
+      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
+      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
       "luckyColorKn": "ಹಳದಿ",
       "luckyColorEn": "Yellow",
-      "luckyNumber": 9,
-      "score": 3
-    },
-    "karka": {
-      "date": "2026-12-29",
-      "rashiId": "karka",
-      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
-      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
-      "luckyColorKn": "ಕೆನೆ",
-      "luckyColorEn": "Cream",
-      "luckyNumber": 7,
-      "score": 5
-    },
-    "simha": {
-      "date": "2026-12-29",
-      "rashiId": "simha",
-      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
-      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
-      "luckyColorKn": "ಕಿತ್ತಳೆ",
-      "luckyColorEn": "Orange",
-      "luckyNumber": 5,
-      "score": 5
-    },
-    "kanya": {
-      "date": "2026-12-29",
-      "rashiId": "kanya",
-      "messageKn": "ಆಧ್ಯಾತ್ಮಿಕ ಚಿಂತನೆಯಲ್ಲಿ ಮನಸ್ಸು ನೆಲೆಸಲಿದೆ. ದಾನ ಧರ್ಮಗಳಿಂದ ಮನಃಶಾಂತಿ ಸಿಗುತ್ತದೆ.",
-      "messageEn": "A peaceful day for reflection and gratitude. Helping others brings inner harmony.",
-      "luckyColorKn": "ನೀಲಿ",
-      "luckyColorEn": "Blue",
       "luckyNumber": 3,
       "score": 5
     },
-    "tula": {
-      "date": "2026-12-29",
-      "rashiId": "tula",
+    "karka": {
+      "date": "2026-12-30",
+      "rashiId": "karka",
+      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
+      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "luckyColorKn": "ಕೆನೆ",
+      "luckyColorEn": "Cream",
+      "luckyNumber": 2,
+      "score": 3
+    },
+    "simha": {
+      "date": "2026-12-30",
+      "rashiId": "simha",
+      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
+      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "luckyColorKn": "ಕಿತ್ತಳೆ",
+      "luckyColorEn": "Orange",
+      "luckyNumber": 1,
+      "score": 3
+    },
+    "kanya": {
+      "date": "2026-12-30",
+      "rashiId": "kanya",
       "messageKn": "ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಯುವಕರಿಗೆ ಉತ್ತಮ ದಿನ. ಏಕಾಗ್ರತೆಯಿಂದ ಯಶಸ್ಸು ಖಚಿತ.",
       "messageEn": "A productive day for students and learners. Focused effort brings sure success.",
+      "luckyColorKn": "ನೀಲಿ",
+      "luckyColorEn": "Blue",
+      "luckyNumber": 3,
+      "score": 3
+    },
+    "tula": {
+      "date": "2026-12-30",
+      "rashiId": "tula",
+      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
+      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
       "luckyColorKn": "ಬಿಳಿ",
       "luckyColorEn": "White",
-      "luckyNumber": 2,
+      "luckyNumber": 6,
       "score": 3
     },
     "vrishchika": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "rashiId": "vrishchika",
-      "messageKn": "ಹಣಕಾಸಿನ ವಿಷಯಗಳಲ್ಲಿ ಇಂದು ಶುಭ ದಿನ. ಅನಗತ್ಯ ಖರ್ಚುಗಳನ್ನು ನಿಯಂತ್ರಿಸಿದರೆ ಉತ್ತಮ ಲಾಭ.",
-      "messageEn": "A favorable day for finances. Controlling unnecessary spending will bring good gains.",
+      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
+      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
       "luckyColorKn": "ಕಂದು",
       "luckyColorEn": "Maroon",
-      "luckyNumber": 9,
-      "score": 4
+      "luckyNumber": 4,
+      "score": 5
     },
     "dhanu": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "rashiId": "dhanu",
-      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
-      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
+      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
+      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
       "luckyColorKn": "ಕೇಸರಿ",
       "luckyColorEn": "Saffron",
-      "luckyNumber": 3,
-      "score": 3
+      "luckyNumber": 9,
+      "score": 5
     },
     "makara": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "rashiId": "makara",
-      "messageKn": "ಹೊಸ ಯೋಜನೆಗಳನ್ನು ಆರಂಭಿಸಲು ಅನುಕೂಲಕರ ದಿನ. ಹಿರಿಯರ ಆಶೀರ್ವಾದ ನಿಮ್ಮೊಂದಿಗಿರಲಿದೆ.",
-      "messageEn": "Auspicious day to start new plans. Blessings of elders will support your steps.",
+      "messageKn": "ಕುಟುಂಬದಲ್ಲಿ ಶುಭ ಕಾರ್ಯಗಳ ಬಗ್ಗೆ ಚರ್ಚೆ ನಡೆಯಲಿದೆ. ಮನಸ್ಸಿಗೆ ನೆಮ್ಮದಿ ದೊರೆಯುತ್ತದೆ.",
+      "messageEn": "Positive family discussions bring peace of mind and renewed motivation.",
       "luckyColorKn": "ನೀಲಿ",
       "luckyColorEn": "Blue",
-      "luckyNumber": 8,
-      "score": 5
+      "luckyNumber": 4,
+      "score": 3
     },
     "kumbha": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "rashiId": "kumbha",
-      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
-      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
+      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
+      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
       "luckyColorKn": "ನೇರಳೆ",
       "luckyColorEn": "Purple",
-      "luckyNumber": 7,
-      "score": 5
+      "luckyNumber": 8,
+      "score": 3
     },
     "meena": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "rashiId": "meena",
-      "messageKn": "ವ್ಯಾಪಾರ ಮತ್ತು ಉದ್ಯೋಗದಲ್ಲಿ ಪ್ರಗತಿಯ ಲಕ್ಷಣಗಳಿವೆ. ಧೈರ್ಯವಾಗಿ ಮುಂದುವರಿಯಿರಿ.",
-      "messageEn": "Signs of progress appear in business and career. Move ahead with confidence.",
+      "messageKn": "ಆರೋಗ್ಯದ ಕಡೆ ಸ್ವಲ್ಪ ಗಮನ ನೀಡಿ. ಧ್ಯಾನ ಮತ್ತು ಶಾಂತ ಮನಸ್ಸು ನಿಮಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.",
+      "messageEn": "Pay gentle attention to health. Calmness and prayer will restore your energy.",
       "luckyColorKn": "ಬಂಗಾರ",
       "luckyColorEn": "Gold",
-      "luckyNumber": 2,
-      "score": 5
+      "luckyNumber": 3,
+      "score": 3
     }
   }
 }
