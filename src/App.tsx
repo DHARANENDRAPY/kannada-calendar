@@ -56,7 +56,7 @@ import {
   toggleDailyPanchangaAlerts,
   toggleFestivalEveAlerts,
 } from './utils/notifications';
-import { syncFcmSubscriptions } from './utils/fcm';
+import { registerFcmNotificationTapListener, syncFcmSubscriptions } from './utils/fcm';
 import { initAndShowBannerAd } from './utils/admob';
 
 const ALL_CATEGORIES: Array<'all' | HolidayCategory> = [
@@ -185,6 +185,31 @@ export function App() {
   useEffect(() => {
     initAndShowBannerAd();
   }, []);
+
+  // Open festival date modal or jump to today when user taps an FCM push notification
+  useEffect(() => {
+    let cleanup: (() => void) | null = null;
+    registerFcmNotificationTapListener((data) => {
+      if (data.kind === 'festival_eve' && data.date && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
+        const dt = parseDateKey(data.date);
+        setYear(dt.getFullYear());
+        setMonthIndex(dt.getMonth());
+        setSelectedDate(data.date);
+        setModalOpen(true);
+      } else if (data.kind === 'daily_rashi') {
+        const now = new Date();
+        setYear(now.getFullYear());
+        setMonthIndex(now.getMonth());
+        setSelectedDate(todayKey);
+        setModalOpen(false);
+      }
+    }).then((fn) => {
+      cleanup = fn;
+    });
+    return () => {
+      cleanup?.();
+    };
+  }, [todayKey]);
 
   // Keyboard navigation on desktop
   useEffect(() => {

@@ -40,6 +40,31 @@ export async function requestFcmPermission(): Promise<{
   }
 }
 
+export async function registerFcmNotificationTapListener(
+  onTap: (data: { kind?: string; date?: string; rashiId?: string }) => void
+): Promise<(() => void) | null> {
+  if (!Capacitor.isNativePlatform()) return null;
+  try {
+    const handle = await FirebaseMessaging.addListener(
+      'notificationActionPerformed',
+      (event) => {
+        const raw = (event.notification?.data || {}) as Record<string, unknown>;
+        onTap({
+          kind: typeof raw.kind === 'string' ? raw.kind : undefined,
+          date: typeof raw.date === 'string' ? raw.date : undefined,
+          rashiId: typeof raw.rashiId === 'string' ? raw.rashiId : undefined,
+        });
+      }
+    );
+    return () => {
+      handle.remove().catch(() => {});
+    };
+  } catch (err) {
+    console.warn('[FCM] Could not register tap listener:', err);
+    return null;
+  }
+}
+
 export async function syncFcmSubscriptions(opts: {
   dailyEnabled: boolean;
   eveEnabled: boolean;
