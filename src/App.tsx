@@ -792,6 +792,40 @@ export function App() {
                   {language === 'en' ? 'Rate 5★' : 'ರೇಟಿಂಗ್ ನೀಡಿ'}
                 </button>
               </div>
+              <div className="rounded-xl border border-[#d9c7ab] bg-[#fbf3e4]/70 p-3 text-[11px] leading-relaxed text-[#4f382b]">
+                <p className="font-extrabold text-[#2a1b14]">
+                  {language === 'en'
+                    ? 'Disclaimer: Not a Government App'
+                    : 'ಹಕ್ಕುತ್ಯಾಗ: ಇದು ಸರ್ಕಾರಿ ಆಪ್ ಅಲ್ಲ'}
+                </p>
+                <p className="mt-1">
+                  {language === 'en'
+                    ? 'Kannada Panchanga is an independent app and does NOT represent, nor is it affiliated with, the Government of Karnataka or any government entity.'
+                    : 'ಕನ್ನಡ ಪಂಚಾಂಗವು ಸ್ವತಂತ್ರ ಆಪ್ ಆಗಿದೆ. ಇದು ಕರ್ನಾಟಕ ಸರ್ಕಾರ ಅಥವಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯನ್ನು ಪ್ರತಿನಿಧಿಸುವುದಿಲ್ಲ.'}
+                </p>
+                <p className="mt-1.5">
+                  <span className="font-bold">
+                    {language === 'en' ? 'Official Holiday Sources: ' : 'ಅಧಿಕೃತ ರಜೆಗಳ ಮೂಲ: '}
+                  </span>
+                  <a
+                    href="https://dpar.karnataka.gov.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#991b1b] underline"
+                  >
+                    dpar.karnataka.gov.in
+                  </a>
+                  {' • '}
+                  <a
+                    href="https://gazette.karnataka.gov.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#991b1b] underline"
+                  >
+                    gazette.karnataka.gov.in
+                  </a>
+                </p>
+              </div>
               <span className="font-semibold">
                 © {year} ಕನ್ನಡ ಪಂಚಾಂಗ • Kannada Calendar
               </span>
