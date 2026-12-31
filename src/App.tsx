@@ -817,12 +817,12 @@ export function App() {
                   </a>
                   {' • '}
                   <a
-                    href="https://gazette.karnataka.gov.in"
+                    href="https://erajyapatra.karnataka.gov.in"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-[#991b1b] underline"
                   >
-                    gazette.karnataka.gov.in
+                    erajyapatra.karnataka.gov.in
                   </a>
                 </p>
               </div>
