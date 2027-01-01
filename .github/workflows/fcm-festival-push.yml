@@ -1,9 +1,8 @@
 name: Festival Eve FCM Push (7:00 PM IST)
 
+# Triggered precisely at 7:00 PM IST by cron-job.org via workflow_dispatch
+# (GitHub's built-in cron was removed to prevent 2 AM late / wrong-date pushes).
 on:
-  schedule:
-    # Runs daily at 7:00 PM IST (13:30 UTC)
-    - cron: '30 13 * * *'
   workflow_dispatch:
 
 jobs:

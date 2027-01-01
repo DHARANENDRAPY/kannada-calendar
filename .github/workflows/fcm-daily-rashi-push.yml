@@ -1,9 +1,8 @@
 name: Daily Rashi FCM Push (7:30 AM IST)
 
+# Triggered precisely at 7:30 AM IST by cron-job.org via workflow_dispatch
+# (GitHub's built-in cron was removed to prevent 7-hour-late duplicate pushes).
 on:
-  schedule:
-    # Runs daily at 7:30 AM IST (02:00 UTC)
-    - cron: '0 2 * * *'
   workflow_dispatch:
 
 jobs:
